@@ -3,8 +3,6 @@ Description: Vows Serverless Stack (API Gateway + Lambda + DynamoDB + S3)
 Parameters:
   domainName:
     Type: String
-  hostedZoneID:
-    Type: String
   certificateARN:
     Type: String
   originSecret:
@@ -123,7 +121,7 @@ Resources:
           - Id: expireReleases
             Status: Enabled
             Prefix: deploy/
-            ExpirationInDays: 7
+            ExpirationInDays: 1
   bucketPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
@@ -196,12 +194,12 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: /aws/lambda/vowsAPI
-      RetentionInDays: 14
+      RetentionInDays: 1
   webLogs:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: /aws/lambda/vowsWeb
-      RetentionInDays: 14
+      RetentionInDays: 1
   APIFunction:
     Type: AWS::Lambda::Function
     DependsOn: APILogs
@@ -363,15 +361,6 @@ Resources:
       ApiId: !Ref httpAPI
       DomainName: !Ref customDomain
       Stage: $default
-  DNSIPv4:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId: !Ref hostedZoneID
-      Name: !Ref domainName
-      Type: A
-      AliasTarget:
-        DNSName: !GetAtt customDomain.RegionalDomainName
-        HostedZoneId: !GetAtt customDomain.RegionalHostedZoneId
   warmRuleA:
     Type: AWS::Events::Rule
     Properties:

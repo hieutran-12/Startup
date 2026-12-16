@@ -38,14 +38,6 @@ fi
 for tool in aws python node npm zip gzip base64; do
   command -v "$tool" >/dev/null || { echo "Missing Tool: $tool"; exit 1; }
 done
-zoneID="$(aws route53 list-hosted-zones-by-name --dns-name "$domain" --query "HostedZones[?Name=='$domain.'].Id | [0]" --output text)"
-if [ "$zoneID" = "None" ]; then
-  zoneID="$(aws route53 create-hosted-zone --name "$domain" --caller-reference "vows$(date +%s)" --query HostedZone.Id --output text)"
-fi
-zoneID="${zoneID#/hostedzone/}"
-if command -v dig >/dev/null && ! dig +short NS "$domain" @1.1.1.1 | grep -qi awsdns; then
-  echo "DNS Of $domain Is Managed Outside Route 53, Keep The Certificate Validation CNAME & The Site CNAME There"
-fi
 certificateARN="$(aws acm list-certificates --region "$region" --certificate-statuses PENDING_VALIDATION ISSUED --query "CertificateSummaryList[?DomainName=='$domain'].CertificateArn | [0]" --output text)"
 if [ "$certificateARN" = "None" ]; then
   certificateARN="$(aws acm request-certificate --region "$region" --domain-name "$domain" --validation-method DNS --idempotency-token vowsCertificate --query CertificateArn --output text)"
@@ -64,7 +56,6 @@ if [ -z "$validationValue" ]; then
   exit 1
 fi
 echo "Certificate Validation CNAME: $validationName -> $validationValue"
-aws route53 change-resource-record-sets --hosted-zone-id "$zoneID" --change-batch "{\"Changes\":[{\"Action\":\"UPSERT\",\"ResourceRecordSet\":{\"Name\":\"$validationName\",\"Type\":\"CNAME\",\"TTL\":300,\"ResourceRecords\":[{\"Value\":\"$validationValue\"}]}}]}" >/dev/null
 echo "Waiting For Certificate Of $domain To Be Issued"
 aws acm wait certificate-validated --region "$region" --certificate-arn "$certificateARN"
 repository="${GITHUB_REPOSITORY:-${githubRepository:-}}"
@@ -83,7 +74,7 @@ if [ "$(aws cloudformation describe-stacks --region "$region" --stack-name "$sta
   aws cloudformation delete-stack --region "$region" --stack-name "$stack"
   aws cloudformation wait stack-delete-complete --region "$region" --stack-name "$stack"
 fi
-aws cloudformation deploy --region "$region" --stack-name "$stack" --template-file devops/stack.yml --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset --parameter-overrides "domainName=$domain" "hostedZoneID=$zoneID" "certificateARN=$certificateARN" "originSecret=$originSecret" "backendBundle=$backendBundle" "githubRepository=$repository" "githubSubject=$subject" "createGithubProvider=$createProvider" "adapterLayerARN=$adapterLayerARN"
+aws cloudformation deploy --region "$region" --stack-name "$stack" --template-file devops/stack.yml --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset --parameter-overrides "domainName=$domain" "certificateARN=$certificateARN" "originSecret=$originSecret" "backendBundle=$backendBundle" "githubRepository=$repository" "githubSubject=$subject" "createGithubProvider=$createProvider" "adapterLayerARN=$adapterLayerARN"
 echo "Site CNAME Target: $(aws cloudformation describe-stacks --region "$region" --stack-name "$stack" --query "Stacks[0].Outputs[?OutputKey=='siteTarget'].OutputValue" --output text)"
 output() {
   aws cloudformation describe-stacks --region "$region" --stack-name "$stack" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text
@@ -101,6 +92,7 @@ release="$(date +%Y%m%d%H%M%S)"
 aws s3 cp "$build/api.zip" "s3://$bucket/deploy/$release/api.zip" --region "$region" --only-show-errors
 aws lambda update-function-code --region "$region" --function-name vowsAPI --s3-bucket "$bucket" --s3-key "deploy/$release/api.zip" >/dev/null
 aws lambda wait function-updated-v2 --region "$region" --function-name vowsAPI
+aws s3 rm "s3://$bucket/deploy/$release/api.zip" --region "$region" --only-show-errors
 (cd frontend && if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi && NEXT_TELEMETRY_DISABLED=1 siteURL="https://$domain" APIOrigin="https://$domain" uploadOrigin="https://$bucket.s3.$region.amazonaws.com" npm run build)
 cp -r frontend/.next/static "$build/static"
 find "$build/static" -type f \( -name "*.js" -o -name "*.css" \) -exec gzip -9 -n {} \; -exec sh -c 'mv "$1.gz" "$1"' _ {} \;
@@ -114,6 +106,7 @@ chmod 755 "$build/web/run.sh"
 aws s3 cp "$build/web.zip" "s3://$bucket/deploy/$release/web.zip" --region "$region" --only-show-errors
 aws lambda update-function-code --region "$region" --function-name vowsWeb --s3-bucket "$bucket" --s3-key "deploy/$release/web.zip" >/dev/null
 aws lambda wait function-updated-v2 --region "$region" --function-name vowsWeb
+aws s3 rm "s3://$bucket/deploy/$release/web.zip" --region "$region" --only-show-errors
 echo "Deployed https://$domain"
 indexNowKey="$(sed -n "s/.*indexNowKey = '\([0-9a-f]*\)'.*/\1/p" frontend/app/indexNow.ts)"
 python - "$domain" "$indexNowKey" <<'PYEOF' || echo "IndexNow Ping Skipped"
