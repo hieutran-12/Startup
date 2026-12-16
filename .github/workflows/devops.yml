@@ -1,0 +1,58 @@
+name: Deploy
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    name: Deploy To AWS
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+      url: https://ketduyen.me
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ap-southeast-1
+          role-to-assume: ${{ secrets.AWSRoleARN }}
+          aws-access-key-id: ${{ secrets.AWSAccessKeyID }}
+          aws-secret-access-key: ${{ secrets.AWSSecretAccessKey }}
+      - name: Write Backend Env
+        env:
+          backendEnv: ${{ secrets.backendEnv }}
+        run: |
+          if [ -z "$backendEnv" ]; then
+            echo "::error::Missing backendEnv Secret"
+            exit 1
+          fi
+          printf '%s\n' "$backendEnv" > backend/.env
+      - name: Check Backend
+        run: python -m compileall -q backend/app
+      - name: Deploy
+        run: bash devops/deploy.sh
+      - name: Write Deployment Summary
+        if: always()
+        run: |
+          {
+            echo "**Deployment Summary**"
+            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **Result:** \`${{ job.status }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,17 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#eef5ff;--paper:#fff;--paper2:#dce9ff;--ink:#10264d;--soft:#4b6185;--accent:#2f6fdb;--accent2:#ff7a59;--accent3:#ffd23f;--leaf:#3cb486;--line:rgba(16,38,77,.4);--rule:rgba(16,38,77,.12);--radius:20px;--heroBg:linear-gradient(160deg,#2f6fdb 0%,#1d4fae 100%)}
+.hero{color:#fff;border-radius:0 0 50% 50%/0 0 7% 7%}
+.heroArt{top:6%;left:-4%;width:108%;opacity:.95}
+.fall i{color:#ffd23f}
+.fall i:nth-child(3n){color:#ff7a59}
+.fall i:nth-child(3n+1){color:#8fd3ff}
+.kicker{font:600 15px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--accent3)}
+.host,.heroLead,.age{color:rgba(255,255,255,.85)}
+.heroName{font-family:var(--body);font-weight:600;letter-spacing:-.03em;color:#fff;font-size:clamp(44px,12vw,72px)}
+.age b{color:var(--accent3)}
+.heroDate{color:#fff}
+.heading{font-family:var(--body);font-weight:600;letter-spacing:-.02em;font-size:clamp(28px,7.5vw,38px)}
+.photo{border:6px solid var(--accent3)}
+.eventName{font-family:var(--body);font-weight:600;font-size:24px}
+.unit b{font-family:var(--body);font-size:28px}
+.action{background:var(--accent2)}

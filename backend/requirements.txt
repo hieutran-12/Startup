@@ -1,0 +1,9 @@
+pydantic-settings
+email-validator
+pwdlib[argon2]
+python-dotenv
+fastapi
+uvicorn
+tzdata
+boto3
+pyjwt

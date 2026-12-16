@@ -1,0 +1,41 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { IconMusic, IconMusicOff } from '@tabler/icons-react';
+import styles from './Music.module.css';
+const defaultMusic = '/templates/assets/sound.mp3';
+export function Music({ src, win, contained = false, onEdit }: { src?: string | null; win?: Window | null; contained?: boolean; onEdit?: () => void }) {
+  const ref = useRef<HTMLAudioElement>(null);
+  const touched = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const play = useCallback(() => {
+    void ref.current?.play().catch(() => setPlaying(false));
+  }, []);
+  useEffect(() => {
+    if (!win || contained) return;
+    const doc = win.document;
+    const start = () => {
+      if (touched.current) return;
+      touched.current = true;
+      play();
+    };
+    doc.addEventListener('pointerdown', start);
+    doc.addEventListener('keydown', start);
+    return () => {
+      doc.removeEventListener('pointerdown', start);
+      doc.removeEventListener('keydown', start);
+    };
+  }, [win, contained, play]);
+  const toggle = () => {
+    touched.current = true;
+    if (ref.current?.paused) play();
+    else ref.current?.pause();
+  };
+  return (
+    <>
+      <audio ref={ref} src={src || defaultMusic} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <button type="button" className={`${styles.music} ${contained ? styles.contained : ''} ${onEdit ? styles.editing : ''}`} aria-pressed={onEdit ? undefined : playing} aria-label={onEdit ? 'Đổi Nhạc Nền' : playing ? 'Tắt Nhạc Nền' : 'Bật Nhạc Nền'} onClick={onEdit ?? toggle}>
+        {playing ? <IconMusic size={22} /> : <IconMusicOff size={22} />}
+      </button>
+    </>
+  );
+}

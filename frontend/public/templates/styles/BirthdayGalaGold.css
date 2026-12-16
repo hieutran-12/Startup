@@ -1,0 +1,14 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#0f0d0b;--paper:#191612;--paper2:#24201b;--ink:#f4e9d0;--soft:#bfae8a;--accent:#c9a44c;--accent2:#8c7334;--accent3:#e8cf86;--leaf:#8c7334;--line:rgba(201,164,76,.6);--rule:rgba(201,164,76,.3);--onAccent:#14110d;--radius:4px;--heroBg:radial-gradient(70% 50% at 50% 38%,rgba(201,164,76,.22) 0%,rgba(201,164,76,0) 70%),#0f0d0b}
+.heroArt{top:7%;left:50%;width:min(520px,120vw);transform:translateX(-50%);opacity:.85}
+.fall i{color:#e8cf86;width:10px}
+.fall i:nth-child(3n){width:14px}
+.kicker{font:600 13px/1 var(--body);letter-spacing:.5em;text-transform:uppercase;color:var(--accent3)}
+.heroName{letter-spacing:.03em;background:linear-gradient(180deg,#f6e3a8 0%,#c9a44c 55%,#8c7334 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.age b{color:var(--accent3)}
+.heading{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(28px,7vw,40px)}
+.event,.unit{border-color:var(--line)}
+.paper{box-shadow:none;border:1px solid var(--rule)}
+.action{border-radius:2px;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.open{border-radius:2px}
+.timeline li{border-color:var(--rule)}

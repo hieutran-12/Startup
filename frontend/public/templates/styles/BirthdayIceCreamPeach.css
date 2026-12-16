@@ -1,0 +1,11 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#fff0e8;--paper:#fff;--paper2:#ffe0d1;--ink:#4a2b22;--soft:#8c6556;--accent:#ff8fa0;--accent2:#b8e6c9;--accent3:#ffd166;--leaf:#9ed8b6;--line:rgba(74,43,34,.4);--rule:rgba(74,43,34,.13);--onAccent:var(--ink);--radius:30px;--heroBg:radial-gradient(110% 70% at 85% 8%,#ffd9cc 0%,#ffd9cc00 60%),radial-gradient(90% 60% at 0% 100%,#e3f6ea 0%,#e3f6ea00 70%),#fff0e8}
+.heroArt{top:4%;right:-8%;width:min(150px,56vw);animation:float 7s ease-in-out infinite}
+.fall i{color:#ff8fa0;width:11px}
+.fall i:nth-child(3n){color:#b8e6c9}
+.fall i:nth-child(3n+1){color:#ffd166}
+.heroName{color:var(--accent)}
+.event,.unit{border:0;box-shadow:0 20px 44px -32px var(--accent)}
+.kicker,.heroName,.eventName,.salutation,.signature,.unit b,.days b,.timeline b,.countdownDone{color:#d6496a}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

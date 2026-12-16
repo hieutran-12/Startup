@@ -1,0 +1,11 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#101a3d;--paper:rgba(255,255,255,.07);--paper2:#1b2a5c;--ink:#eef1ff;--soft:#a9b2d6;--paperInk:#eef1ff;--paperSoft:#a9b2d6;--accent:#ff8a3d;--accent2:#5fb8ff;--accent3:#ffd25e;--leaf:#5fb8ff;--line:rgba(238,241,255,.5);--rule:rgba(238,241,255,.18);--onAccent:#101a3d;--radius:20px;--heroBg:radial-gradient(1.5px 1.5px at 12% 22%,#fff 99%,#0000),radial-gradient(1.5px 1.5px at 78% 12%,#fff 99%,#0000),radial-gradient(1px 1px at 42% 68%,#fff 99%,#0000),radial-gradient(1.5px 1.5px at 88% 58%,#fff 99%,#0000),radial-gradient(1px 1px at 22% 84%,#fff 99%,#0000),radial-gradient(60% 45% at 50% 35%,#22357a 0%,#22357a00 70%),#101a3d}
+.heroArt{top:4%;right:-8%;width:min(170px,56vw);rotate:24deg;animation:float 7s ease-in-out infinite}
+.fall i{color:#ffd25e;width:10px;opacity:.6}
+.fall i:nth-child(3n){color:#fff}
+.paper,.event,.unit{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.paper{box-shadow:none;border:1px solid var(--rule)}
+.heroName{color:var(--accent3)}
+.age b{color:var(--accent)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

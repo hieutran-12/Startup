@@ -1,0 +1,9 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#fffaf2;--paper:#fff;--paper2:#fbecd6;--ink:#3a2a1e;--soft:#7f6b5a;--accent:#ef476f;--accent2:#ffd166;--accent3:#06d6a0;--leaf:#118ab2;--line:rgba(58,42,30,.4);--rule:rgba(58,42,30,.13);--radius:26px;--heroBg:radial-gradient(110% 70% at 85% 8%,#ffe0e8 0%,#ffe0e800 60%),radial-gradient(90% 60% at 0% 100%,#e0f6ef 0%,#e0f6ef00 70%),#fffaf2}
+.heroArt{top:4%;right:-8%;width:min(210px,56vw);animation:spin 30s linear infinite}
+.fall i{color:#ef476f;width:11px}
+.fall i:nth-child(3n){color:#ffd166}
+.fall i:nth-child(3n+1){color:#06d6a0}
+.event,.unit{border:0;box-shadow:0 20px 44px -32px var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

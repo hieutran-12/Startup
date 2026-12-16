@@ -1,0 +1,5899 @@
+[
+  {
+    "key": "AppliqueLaceWhite",
+    "product": "wedding",
+    "name": "Ren Thêu - Trắng",
+    "category": "romantic",
+    "description": "Nền lụa đen mềm mại ôm lấy những tấm giấy trắng viền ren thêu nổi, ảnh cưới đen trắng nghiêng nhẹ trong phong bì ren, điểm thêm hoa mẫu đơn trắng & nhành khô màu be",
+    "tags": [
+      "Ren thêu",
+      "Trắng",
+      "Lụa đen",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "BaroqueBlue",
+    "product": "wedding",
+    "name": "Baroque - Lam",
+    "category": "romantic",
+    "description": "Khung chạm rococo mạ vàng điểm xanh lam phấn nổi trên nền ngà phủ hoa văn damask; hai bên là cuộn lá acanthus & cột trụ cổ điển, khép lại bằng vòng hoa vỏ sò, mang vẻ quý phái châu Âu dịu dàng.",
+    "tags": [
+      "Baroque",
+      "Lam",
+      "Châu Âu",
+      "Cổ điển",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "BaroqueGold",
+    "product": "wedding",
+    "name": "Baroque - Vàng",
+    "category": "romantic",
+    "description": "Cảm hứng kiến trúc Baroque châu Âu: khung hoa văn mạ vàng cầu kỳ, hai cột trụ La Mã & nền damask kem; tông vàng đồng ấm điểm xanh ô-liu, gợi vẻ cổ điển xa hoa & lãng mạn.",
+    "tags": [
+      "Baroque",
+      "Vàng",
+      "Châu Âu",
+      "Cổ điển",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "BaroqueV2DarkBlue",
+    "product": "wedding",
+    "name": "Baroque V2 - Lam Đậm",
+    "category": "romantic",
+    "description": "Nền lam đậm gần đen phủ hoa văn damask, khung gương Baroque mạ vàng hình bầu dục ôm ảnh cưới cùng hoa mẫu đơn xanh navy & kem; đường viền vàng, chữ Times New Roman & EB Garamond, gợi vẻ cổ điển sang trọng kiểu châu Âu.",
+    "tags": [
+      "Baroque",
+      "Lam đậm",
+      "Châu Âu",
+      "Sang trọng",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "BaroqueV2DarkGreen",
+    "product": "wedding",
+    "name": "Baroque V2 - Xanh Đậm",
+    "category": "romantic",
+    "description": "Nền xanh rừng gần đen phủ hoa văn damask, khung tranh Baroque chạm trổ mạ vàng ôm ảnh cưới cùng hoa mẫu đơn xanh thẫm & kem; đường viền vàng, chữ Times New Roman & EB Garamond, gợi vẻ cổ điển sang trọng kiểu châu Âu.",
+    "tags": [
+      "Baroque",
+      "Xanh đậm",
+      "Châu Âu",
+      "Sang trọng",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "BaroqueV2DarkRed",
+    "product": "wedding",
+    "name": "Baroque V2 - Đỏ Đậm",
+    "category": "romantic",
+    "description": "Nền đỏ đậm gần đen phủ hoa văn damask, khung tranh Baroque mạ vàng ôm ảnh cưới cùng hoa mẫu đơn đỏ rượu & kem; đường viền vàng, chữ Times New Roman & Cormorant Garamond, gợi vẻ cổ điển sang trọng kiểu châu Âu.",
+    "tags": [
+      "Baroque",
+      "Đỏ đậm",
+      "Châu Âu",
+      "Sang trọng",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "BohoFloralBrown",
+    "product": "wedding",
+    "name": "Hoa Mộc - Nâu",
+    "category": "nature",
+    "description": "Hoa mộc watercolor với tông nâu ấm áp, thanh nhã",
+    "tags": [
+      "Hoa Mộc",
+      "Nâu",
+      "Hoa",
+      "Rustic"
+    ]
+  },
+  {
+    "key": "BohoFloralGreen",
+    "product": "wedding",
+    "name": "Hoa Mộc - Xanh",
+    "category": "nature",
+    "description": "Hoa mộc watercolor với tông xanh lá thanh nhã trên nền kem trắng",
+    "tags": [
+      "Hoa Mộc",
+      "Xanh",
+      "Hoa",
+      "Rustic"
+    ]
+  },
+  {
+    "key": "BohoFloralPink",
+    "product": "wedding",
+    "name": "Hoa Mộc - Hồng",
+    "category": "nature",
+    "description": "Hoa mộc watercolor với tông hồng ấm lãng mạn trên nền kem trắng",
+    "tags": [
+      "Hoa Mộc",
+      "Hồng",
+      "Hoa",
+      "Rustic"
+    ]
+  },
+  {
+    "key": "BrocadeFlowerRed",
+    "product": "wedding",
+    "name": "Gấm Hoa - Đỏ",
+    "category": "traditional",
+    "description": "Phong cách gấm hoa cổ điển sang trọng với hoa văn brocade, hoa hồng & trụ vàng; tông đỏ nâu trầm trên nền kem ấm, điểm xanh ô liu, lộng lẫy & rực rỡ.",
+    "tags": [
+      "Gấm hoa",
+      "Đỏ",
+      "Cổ điển",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "CallaLilyWhite",
+    "product": "wedding",
+    "name": "Hoa Rum - Trắng",
+    "category": "romantic",
+    "description": "Hoa rum trắng vẽ màu nước nở tràn từ mép trên tấm thiệp giấy kem lấm tấm nhũ vàng, mỗi phần nội dung có một nhành hoa đơn nghiêng nhẹ phía sau; chữ xanh ô liu điểm vàng đồng, huy hiệu bánh cưới, nhẫn & phong thư vẽ tay ở phần lịch trình.",
+    "tags": [
+      "Hoa rum",
+      "Trắng",
+      "Màu nước",
+      "Kem nhũ vàng",
+      "Thanh khiết"
+    ]
+  },
+  {
+    "key": "ChateauBlue",
+    "product": "wedding",
+    "name": "Lâu Đài - Lam",
+    "category": "romantic",
+    "description": "Phong cách lâu đài châu Âu với biệt thự lớn, vòi phun nước & cây bách Ý; tông xanh lam sâu trên nền trắng, font script lãng mạn.",
+    "tags": [
+      "Lâu đài",
+      "Lam",
+      "Châu Âu",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ChateauGreen",
+    "product": "wedding",
+    "name": "Lâu Đài - Xanh",
+    "category": "romantic",
+    "description": "Phong cách lâu đài châu Âu phiên bản vườn xanh, biệt thự nước màu watercolor với cây cối, vòi phun & hoa nhỏ; tông xanh lá rừng trên nền trắng, cảm giác lãng mạn, gần gũi thiên nhiên.",
+    "tags": [
+      "Lâu đài",
+      "Xanh lá",
+      "Châu Âu",
+      "Vườn",
+      "Watercolor"
+    ]
+  },
+  {
+    "key": "CherryBlossomPink",
+    "product": "wedding",
+    "name": "Anh Đào - Hồng",
+    "category": "romantic",
+    "description": "Lãng mạn với sắc hồng hoa anh đào",
+    "tags": [
+      "Lãng mạn",
+      "Hoa anh đào",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ChibiRed",
+    "product": "wedding",
+    "name": "Chibi - Đỏ",
+    "category": "cute",
+    "description": "Dễ thương với phong cách chibi minh họa",
+    "tags": [
+      "Dễ thương",
+      "Chibi",
+      "Minh họa"
+    ]
+  },
+  {
+    "key": "CoBaRed",
+    "product": "wedding",
+    "name": "Cô Ba - Đỏ",
+    "category": "traditional",
+    "description": "Giấy kem ấm, chữ nâu cổ điển & điểm nhấn đỏ son; mây, hoa & đèn lồng có parallax. Phong bì nâu, thẻ kem, con dấu 囍 — gợi áo Nhật Bình & thiệp cổ trang hiện đại.",
+    "tags": [
+      "Cổ phục",
+      "Đỏ",
+      "Giấy kem"
+    ]
+  },
+  {
+    "key": "CrystalFloralBlue",
+    "product": "wedding",
+    "name": "Hoa Thuỷ Tinh - Lam",
+    "category": "romantic",
+    "description": "Hoa văn pha lê tinh xảo & khung hoa màu xanh sứ trên nền kem ấm, điểm tông xanh sứ đậm; cảm giác châu Âu thanh lịch, trong trẻo & lãng mạn.",
+    "tags": [
+      "Hoa pha lê",
+      "Lam",
+      "Châu Âu",
+      "Thanh lịch",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "CrystalFloralGreen",
+    "product": "wedding",
+    "name": "Hoa Thuỷ Tinh - Xanh",
+    "category": "romantic",
+    "description": "Hoa văn pha lê tinh xảo & khung hoa xanh lục ánh vàng trên nền kem ấm, điểm tông xanh ngọc lục đậm; cảm giác châu Âu thanh lịch, trong trẻo & tươi mát.",
+    "tags": [
+      "Hoa pha lê",
+      "Xanh",
+      "Châu Âu",
+      "Thanh lịch",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "CrystalFloralRed",
+    "product": "wedding",
+    "name": "Hoa Thuỷ Tinh - Đỏ",
+    "category": "romantic",
+    "description": "Hoa văn pha lê tinh xảo & khung hoa đỏ ánh vàng trên nền kem ấm, điểm tông đỏ thắm sang trọng; cảm giác châu Âu thanh lịch, ấm áp & rực rỡ.",
+    "tags": [
+      "Hoa pha lê",
+      "Đỏ",
+      "Châu Âu",
+      "Thanh lịch",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "DesertBloomBrown",
+    "product": "wedding",
+    "name": "Hoa Sa Mạc - Nâu",
+    "category": "nature",
+    "description": "Thiệp sa mạc Mexico phóng khoáng trên nền giấy cát ấm: dây cờ giấy cắt papel picado giăng ngang mép trên, chiếc mũ cói nghiêng ở góc, lá cọ khô, xương rồng & những chiếc bình gốm vẽ tay đổ dài hai bên; ảnh cưới lồng khung dệt thổ cẩm, chữ nâu ô liu điểm nâu đất nung.",
+    "tags": [
+      "Boho",
+      "Nâu",
+      "Sa mạc",
+      "Xương rồng",
+      "Mexico"
+    ]
+  },
+  {
+    "key": "DoubleCraneRed",
+    "product": "wedding",
+    "name": "Song Hạc - Đỏ",
+    "category": "traditional",
+    "description": "Nền đỏ son phủ vân giấy, đôi hạc bay qua vầng trăng son cùng mây xanh & mẫu đơn thêu nổi",
+    "tags": [
+      "Cổ điển",
+      "Đỏ",
+      "Hạc"
+    ]
+  },
+  {
+    "key": "DoubleDragonBlue",
+    "product": "wedding",
+    "name": "Song Long - Lam",
+    "category": "traditional",
+    "description": "Lãng mạn với sắc xanh dương nhẹ nhàng",
+    "tags": [
+      "Truyền thống",
+      "Xanh dương",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "DoubleDragonGreen",
+    "product": "wedding",
+    "name": "Song Long - Xanh",
+    "category": "traditional",
+    "description": "Thanh lịch với tông màu xanh lá tự nhiên",
+    "tags": [
+      "Truyền thống",
+      "Xanh lá",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "DoubleDragonRed",
+    "product": "wedding",
+    "name": "Song Long - Đỏ",
+    "category": "traditional",
+    "description": "Phong cách truyền thống với họa tiết rồng đôi",
+    "tags": [
+      "Truyền thống",
+      "Đỏ",
+      "Trang trọng"
+    ]
+  },
+  {
+    "key": "DoubleHappinessGreen",
+    "product": "wedding",
+    "name": "Song Hỷ - Xanh",
+    "category": "traditional",
+    "description": "Chữ Hỷ nền xanh lá, khung ảnh cung, phong bì 囍",
+    "tags": [
+      "Truyền thống",
+      "Xanh",
+      "Chữ Hỷ"
+    ]
+  },
+  {
+    "key": "DoubleHappinessRed",
+    "product": "wedding",
+    "name": "Song Hỷ - Đỏ",
+    "category": "traditional",
+    "description": "Chữ Hỷ trang trọng, khung ảnh cung, phong bì 囍",
+    "tags": [
+      "Truyền thống",
+      "Đỏ",
+      "Chữ Hỷ"
+    ]
+  },
+  {
+    "key": "DoublePhoenixGreen",
+    "product": "wedding",
+    "name": "Song Phụng - Xanh",
+    "category": "traditional",
+    "description": "Thanh lịch với họa tiết đôi phụng hoàng, tông xanh lá",
+    "tags": [
+      "Truyền thống",
+      "Xanh lá",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "DoublePhoenixRed",
+    "product": "wedding",
+    "name": "Song Phụng - Đỏ",
+    "category": "traditional",
+    "description": "Thanh lịch với họa tiết đôi phụng hoàng",
+    "tags": [
+      "Truyền thống",
+      "Đỏ",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "DragonPhoenixBlack",
+    "product": "wedding",
+    "name": "Long Phụng - Huyền",
+    "category": "traditional",
+    "description": "Cổ điển sang trọng với tông đen huyền bí",
+    "tags": [
+      "Cổ điển",
+      "Huyền",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DragonPhoenixBlue",
+    "product": "wedding",
+    "name": "Long Phụng - Lam",
+    "category": "traditional",
+    "description": "Cổ điển với họa tiết rồng phượng truyền thống",
+    "tags": [
+      "Cổ điển",
+      "Lam",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DragonPhoenixGreen",
+    "product": "wedding",
+    "name": "Long Phụng - Xanh",
+    "category": "traditional",
+    "description": "Cổ điển với họa tiết rồng phượng truyền thống",
+    "tags": [
+      "Cổ điển",
+      "Xanh",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DragonPhoenixRed",
+    "product": "wedding",
+    "name": "Long Phụng - Đỏ",
+    "category": "traditional",
+    "description": "Cổ điển với họa tiết rồng phượng truyền thống",
+    "tags": [
+      "Cổ điển",
+      "Đỏ",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DragonPhoenixV2Red",
+    "product": "wedding",
+    "name": "Long Phụng V2 - Đỏ",
+    "category": "traditional",
+    "description": "Cổ điển hiện đại với họa tiết rồng phượng tinh tế",
+    "tags": [
+      "Cổ điển",
+      "Đỏ",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DragonPhoenixV3Red",
+    "product": "wedding",
+    "name": "Long Phụng V3 - Đỏ",
+    "category": "traditional",
+    "description": "Nền đỏ thẫm cổ điển, khung ảnh vòm rồng phượng & họa tiết chim én tinh tế",
+    "tags": [
+      "Cổ điển",
+      "Đỏ",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DragonPhoenixV4Red",
+    "product": "wedding",
+    "name": "Long Phụng V4 - Đỏ",
+    "category": "traditional",
+    "description": "Nền đỏ son rực rỡ, khung ảnh tròn mạ vàng cùng rồng phượng & mây ngũ sắc thêu nổi",
+    "tags": [
+      "Cổ điển",
+      "Đỏ",
+      "Rồng phượng"
+    ]
+  },
+  {
+    "key": "DriedFlowerV2Green",
+    "product": "wedding",
+    "name": "Hoa Khô V2 - Xanh",
+    "category": "nature",
+    "description": "Vòng hoa khô vẽ màu nước ôm lấy tên cô dâu chú rể, lá xanh rêu cùng cúc vàng & hoa chuông xanh trên nền giấy kem",
+    "tags": [
+      "Hoa khô",
+      "Xanh",
+      "Boho",
+      "Vòng hoa",
+      "Màu nước"
+    ]
+  },
+  {
+    "key": "ElegantLeafGreen",
+    "product": "wedding",
+    "name": "Thanh Diệp - Xanh",
+    "category": "nature",
+    "description": "Thanh lịch với tông xanh lá thanh diệp",
+    "tags": [
+      "Thanh lịch",
+      "Xanh lá",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "FloralFiestaYellow",
+    "product": "wedding",
+    "name": "Lễ Hội Hoa - Vàng",
+    "category": "nature",
+    "description": "Thiệp lễ hội dân gian Mexico trên nền giấy kem ấm: dây cờ giấy cắt papel picado giăng ngang mép trên, hoa giấy hồng sen đổ xuống hai bên, bình gốm Talavera vẽ tay, chiếc mũ sombrero & cặp maracas, khép lại bằng tấm chăn serape kẻ sọc; chữ xanh navy, rực rỡ mà ấm áp.",
+    "tags": [
+      "Mexico",
+      "Vàng",
+      "Dân gian",
+      "Hoa giấy",
+      "Rực rỡ"
+    ]
+  },
+  {
+    "key": "FlorenceBrown",
+    "product": "wedding",
+    "name": "Florence - Nâu",
+    "category": "romantic",
+    "description": "Tranh màu nước vẽ thành Florence, mái vòm gạch đỏ của nhà thờ Duomo soi bóng xuống sông Arno, cầu đá phủ hoa hồng & hàng bách Tuscany trong sắc nâu ấm",
+    "tags": [
+      "Florence",
+      "Nâu",
+      "Màu nước",
+      "Phong cảnh"
+    ]
+  },
+  {
+    "key": "FolkFloralBlue",
+    "product": "wedding",
+    "name": "Hoa Màu - Lam",
+    "category": "traditional",
+    "description": "Hoa thêu dân gian châu Âu rực rỡ viền quanh tấm thiệp ngà, chữ xanh than đậm điểm đỏ son; hộp mừng cưới & phong bao cùng một bộ hoa thêu, vui tươi & ấm áp như một tấm khăn tay thủ công.",
+    "tags": [
+      "Dân gian",
+      "Lam",
+      "Thêu",
+      "Hoa",
+      "Rực rỡ"
+    ]
+  },
+  {
+    "key": "GlassGardenBlue",
+    "product": "wedding",
+    "name": "Vườn Kính - Lam",
+    "category": "romantic",
+    "description": "Nền hoa cẩm tú cầu xanh lam phủ kín thiệp, hai tên trong khung kính vòm trong suốt & tấm kính lớn ôm trọn nội dung; tông xanh lam mát cùng chữ trắng, gợi vẻ trong trẻo, mộng mơ kiểu khu vườn.",
+    "tags": [
+      "Vườn",
+      "Lam",
+      "Hoa",
+      "Kính",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "GlassGardenGreen",
+    "product": "wedding",
+    "name": "Vườn Kính - Xanh",
+    "category": "romantic",
+    "description": "Nền hoa mềm mại phủ kín thiệp, hai tên trong khung kính bầu dục trong suốt & tấm kính lớn ôm trọn nội dung; tông xanh vườn trên hoa trắng, gợi vẻ trong trẻo, lãng mạn kiểu khu vườn mùa xuân.",
+    "tags": [
+      "Vườn",
+      "Xanh",
+      "Hoa",
+      "Kính",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "GlassGardenLightGreen",
+    "product": "wedding",
+    "name": "Vườn Kính - Xanh Nhạt",
+    "category": "romantic",
+    "description": "Lá xanh nhạt vẽ màu nước phủ nhẹ khắp thiệp, tên hai bạn nằm trong khung kính vòm trong suốt & tấm kính lớn ôm trọn nội dung; tông xanh ô liu dịu cùng nét vàng mảnh, gợi cảm giác trong trẻo của khu vườn sớm mai.",
+    "tags": [
+      "Vườn",
+      "Xanh nhạt",
+      "Lá",
+      "Kính",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "GlassGardenPink",
+    "product": "wedding",
+    "name": "Vườn Kính - Hồng",
+    "category": "romantic",
+    "description": "Nền hoa mềm mại phủ kín thiệp, hai tên trong khung kính bầu dục trong suốt & tấm kính lớn ôm trọn nội dung; tông hồng phấn trên lá hồng ánh vàng, gợi vẻ ngọt ngào, lãng mạn kiểu khu vườn mùa xuân.",
+    "tags": [
+      "Vườn",
+      "Hồng",
+      "Hoa",
+      "Kính",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "HighlandBrocadeRed",
+    "product": "wedding",
+    "name": "Thổ Cẩm - Đỏ",
+    "category": "traditional",
+    "description": "Giấy ngà vân nhẹ, trên đó là thổ cẩm vùng cao dệt ô trám đỏ, xanh rêu & vàng kim, tua rua buông dọc hai bên; vòng cườm đỏ vàng vắt ngang mép trên, quạt giấy xòe ở góc, hoa dâm bụt đỏ, hoa trắng nhỏ & nhánh lá mạ vàng đổ từ bốn góc; chữ đỏ son điểm xanh lá đậm.",
+    "tags": [
+      "Thổ cẩm",
+      "Đỏ",
+      "Vùng cao",
+      "Hoa dâm bụt",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "HoaKhoOrange",
+    "product": "wedding",
+    "name": "Hoa Khô - Cam",
+    "category": "nature",
+    "description": "Hoa khô cúc vạn thọ vẽ màu nước viền quanh những khung thiệp kem, chữ cam đất trên nền giấy ấm",
+    "tags": [
+      "Hoa khô",
+      "Cam",
+      "Boho",
+      "Màu nước",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "HoaKhoV2Blue",
+    "product": "wedding",
+    "name": "Hoa Khô V2 - Lam",
+    "category": "nature",
+    "description": "Hoa khô vẽ màu nước tông lam & vàng đất trên nền giấy kem, điểm những cánh bướm nhạt xuyên suốt tấm thiệp",
+    "tags": [
+      "Hoa khô",
+      "Lam",
+      "Boho",
+      "Bướm",
+      "Màu nước"
+    ]
+  },
+  {
+    "key": "ImpastoYellow",
+    "product": "wedding",
+    "name": "Impasto - Vàng",
+    "category": "nature",
+    "description": "Giấy kem ấm phủ hoa sơn dày đắp nổi: cánh vàng bơ còn nguyên vệt dao bay, cánh hồng phấn & lá xanh rêu tràn từ bốn góc, chữ xanh ô liu trầm, hai khung ảnh nghiêng viền ô liu làm tâm điểm.",
+    "tags": [
+      "Hoa sơn dầu",
+      "Vàng bơ",
+      "Hồng phấn",
+      "Lãng mạn",
+      "Nhẹ nhàng"
+    ]
+  },
+  {
+    "key": "JasmineGreen",
+    "product": "wedding",
+    "name": "Mai Lan - Xanh",
+    "category": "romantic",
+    "description": "Hoa ngọc lan trắng vẽ màu nước nở quanh vòm cổng mạ vàng, lá xanh lá & nhũ vàng rải trên nền giấy kem; mỗi khối nội dung nằm trên thẻ trắng mờ viền vàng, khối lịch cưới xanh rêu & ba huy hiệu chim, ly rượu, nhẫn cưới ở phần lịch trình.",
+    "tags": [
+      "Hoa ngọc lan",
+      "Xanh lá",
+      "Vòm vàng",
+      "Màu nước",
+      "Trang nhã"
+    ]
+  },
+  {
+    "key": "JasmineRed",
+    "product": "wedding",
+    "name": "Mai Lan - Đỏ",
+    "category": "romantic",
+    "description": "Lan hồ điệp đỏ rượu vẽ trên nền giấy kem phớt hồng in chìm hoa văn lá, tên hai người đặt trong khung vàng uốn cong nhiều cánh; những nhành lan & nụ hoa buông vào từ góc trên bên trái & góc dưới bên phải, lặp lại bên mỗi khối nội dung.",
+    "tags": [
+      "Lan hồ điệp",
+      "Đỏ rượu",
+      "Vàng đồng",
+      "Kem phớt hồng",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "JasmineWhite",
+    "product": "wedding",
+    "name": "Mai Lan - Trắng",
+    "category": "romantic",
+    "description": "Tối giản hiện đại với nền kem trắng & sắc xanh olive",
+    "tags": [
+      "Tối giản",
+      "Hoa",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "LienHoaPink",
+    "product": "wedding",
+    "name": "Liên Hoa - Hồng",
+    "category": "romantic",
+    "description": "Sắc hồng phấn dịu dàng của hoa sen: khung mạ vàng tinh tế cùng những đóa sen vẽ màu nước, tông hồng blush trên nền trắng ngà; chữ EB Garamond & Beau Rivage viết tay, gợi vẻ thanh khiết, lãng mạn & đậm nét truyền thống Á Đông.",
+    "tags": [
+      "Hoa sen",
+      "Hồng",
+      "Thanh lịch",
+      "Hoa",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "LotusV2Green",
+    "product": "wedding",
+    "name": "Liên Hoa V2 - Xanh",
+    "category": "romantic",
+    "description": "Phiên bản thứ hai của dòng Liên Hoa: sen hồng phấn vẽ màu nước cùng những tàu lá sen xanh ngọc tràn vào từ hai bên mép thiệp, trên nền giấy kem ấm; ảnh cưới đặt trong khung bo cánh sen & mọi tiêu đề đều nằm gọn trong viền hoa văn thanh mảnh.",
+    "tags": [
+      "Hoa sen",
+      "Xanh",
+      "Màu nước",
+      "Hoa",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "LotusV3Green",
+    "product": "wedding",
+    "name": "Liên Hoa V3 - Xanh",
+    "category": "romantic",
+    "description": "Sen hồng & lá súng trôi vào từ hai bên lề trên nền giấy hồng phấn in hoa văn damask, mỗi khối nội dung đặt trên một tấm nền xanh rêu viền vàng uốn thành vòm nhọn nhiều cánh; cành hoa đào buông xuống góc trên, những cánh sen rơi dọc mép trái & một dải sen vắt ngang chân thiệp.",
+    "tags": [
+      "Hoa sen",
+      "Xanh rêu",
+      "Hồng phấn",
+      "Vòm cong",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "LoveArtRed",
+    "product": "wedding",
+    "name": "Hoạ Tình - Đỏ",
+    "category": "modern",
+    "description": "Phong cách comic nghệ thuật với nền trắng tinh khôi & điểm nhấn đỏ tươi. Hoạ tiết hoa tim lãng mạn, font chữ handwritten độc đáo. Phong bì đỏ son hiện đại.",
+    "tags": [
+      "Nghệ thuật",
+      "Đỏ",
+      "Comic",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "MahalGold",
+    "product": "wedding",
+    "name": "Mahal - Vàng",
+    "category": "romantic",
+    "description": "Cung điện sa thạch Rajasthan soi bóng bên hồ, voi trang trí lễ hội & giàn hoa giấy đỏ hồng buông dọc hai mép thiệp; khung vòm vàng kim cùng dải hoa văn tinh xảo trên nền kem ấm, gợi vẻ hoàng gia lộng lẫy của một đám cưới Ấn Độ.",
+    "tags": [
+      "Cung điện",
+      "Vàng",
+      "Ấn Độ",
+      "Hoa giấy",
+      "Hoàng gia"
+    ]
+  },
+  {
+    "key": "MahalPink",
+    "product": "wedding",
+    "name": "Mahal - Hồng",
+    "category": "romantic",
+    "description": "Vòm cổng vàng kiểu Mughal mở ra một khu vườn thiên nhiên bên cung điện: lầu mái vòm soi bóng hồ sen, đôi công đứng bên lan can đá, hoa hồng phấn buông xuống hai góc thiệp. Nền kem loang màu nước nhẹ, chữ đỏ mận & xanh ô liu, dịu dàng mà vẫn sang trọng.",
+    "tags": [
+      "Cung điện",
+      "Hồng",
+      "Ấn Độ",
+      "Chim công",
+      "Màu nước"
+    ]
+  },
+  {
+    "key": "MandapDarkred",
+    "product": "wedding",
+    "name": "Mandap - Đỏ đậm",
+    "category": "traditional",
+    "description": "Mandap Nam Ấn trên nền đỏ oxblood: hai cột đá sa thạch quấn vòng hoa nhài, lá chuối xanh & đèn đồng kuthuvilakku dưới chân, vòm vàng kim đội huy hiệu Om, chuông đền treo từ mép thiệp; chữ vàng kim trên nền đỏ thẫm, rực rỡ & trang nghiêm.",
+    "tags": [
+      "Ấn Độ",
+      "Đỏ đậm",
+      "Vàng kim",
+      "Mandap",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "MandapV2Brown",
+    "product": "wedding",
+    "name": "Mandap V2 - Nâu",
+    "category": "traditional",
+    "description": "Mandap Nam Ấn dưới tán chuối: nhà rạp gỗ chạm trổ giữa vườn, dây hoa nhài trắng buông từ mái xuống, đèn đồng & bát hoa dưới chân cột, hoa văn mandala mờ in chìm trên nền giấy ngà; chữ nâu trầm & đồng ăn ảnh, bố cục so le trái phải nhẹ nhàng.",
+    "tags": [
+      "Ấn Độ",
+      "Nâu",
+      "Đồng",
+      "Mandap",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "MandapYellow",
+    "product": "wedding",
+    "name": "Mandap - Vàng",
+    "category": "traditional",
+    "description": "Mandap Nam Ấn trên nền giấy ngà: vòm vàng kim đội huy hiệu chạm trổ, dây hoa cúc vạn thọ & hoa nhài giăng ngang mép trên với đèn đồng cùng chuông đền treo xuống, lá chuối xanh & bình kalash đồng dưới chân, hoa sen & cúc vạn thọ nở hai bên; chữ đỏ mận trên nền ngà ấm, rực rỡ mà dịu dàng.",
+    "tags": [
+      "Ấn Độ",
+      "Vàng",
+      "Vàng kim",
+      "Mandap",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "MarbleLightGreen",
+    "product": "wedding",
+    "name": "Cẩm Thạch - Xanh Nhạt",
+    "category": "elegant",
+    "description": "Nền đá cẩm thạch ngà phớt xanh rêu, điểm cụm thạch anh trắng, lát mã não xanh viền vàng, ngọc trai nước ngọt & những nhành hoa baby phủ nhũ vàng; hai khung ảnh nghiêng viền vàng mảnh làm tâm điểm, cho một tấm thiệp tối giản mà sang trọng.",
+    "tags": [
+      "Ngọc bích",
+      "Xanh lá",
+      "Pha lê",
+      "Đá cẩm thạch",
+      "Tối giản"
+    ]
+  },
+  {
+    "key": "MarbleYellow",
+    "product": "wedding",
+    "name": "Cẩm Thạch - Vàng",
+    "category": "romantic",
+    "description": "Nền đá cẩm thạch trắng ngà vân vàng óng, những nhành lúa mạ vàng vươn vào từ hai mép thiệp, ảnh cưới nghiêng nhẹ trong khung chỉ vàng mảnh & chữ serif nâu đồng sang trọng.",
+    "tags": [
+      "Cẩm thạch",
+      "Vàng",
+      "Sang trọng",
+      "Châu Âu"
+    ]
+  },
+  {
+    "key": "MinimalismBrown",
+    "product": "wedding",
+    "name": "Minimalism - Nâu",
+    "category": "traditional",
+    "description": "Tối giản thanh lịch với nền kem trắng & sắc nâu trầm ấm áp",
+    "tags": [
+      "Tối giản",
+      "Nâu",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "MinimalismDarkBlue",
+    "product": "wedding",
+    "name": "Minimalism - Lam Đậm",
+    "category": "traditional",
+    "description": "Tối giản trên nền giấy ngà, tông xanh navy với hoa xanh vẽ tay & hai tấm ảnh polaroid",
+    "tags": [
+      "Tối giản",
+      "Xanh navy",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "MinimalismDarkBrown",
+    "product": "wedding",
+    "name": "Minimalism - Nâu Đậm",
+    "category": "traditional",
+    "description": "Tối giản trên nền giấy ngà, tông nâu đậm với hoa nâu vẽ tay & một tấm ảnh polaroid lồng trong phong bì",
+    "tags": [
+      "Tối giản",
+      "Nâu đậm",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "MinimalismDarkRed",
+    "product": "wedding",
+    "name": "Minimalism - Đỏ Đậm",
+    "category": "traditional",
+    "description": "Tối giản sang trọng với nền kem, tông đỏ đô, hoa mẫu đơn & dấu sáp trái tim",
+    "tags": [
+      "Tối giản",
+      "Đỏ Đậm",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "MinimalismGreen",
+    "product": "wedding",
+    "name": "Minimalism - Xanh",
+    "category": "traditional",
+    "description": "Tối giản thanh lịch với nền giấy trắng & sắc xanh lá cây thảo mộc",
+    "tags": [
+      "Tối giản",
+      "Xanh",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "MinimalismPurple",
+    "product": "wedding",
+    "name": "Minimalism - Tím",
+    "category": "traditional",
+    "description": "Tối giản dịu dàng trên nền giấy trắng, hoa hồng tím lavender & dấu sáp trái tim mạ vàng",
+    "tags": [
+      "Tối giản",
+      "Tím",
+      "Lavender",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "MinimalismRed",
+    "product": "wedding",
+    "name": "Minimalism - Đỏ",
+    "category": "traditional",
+    "description": "Tối giản thanh lịch với nền trắng tinh tế & sắc đỏ chủ đạo",
+    "tags": [
+      "Tối giản",
+      "Đỏ",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "NhatBinhRed",
+    "product": "wedding",
+    "name": "Nhật Bình - Đỏ",
+    "category": "traditional",
+    "description": "Giấy kem ấm, chữ nâu cổ điển & điểm nhấn đỏ son; mây, hoa & đèn lồng có parallax. Phong bì nâu, thẻ kem, con dấu 囍 — gợi áo Nhật Bình & thiệp cổ trang hiện đại.",
+    "tags": [
+      "Cổ phục",
+      "Đỏ",
+      "Giấy kem"
+    ]
+  },
+  {
+    "key": "NomadBrown",
+    "product": "wedding",
+    "name": "Du Mục - Nâu",
+    "category": "nature",
+    "description": "Thảo nguyên Trung Á vẽ màu nước: lều yurt dưới chân núi tuyết, đoàn ngựa thong dong, rèm tua rua & thảm dệt viền hai bên; chữ nâu óc chó điểm xanh lam đá, ấm áp & phóng khoáng.",
+    "tags": [
+      "Du mục",
+      "Nâu",
+      "Thảo nguyên",
+      "Thảm dệt",
+      "Màu nước"
+    ]
+  },
+  {
+    "key": "PapelPicadoOrange",
+    "product": "wedding",
+    "name": "Papel Picado - Cam",
+    "category": "nature",
+    "description": "Giấy kem lốm đốm, mở ra bằng chiếc phong bì đất nung cắt ren hoa kiểu papel picado, ảnh cưới nghiêng nhô lên khỏi nắp, triện sáp vàng hình xương rồng & hai nan quạt lá cọ khô xòe ra từ hai góc; sao biển san hô & vỏ sò kem nằm hai bên. Các khối nội dung nằm trên tấm nền xanh rêu & đất nung, mỗi tấm viền ren giấy cắt kem với hoa thị ở bốn góc, điểm xương rồng, nhà thờ nhỏ & cồn cát.",
+    "tags": [
+      "Papel picado",
+      "Cam",
+      "Mexico",
+      "Sa mạc",
+      "Xương rồng"
+    ]
+  },
+  {
+    "key": "PorcelainBlue",
+    "product": "wedding",
+    "name": "Bạch Sứ - Lam",
+    "category": "elegant",
+    "description": "Hoa văn xanh lam vẽ nét trên nền sứ kem, khung viền chạm cổ điển & khối lịch cưới xanh navy",
+    "tags": [
+      "Hoa văn xanh",
+      "Trắng lam",
+      "Cổ điển",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "PorcelainBrown",
+    "product": "wedding",
+    "name": "Bạch Sứ - Nâu",
+    "category": "elegant",
+    "description": "Hoa văn vàng nâu vẽ nét trên nền sứ kem, khung vòm cổ điển & khối lịch cưới vàng đồng ấm",
+    "tags": [
+      "Hoa văn vàng",
+      "Nâu kem",
+      "Cổ điển",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "PorcelainRed",
+    "product": "wedding",
+    "name": "Bạch Sứ - Đỏ",
+    "category": "elegant",
+    "description": "Hoa văn đỏ vẽ nét trên nền sứ kem, khung viền chạm cổ điển & khối lịch cưới đỏ trầm",
+    "tags": [
+      "Hoa văn đỏ",
+      "Trắng đỏ",
+      "Cổ điển",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "PorcelainV2Green",
+    "product": "wedding",
+    "name": "Bạch Sứ V2 - Xanh",
+    "category": "traditional",
+    "description": "Hoa trắng vẽ tay trên nền lá xanh ô liu, thẻ bo tròn viền xanh rêu & khối lịch cưới xanh trầm",
+    "tags": [
+      "Hoa trắng",
+      "Xanh ô liu",
+      "Cổ điển",
+      "Trang nhã"
+    ]
+  },
+  {
+    "key": "PorcelainV2Pink",
+    "product": "wedding",
+    "name": "Bạch Sứ V2 - Hồng",
+    "category": "romantic",
+    "description": "Hoa mẫu đơn hồng vẽ tay phủ khắp nền sứ kem, thẻ bờ bo tròn viền vàng ô liu & khối lịch cưới hồng phấn",
+    "tags": [
+      "Hoa mẫu đơn",
+      "Hồng phấn",
+      "Cổ điển",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "PorcelainV2Red",
+    "product": "wedding",
+    "name": "Bạch Sứ II - Đỏ",
+    "category": "traditional",
+    "description": "Hoa đỏ vẽ tay phủ khắp nền sứ kem, thẻ bo tròn viền đỏ mảnh & khối lịch cưới đỏ trầm",
+    "tags": [
+      "Hoa đỏ",
+      "Sứ kem",
+      "Cổ điển",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "QasrBlue",
+    "product": "wedding",
+    "name": "Thanh Cung - Lam",
+    "category": "romantic",
+    "description": "Cung điện Hồi giáo mái vòm lam ngọc soi bóng giữa rặng cọ, rèm lụa xanh rêu buông hai bên cùng đèn lồng đồng treo lơ lửng; nền giấy ngà ấm điểm hoa nhài trắng & những đường viền vàng tinh xảo, gợi vẻ vương giả dịu dàng của một đám cưới phương Đông.",
+    "tags": [
+      "Cung điện",
+      "Xanh",
+      "Hồi giáo",
+      "Đèn lồng",
+      "Hoàng gia"
+    ]
+  },
+  {
+    "key": "QasrGold",
+    "product": "wedding",
+    "name": "Thanh Cung - Vàng",
+    "category": "romantic",
+    "description": "Cảm hứng cung điện Ả Rập tráng lệ với ốc đảo cọ & hình minh họa cặp đôi tay trong tay trên nền kem ấm; điểm xuyết những đường viền vàng kim & hoa lá ốc đảo, gợi vẻ vương giả, sang trọng kiểu Trung Đông.",
+    "tags": [
+      "Cung điện",
+      "Vàng",
+      "Trung Đông",
+      "Ốc đảo",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "QasrGreen",
+    "product": "wedding",
+    "name": "Thanh Cung - Xanh",
+    "category": "romantic",
+    "description": "Cảm hứng cung điện châu Âu mái vòm với hình minh họa cặp đôi trong trang phục xanh sage trên nền kem ấm; điểm xuyết hoa hồng trắng, lá bạch đàn & những đường viền vàng tinh tế, gợi vẻ thanh lịch & lãng mạn kiểu vườn.",
+    "tags": [
+      "Cung điện",
+      "Xanh",
+      "Châu Âu",
+      "Thanh lịch",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "QasrPink",
+    "product": "wedding",
+    "name": "Thanh Cung - Hồng",
+    "category": "romantic",
+    "description": "Cung điện mái vòm trắng soi bóng xuống hồ nước lặng, hàng cọ & những vòm cổng chạm ngà buông dọc hai bên, trăng lưỡi liềm dát vàng treo giữa bầu trời hồng đào lúc bình minh; nền giấy phớt hồng điểm hoa đào & chỉ vàng mảnh, gợi một đám cưới hoàng gia dịu dàng & lãng mạn.",
+    "tags": [
+      "Cung điện",
+      "Hồng",
+      "Hồi giáo",
+      "Ốc đảo",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "RivieraBlue",
+    "product": "wedding",
+    "name": "Riviera - Lam",
+    "category": "romantic",
+    "description": "Tranh màu nước vẽ ngôi làng bên hồ dưới chân núi kiểu Riviera, tông xanh lam & những nhánh hoa nở rực, nhẹ nhàng & thơ mộng",
+    "tags": [
+      "Riviera",
+      "Lam",
+      "Màu nước",
+      "Phong cảnh"
+    ]
+  },
+  {
+    "key": "RoyalBlue",
+    "product": "wedding",
+    "name": "Hoàng Kim - Lam",
+    "category": "traditional",
+    "description": "Sang trọng hoàng gia với nền xanh lam thẫm & điểm nhấn vàng kim",
+    "tags": [
+      "Sang trọng",
+      "Lam",
+      "Vàng kim"
+    ]
+  },
+  {
+    "key": "RoyalGreen",
+    "product": "wedding",
+    "name": "Hoàng Kim - Xanh",
+    "category": "traditional",
+    "description": "Sang trọng hoàng gia với nền xanh lục thẫm & điểm nhấn vàng kim",
+    "tags": [
+      "Sang trọng",
+      "Xanh lá",
+      "Vàng kim"
+    ]
+  },
+  {
+    "key": "RoyalRed",
+    "product": "wedding",
+    "name": "Hoàng Kim - Đỏ",
+    "category": "traditional",
+    "description": "Sang trọng hoàng gia với nền đỏ thẫm & điểm nhấn vàng kim",
+    "tags": [
+      "Sang trọng",
+      "Đỏ",
+      "Vàng kim"
+    ]
+  },
+  {
+    "key": "RoyalV2Green",
+    "product": "wedding",
+    "name": "Hoàng Kim II - Xanh",
+    "category": "traditional",
+    "description": "Hoàng gia xanh lục thẫm với khung vàng kim & hoa hồng trắng sang trọng",
+    "tags": [
+      "Sang trọng",
+      "Xanh lá",
+      "Hoa hồng trắng"
+    ]
+  },
+  {
+    "key": "RoyalV2Purple",
+    "product": "wedding",
+    "name": "Hoàng Kim II - Tím",
+    "category": "traditional",
+    "description": "Nền tím hoàng gia với khung vàng kim & hoa mẫu đơn tím sang trọng",
+    "tags": [
+      "Sang trọng",
+      "Tím",
+      "Hoa mẫu đơn"
+    ]
+  },
+  {
+    "key": "RoyalV2Red",
+    "product": "wedding",
+    "name": "Hoàng Kim II - Đỏ",
+    "category": "traditional",
+    "description": "Hoàng gia đỏ rượu vang với khung vàng kim & hoa hồng trắng sang trọng",
+    "tags": [
+      "Sang trọng",
+      "Đỏ",
+      "Hoa hồng trắng"
+    ]
+  },
+  {
+    "key": "SanMiguelYellow",
+    "product": "wedding",
+    "name": "San Miguel - Vàng",
+    "category": "romantic",
+    "description": "Tranh màu nước vẽ thị trấn thuộc địa Mexico, nhà thờ mái vòm vàng ochre, đài phun nước đá & hoa giấy hồng đổ xuống hai bên",
+    "tags": [
+      "San Miguel",
+      "Vàng",
+      "Màu nước",
+      "Hoa giấy"
+    ]
+  },
+  {
+    "key": "SantoriniBlue",
+    "product": "wedding",
+    "name": "Santorini - Lam",
+    "category": "romantic",
+    "description": "Tranh màu nước vẽ đảo Hy Lạp, những ngôi nhà trắng mái vòm xanh lam nối nhau xuống bậc đá, biển Aegean trong vắt & hoa giấy hồng rủ bên vách đá",
+    "tags": [
+      "Santorini",
+      "Lam",
+      "Màu nước",
+      "Biển đảo"
+    ]
+  },
+  {
+    "key": "SarayaGold",
+    "product": "wedding",
+    "name": "Kim Điện - Vàng",
+    "category": "romantic",
+    "description": "Cổng vòm Ma-rốc mạ vàng với những chiếc đèn lồng buông rủ, thư pháp Ả Rập & các cụm hồng trắng trên nền gấm kem ấm; điểm xuyết đường viền vàng kim & bóng dáng cung điện, gợi vẻ vương giả, sang trọng kiểu Trung Đông.",
+    "tags": [
+      "Cung điện",
+      "Vàng",
+      "Trung Đông",
+      "Cổng vòm",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "SavannaOrange",
+    "product": "wedding",
+    "name": "Thảo Nguyên - Cam",
+    "category": "nature",
+    "description": "Thảo nguyên châu Phi vẽ màu nước trên nền giấy cát: những tán keo xòe rộng trên đồi cồn thoai thoải, một chú hươu cao cổ đứng in bóng hoàng hôn, trống djembe & dải hoa văn dệt hình chữ chi chạy ngang mép trên cùng mép dưới; vòng tròn mặt trời đồng tâm màu cam đất & xanh ô liu điểm hai bên, hai khung ảnh nghiêng viền đất nung làm tâm điểm.",
+    "tags": [
+      "Châu Phi",
+      "Cam đất",
+      "Cây keo",
+      "Hoàng hôn",
+      "Hoa văn dệt"
+    ]
+  },
+  {
+    "key": "SilkFloraBrown",
+    "product": "wedding",
+    "name": "Hoa Lụa - Nâu",
+    "category": "romantic",
+    "description": "Thiệp cưới tối giản tông ấm, nhấn vào typography & nội dung, phù hợp phong cách thanh lịch hiện đại",
+    "tags": [
+      "Tối giản",
+      "Typography",
+      "Nâu",
+      "Warm"
+    ]
+  },
+  {
+    "key": "SilkRibbonDarkRed",
+    "product": "wedding",
+    "name": "Tơ Duyên - Đỏ Đậm",
+    "category": "romantic",
+    "description": "Hoa phong quỳ đỏ rượu vang nở trên nền giấy trắng tinh, dải lụa đỏ thẫm uốn quanh từng phần nội dung cùng những nét cong mảnh như sợi tơ; chữ đỏ đô, bố cục so le trái phải, gợi vẻ lãng mạn & sang trọng.",
+    "tags": [
+      "Hoa phong quỳ",
+      "Đỏ đậm",
+      "Lụa",
+      "Tối giản",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "SilkRibbonGreen",
+    "product": "wedding",
+    "name": "Tơ Duyên - Xanh",
+    "category": "romantic",
+    "description": "Hoa rum trắng nở trên nền giấy trắng tinh, dải lụa xanh rêu mềm mại uốn quanh từng phần nội dung cùng những nét cong mảnh như sợi tơ; chữ xanh ô liu, bố cục so le trái phải, gợi vẻ tinh giản & thanh lịch.",
+    "tags": [
+      "Hoa rum",
+      "Xanh",
+      "Lụa",
+      "Tối giản",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "SilkRibbonPink",
+    "product": "wedding",
+    "name": "Tơ Duyên - Hồng",
+    "category": "romantic",
+    "description": "Hoa sen hồng phớt nở trên nền giấy trắng tinh, dải lụa hồng mềm mại uốn quanh từng phần nội dung cùng những nét cong mảnh như sợi tơ; chữ hồng phấn, bố cục so le trái phải, gợi vẻ dịu dàng & tinh khôi.",
+    "tags": [
+      "Hoa sen",
+      "Hồng",
+      "Lụa",
+      "Tối giản",
+      "Dịu dàng"
+    ]
+  },
+  {
+    "key": "SongHyV2Red",
+    "product": "wedding",
+    "name": "Song Hỷ V2 - Đỏ",
+    "category": "traditional",
+    "description": "Thiệp giấy kem chữ Hỷ, ảnh khung vòm, hoa văn sóng nước",
+    "tags": [
+      "Truyền thống",
+      "Đỏ",
+      "Chữ Hỷ"
+    ]
+  },
+  {
+    "key": "SpringGardenBlue",
+    "product": "wedding",
+    "name": "Vườn Xuân - Lam",
+    "category": "nature",
+    "description": "Thiên nhiên thanh lịch với sắc xanh lam dịu mát",
+    "tags": [
+      "Thiên nhiên",
+      "Xanh dương",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "SpringGardenGreen",
+    "product": "wedding",
+    "name": "Vườn Xuân - Xanh",
+    "category": "nature",
+    "description": "Thiên nhiên tươi mát với họa tiết lá cây",
+    "tags": [
+      "Thiên nhiên",
+      "Xanh lá",
+      "Thanh bình"
+    ]
+  },
+  {
+    "key": "SpringGardenRed",
+    "product": "wedding",
+    "name": "Vườn Xuân - Đỏ",
+    "category": "nature",
+    "description": "Thiên nhiên ấm áp với sắc đỏ tươi tắn",
+    "tags": [
+      "Thiên nhiên",
+      "Đỏ",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "SunflowerYellow",
+    "product": "wedding",
+    "name": "Hoa Hướng Dương",
+    "category": "nature",
+    "description": "Hoa hướng dương vẽ màu nước trên nền kem ấm, tiêu đề tông hổ phách & chữ xanh ô liu, rực rỡ mà vẫn dịu mắt",
+    "tags": [
+      "Hướng dương",
+      "Vàng",
+      "Màu nước",
+      "Ấm áp",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "WildflowerPink",
+    "product": "wedding",
+    "name": "Hoa Dại - Hồng",
+    "category": "romantic",
+    "description": "Tranh màu nước vẽ hoa dại hồng, vàng & xanh biếc cùng tán lá non buông từ bốn phía khung thiệp, nền giấy phớt hồng dịu & những cánh hoa rơi nhẹ suốt chiều dài tấm thiệp",
+    "tags": [
+      "Hoa dại",
+      "Hồng",
+      "Màu nước",
+      "Nhẹ nhàng"
+    ]
+  },
+  {
+    "key": "BirthdayBalloonPink",
+    "product": "birthday",
+    "name": "Bóng Bay - Hồng",
+    "category": "cute",
+    "description": "Nền hồng phấn với chùm bóng bay pastel bồng bềnh, hoa giấy rơi nhẹ & khung ảnh vòm, ngọt ngào cho sinh nhật bé gái hay một bữa tiệc thật dễ thương.",
+    "tags": [
+      "Bóng bay",
+      "Hồng",
+      "Pastel",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayGalaGold",
+    "product": "birthday",
+    "name": "Dạ Tiệc - Vàng Đen",
+    "category": "elegant",
+    "description": "Nền đen sâu, chòm sao & khung art deco viền vàng ánh kim, tên & số tuổi mạ vàng nổi bật, dành cho một đêm sinh nhật người lớn thật sang trọng.",
+    "tags": [
+      "Art deco",
+      "Vàng",
+      "Đen",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "BirthdayConfettiBlue",
+    "product": "birthday",
+    "name": "Hoa Giấy - Xanh",
+    "category": "modern",
+    "description": "Bìa xanh biển tươi, hoa giấy nhiều màu tung bay & ảnh tròn viền vàng, chữ hiện đại khỏe khoắn, năng động cho tuổi teen & mọi bữa tiệc vui.",
+    "tags": [
+      "Hoa giấy",
+      "Xanh",
+      "Hiện đại",
+      "Vui nhộn"
+    ]
+  },
+  {
+    "key": "ChristmasSnowRed",
+    "product": "christmas",
+    "name": "Tuyết Rơi - Đỏ",
+    "category": "romantic",
+    "description": "Nền đỏ nhung, tuyết trắng rơi chậm, nhành thông & quả châu vàng, lá thư viền chỉ nổi, ấm áp như một đêm Giáng Sinh bên nhau.",
+    "tags": [
+      "Tuyết",
+      "Đỏ",
+      "Thông",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "ChristmasPineGreen",
+    "product": "christmas",
+    "name": "Rừng Thông - Xanh",
+    "category": "nature",
+    "description": "Nền xanh thông đậm, đồi tuyết trắng & hàng thông nhỏ dưới ánh sao, ảnh vòm viền trắng, mộc mạc & lãng mạn cho mùa đông của hai người.",
+    "tags": [
+      "Rừng thông",
+      "Xanh",
+      "Tuyết",
+      "Mộc mạc"
+    ]
+  },
+  {
+    "key": "ChristmasStarNavy",
+    "product": "christmas",
+    "name": "Ngôi Sao - Xanh Đêm",
+    "category": "elegant",
+    "description": "Nền xanh đêm, chòm sao bạc & những vì sao rơi lấp lánh, lá thư trong suốt như sương, thanh lịch cho lời nhắn dịu dàng đêm Noel.",
+    "tags": [
+      "Ngôi sao",
+      "Xanh đêm",
+      "Bạc",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "WomensDayTulipPink",
+    "product": "womensDay",
+    "name": "Tulip - Hồng",
+    "category": "cute",
+    "description": "Nền hồng phấn, đóa tulip nghiêng mình & cánh hoa rơi nhẹ, ảnh vòm viền trắng, tươi tắn như một ngày xuân dành cho phái đẹp.",
+    "tags": [
+      "Tulip",
+      "Hồng",
+      "Mùa xuân",
+      "Dịu dàng"
+    ]
+  },
+  {
+    "key": "WomensDayLilacPurple",
+    "product": "womensDay",
+    "name": "Tử Đinh Hương - Tím",
+    "category": "elegant",
+    "description": "Nền tím oải hương, chùm tử đinh hương & khung viền mảnh hai lớp, chữ nghiêng thanh thoát, nhẹ nhàng & tinh tế.",
+    "tags": [
+      "Tử đinh hương",
+      "Tím",
+      "Viền mảnh",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "WomensDayPeonyCoral",
+    "product": "womensDay",
+    "name": "Mẫu Đơn - San Hô",
+    "category": "romantic",
+    "description": "Nền kem ấm, đóa mẫu đơn san hô nở rộ & ảnh polaroid nghiêng, cánh hoa bay, rạng rỡ & đầy yêu thương.",
+    "tags": [
+      "Mẫu đơn",
+      "San hô",
+      "Polaroid",
+      "Rạng rỡ"
+    ]
+  },
+  {
+    "key": "VNWomensDayLotusPink",
+    "product": "vietnameseWomensDay",
+    "name": "Sen Hồng",
+    "category": "traditional",
+    "description": "Đóa sen hồng nở trên mặt nước, cánh sen rơi & những khối bo tròn mềm mại, thanh khiết & đậm chất Việt cho ngày 20/10.",
+    "tags": [
+      "Sen",
+      "Hồng",
+      "Truyền thống",
+      "Thanh khiết"
+    ]
+  },
+  {
+    "key": "VNWomensDaySilkRed",
+    "product": "vietnameseWomensDay",
+    "name": "Lụa Đỏ",
+    "category": "traditional",
+    "description": "Nền lụa đỏ vân chéo, nơ vàng & khung góc mạ vàng, trang trọng & duyên dáng như tà áo dài ngày lễ.",
+    "tags": [
+      "Lụa",
+      "Đỏ",
+      "Vàng",
+      "Áo dài"
+    ]
+  },
+  {
+    "key": "VNWomensDayOrchidCream",
+    "product": "vietnameseWomensDay",
+    "name": "Lan Trắng - Kem",
+    "category": "elegant",
+    "description": "Nền kem tối giản, nhành lan hồng uốn cong & bố cục hai cột trên máy tính, chữ nghiêng thanh lịch, nhẹ nhàng mà sang trọng.",
+    "tags": [
+      "Hoa lan",
+      "Kem",
+      "Tối giản",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ValentineRoseRed",
+    "product": "valentine",
+    "name": "Hoa Hồng - Đỏ",
+    "category": "romantic",
+    "description": "Nền đỏ rượu vang, đóa hồng thắm & cánh hoa rơi, ảnh vòm & lá thư trắng ngà, nồng nàn cho một đêm 14/2.",
+    "tags": [
+      "Hoa hồng",
+      "Đỏ rượu",
+      "Nồng nàn",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineHeartPink",
+    "product": "valentine",
+    "name": "Trái Tim - Hồng",
+    "category": "cute",
+    "description": "Nền hồng kẹo ngọt, đường nhịp tim & những trái tim bay, ảnh tròn viền đôi, đáng yêu & tinh nghịch.",
+    "tags": [
+      "Trái tim",
+      "Hồng",
+      "Đáng yêu",
+      "Ngọt ngào"
+    ]
+  },
+  {
+    "key": "ValentineLetterCream",
+    "product": "valentine",
+    "name": "Thư Tình - Kem",
+    "category": "elegant",
+    "description": "Phong bì giấy kem với dấu sáp đỏ hình trái tim, lá thư kẻ dòng như viết tay, cổ điển & đầy hoài niệm.",
+    "tags": [
+      "Phong bì",
+      "Kem",
+      "Dấu sáp",
+      "Cổ điển"
+    ]
+  },
+  {
+    "key": "TeachersDayChalkGreen",
+    "product": "teachersDay",
+    "name": "Bảng Phấn - Xanh",
+    "category": "cute",
+    "description": "Bìa bảng đen khung gỗ với nét phấn vẽ tay, lá thư trên giấy kẻ ô học trò & quả táo đỏ, gợi nhớ những ngày ngồi trên ghế nhà trường.",
+    "tags": [
+      "Bảng phấn",
+      "Xanh",
+      "Học trò",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "TeachersDayBookBlue",
+    "product": "teachersDay",
+    "name": "Trang Sách - Xanh",
+    "category": "modern",
+    "description": "Tông xanh học thuật, cuốn sách mở & cây bút chì, bố cục hai cột trên máy tính, trang nhã cho lời tri ân thầy cô.",
+    "tags": [
+      "Sách",
+      "Xanh",
+      "Hiện đại",
+      "Trang nhã"
+    ]
+  },
+  {
+    "key": "TeachersDayBloomYellow",
+    "product": "teachersDay",
+    "name": "Hoa Cúc - Vàng",
+    "category": "nature",
+    "description": "Nền vàng nắng, đóa cúc xoay chậm & ảnh polaroid nghiêng, cánh hoa rơi, tươi sáng như bó hoa tặng thầy cô.",
+    "tags": [
+      "Hoa cúc",
+      "Vàng",
+      "Tươi sáng",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "BirthdayCupcakeMint",
+    "product": "birthday",
+    "name": "Cupcake - Xanh Bạc Hà",
+    "category": "cute",
+    "description": "Nền xanh bạc hà mát lành, bánh cupcake kem hồng rắc cốm nhiều màu & ảnh polaroid nghiêng nhẹ, ngọt ngào cho sinh nhật của bé.",
+    "tags": [
+      "Cupcake",
+      "Bạc hà",
+      "Pastel",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayPartyHatYellow",
+    "product": "birthday",
+    "name": "Mũ Tiệc - Vàng Nắng",
+    "category": "cute",
+    "description": "Nền vàng nắng rực rỡ, mũ tiệc chấm bi & hoa giấy tung bay, tên bé nổi bật với bóng đổ màu, khuấy động mọi bữa tiệc sinh nhật.",
+    "tags": [
+      "Mũ tiệc",
+      "Vàng",
+      "Vui nhộn",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayBuntingCream",
+    "product": "birthday",
+    "name": "Cờ Dây - Kem Cổ Điển",
+    "category": "traditional",
+    "description": "Giấy kem cổ điển, dây cờ đuôi nheo đỏ, xanh & vàng chăng ngang bìa, khung ảnh viền mảnh, ấm cúng như một buổi tiệc vườn nhà xưa.",
+    "tags": [
+      "Cờ dây",
+      "Kem",
+      "Cổ điển",
+      "Ấm cúng"
+    ]
+  },
+  {
+    "key": "BirthdayCrownPurple",
+    "product": "birthday",
+    "name": "Vương Miện - Tím Công Chúa",
+    "category": "cute",
+    "description": "Sắc tím lavender mộng mơ, vương miện vàng đính đá & những vì sao lấp lánh rơi, ảnh bầu dục viền kép, dành cho công chúa nhỏ.",
+    "tags": [
+      "Vương miện",
+      "Tím",
+      "Công chúa",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayRocketNavy",
+    "product": "birthday",
+    "name": "Tên Lửa - Xanh Vũ Trụ",
+    "category": "cute",
+    "description": "Bầu trời đêm xanh thẫm đầy sao, tên lửa cam rực phóng lên & hành tinh có vành, ảnh tròn như ô cửa phi thuyền, cho phi hành gia nhí.",
+    "tags": [
+      "Vũ trụ",
+      "Tên lửa",
+      "Xanh navy",
+      "Bé trai"
+    ]
+  },
+  {
+    "key": "BirthdayRainbowPastel",
+    "product": "birthday",
+    "name": "Cầu Vồng - Pastel",
+    "category": "cute",
+    "description": "Cầu vồng pastel vắt ngang bầu trời xanh nhạt, mây trắng bồng bềnh & khung ảnh vòm, tươi sáng như nụ cười của bé.",
+    "tags": [
+      "Cầu vồng",
+      "Pastel",
+      "Mây",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayToastChampagne",
+    "product": "birthday",
+    "name": "Nâng Ly - Champagne",
+    "category": "elegant",
+    "description": "Tông champagne & be sang trọng, hai ly rượu chạm nhau lấp lánh, bố cục chia đôi hiện đại cùng chữ in hoa giãn rộng, cho buổi tiệc người lớn.",
+    "tags": [
+      "Champagne",
+      "Be",
+      "Sang trọng",
+      "Người lớn"
+    ]
+  },
+  {
+    "key": "BirthdayDiscoPurple",
+    "product": "birthday",
+    "name": "Disco - Tím Neon",
+    "category": "modern",
+    "description": "Nền tím đêm, quả cầu disco lấp lánh & tên phát sáng neon hồng, ảnh dạng vé vào cửa đục lỗ, cho một đêm sinh nhật quẩy hết mình.",
+    "tags": [
+      "Disco",
+      "Neon",
+      "Tím",
+      "Tuổi teen"
+    ]
+  },
+  {
+    "key": "BirthdayIceCreamPeach",
+    "product": "birthday",
+    "name": "Kem Ốc Quế - Đào",
+    "category": "cute",
+    "description": "Tông đào mùa hè, cây kem ốc quế dâu & bạc hà rắc cốm, khung ảnh vòm mềm mại, mát lành cho sinh nhật bé hay hội bạn thân.",
+    "tags": [
+      "Kem",
+      "Đào",
+      "Mùa hè",
+      "Ngọt ngào"
+    ]
+  },
+  {
+    "key": "BirthdayLongevityRed",
+    "product": "birthday",
+    "name": "Mừng Thọ - Đỏ Son",
+    "category": "traditional",
+    "description": "Nền đỏ son trang trọng, quả đào tiên & mây lành viền vàng, góc khung hoa văn cổ điển, kính cẩn cho lễ mừng thọ ông bà.",
+    "tags": [
+      "Mừng thọ",
+      "Đỏ",
+      "Vàng",
+      "Ông bà"
+    ]
+  },
+  {
+    "key": "BirthdayMinimalBeige",
+    "product": "birthday",
+    "name": "Tối Giản - Be Than",
+    "category": "modern",
+    "description": "Tông be & than chì tối giản, những ngọn nến mảnh, bố cục chia đôi & chữ in hoa giãn rộng, tinh tế cho người lớn yêu sự đơn giản.",
+    "tags": [
+      "Tối giản",
+      "Be",
+      "Nến",
+      "Người lớn"
+    ]
+  },
+  {
+    "key": "BirthdayGardenParty",
+    "product": "birthday",
+    "name": "Tiệc Vườn - Xanh Lá",
+    "category": "nature",
+    "description": "Khu vườn xanh mát với dây đèn nhỏ chăng ngang, bó hoa đất nung & nhành lá, khung ảnh vòm, cho buổi tiệc sinh nhật ngoài trời.",
+    "tags": [
+      "Tiệc vườn",
+      "Xanh lá",
+      "Dây đèn",
+      "Ngoài trời"
+    ]
+  },
+  {
+    "key": "BirthdayTeddyBeige",
+    "product": "birthday",
+    "name": "Thôi Nôi - Gấu Bông",
+    "category": "cute",
+    "description": "Tông be sữa dịu dàng, chú gấu bông đeo nơ & ảnh tròn viền mềm, ấm áp cho tiệc thôi nôi tròn một tuổi của bé.",
+    "tags": [
+      "Thôi nôi",
+      "Gấu bông",
+      "Be",
+      "Em bé"
+    ]
+  },
+  {
+    "key": "ChristmasOrnamentGold",
+    "product": "christmas",
+    "name": "Quả Châu - Vàng Ngà",
+    "category": "elegant",
+    "description": "Nền ngà ấm, những quả châu đỏ & vàng treo lắc lư, khung ảnh bầu dục viền kép & góc hoa văn, thanh lịch cho mùa lễ hội.",
+    "tags": [
+      "Quả châu",
+      "Vàng",
+      "Ngà",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ChristmasCandyCaneStripe",
+    "product": "christmas",
+    "name": "Kẹo Gậy - Sọc Đỏ",
+    "category": "cute",
+    "description": "Bìa sọc chéo đỏ trắng như kẹo gậy, nhành ô rô xanh & ảnh polaroid, ngọt ngào tinh nghịch cho một mùa Noel thật vui.",
+    "tags": [
+      "Kẹo gậy",
+      "Sọc",
+      "Đỏ trắng",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasSnowmanBlue",
+    "product": "christmas",
+    "name": "Người Tuyết - Xanh Băng",
+    "category": "cute",
+    "description": "Sắc xanh băng trong trẻo, chú người tuyết quàng khăn đỏ & bông tuyết rơi, khung ảnh vòm, đáng yêu cho mùa đông của hai người.",
+    "tags": [
+      "Người tuyết",
+      "Xanh băng",
+      "Tuyết",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasWreathGreen",
+    "product": "christmas",
+    "name": "Vòng Nguyệt Quế - Xanh Thông",
+    "category": "traditional",
+    "description": "Nền xanh thông đậm, vòng hoa Giáng Sinh đính quả đỏ & nơ, khung ảnh viền vàng cổ điển, ấm áp truyền thống cho đêm Noel.",
+    "tags": [
+      "Vòng hoa",
+      "Xanh thông",
+      "Đỏ",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "ChristmasBellGold",
+    "product": "christmas",
+    "name": "Chuông Vàng - Đỏ Rượu",
+    "category": "elegant",
+    "description": "Đỏ rượu vang sâu lắng, đôi chuông vàng thắt nơ ngân vang, chữ mạ vàng & góc hoa văn, sang trọng cho đêm Giáng Sinh lãng mạn.",
+    "tags": [
+      "Chuông",
+      "Đỏ rượu",
+      "Vàng",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ChristmasGingerbreadBrown",
+    "product": "christmas",
+    "name": "Bánh Gừng - Nâu Quế",
+    "category": "cute",
+    "description": "Nền chấm bi màu quế, chàng bánh gừng tươi cười & cốc cacao nóng, ảnh dạng vé đục lỗ, thơm ngọt như căn bếp ngày Noel.",
+    "tags": [
+      "Bánh gừng",
+      "Nâu",
+      "Cacao",
+      "Ấm cúng"
+    ]
+  },
+  {
+    "key": "ChristmasHollyCream",
+    "product": "christmas",
+    "name": "Nhành Ô Rô - Kem",
+    "category": "nature",
+    "description": "Giấy kem tinh khôi, nhành ô rô xanh đậm điểm quả đỏ ở hai góc, khung ảnh vòm, giản dị & bình yên cho một Giáng Sinh ấm áp.",
+    "tags": [
+      "Ô rô",
+      "Kem",
+      "Xanh lá",
+      "Tối giản"
+    ]
+  },
+  {
+    "key": "ChristmasTreeMinimal",
+    "product": "christmas",
+    "name": "Cây Thông - Tối Giản",
+    "category": "modern",
+    "description": "Nền trắng ngà tối giản, cây thông nét mảnh điểm đèn vàng, bố cục chia đôi & chữ in hoa, hiện đại cho cặp đôi yêu sự tinh gọn.",
+    "tags": [
+      "Cây thông",
+      "Tối giản",
+      "Xanh rêu",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ChristmasPlaidRed",
+    "product": "christmas",
+    "name": "Caro Scotland - Đỏ",
+    "category": "traditional",
+    "description": "Bìa vải caro Scotland đỏ xanh ấm áp, nhành thông treo quả châu & bông tuyết trắng rơi, ảnh polaroid, cho mùa đông bên lò sưởi.",
+    "tags": [
+      "Caro",
+      "Đỏ",
+      "Ấm cúng",
+      "Cổ điển"
+    ]
+  },
+  {
+    "key": "ChristmasMoonNight",
+    "product": "christmas",
+    "name": "Trăng Đêm Noel - Tím Than",
+    "category": "romantic",
+    "description": "Đêm tím than huyền ảo, vầng trăng khuyết vàng & những vì sao lấp lánh rơi, ảnh tròn viền sáng, lãng mạn cho đêm Giáng Sinh của hai người.",
+    "tags": [
+      "Trăng",
+      "Tím than",
+      "Sao",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ChristmasStockingRed",
+    "product": "christmas",
+    "name": "Tất Noel - Đỏ Trắng",
+    "category": "cute",
+    "description": "Chiếc tất Noel đỏ viền bông treo lủng lẳng, dây cờ đỏ xanh vàng & ảnh dạng tem thư đục lỗ, rộn ràng như buổi sáng mở quà.",
+    "tags": [
+      "Tất Noel",
+      "Đỏ trắng",
+      "Quà",
+      "Vui nhộn"
+    ]
+  },
+  {
+    "key": "ChristmasSilverFrost",
+    "product": "christmas",
+    "name": "Sương Giá - Bạc",
+    "category": "elegant",
+    "description": "Sắc bạc sương giá tinh khôi, bông tuyết lớn mờ ảo phía sau, chữ ánh bạc & ảnh bầu dục, thanh lịch như một xứ sở mùa đông.",
+    "tags": [
+      "Sương giá",
+      "Bạc",
+      "Bông tuyết",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ChristmasMittenKnit",
+    "product": "christmas",
+    "name": "Găng Len - Đan Móc",
+    "category": "cute",
+    "description": "Nền họa tiết len đan ấm áp, đôi găng tay đỏ thêu hoa văn & người tuyết nhỏ, ảnh viền khối lệch, cho những ngày đông nắm tay nhau.",
+    "tags": [
+      "Găng len",
+      "Len đan",
+      "Đỏ",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "WomensDaySunflowerYellow",
+    "product": "womensDay",
+    "name": "Hướng Dương - Vàng Nắng",
+    "category": "nature",
+    "description": "Nền vàng nắng ấm áp, đóa hướng dương lớn vươn cao & cánh hoa rơi nhẹ, khung ảnh vòm, rạng rỡ như nụ cười của người phụ nữ bạn thương.",
+    "tags": [
+      "Hướng dương",
+      "Vàng",
+      "Nắng",
+      "Rạng rỡ"
+    ]
+  },
+  {
+    "key": "WomensDayBouquetBlush",
+    "product": "womensDay",
+    "name": "Bó Hoa - Hồng Phấn",
+    "category": "romantic",
+    "description": "Tông hồng phấn ngọt ngào, bó hoa gói giấy thắt nơ & cánh hoa bay, ảnh polaroid nghiêng, như một bó hoa thay lời cảm ơn.",
+    "tags": [
+      "Bó hoa",
+      "Hồng phấn",
+      "Ngọt ngào",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "WomensDayMimosaGold",
+    "product": "womensDay",
+    "name": "Hoa Mimosa - Vàng",
+    "category": "nature",
+    "description": "Nhành mimosa vàng bông xù, biểu tượng ngày 8/3 nước Ý, trên nền kem xanh xám nhẹ, khung ảnh viền kép, dịu dàng & tươi tắn.",
+    "tags": [
+      "Mimosa",
+      "Vàng",
+      "Kem",
+      "Tinh tế"
+    ]
+  },
+  {
+    "key": "WomensDaySakuraWhite",
+    "product": "womensDay",
+    "name": "Hoa Anh Đào - Trắng Hồng",
+    "category": "romantic",
+    "description": "Nền trắng hồng thanh khiết, nhành anh đào nở rộ & cánh hoa bay theo gió, ảnh bầu dục viền mảnh, dịu dàng như một ngày xuân.",
+    "tags": [
+      "Anh đào",
+      "Trắng hồng",
+      "Mùa xuân",
+      "Dịu dàng"
+    ]
+  },
+  {
+    "key": "WomensDayCarnationRed",
+    "product": "womensDay",
+    "name": "Cẩm Chướng - Đỏ",
+    "category": "traditional",
+    "description": "Đóa cẩm chướng đỏ, loài hoa của lòng biết ơn dành cho mẹ, trên nền hồng kem, ảnh tròn & góc khung hoa văn, trang trọng mà ấm áp.",
+    "tags": [
+      "Cẩm chướng",
+      "Đỏ",
+      "Tặng mẹ",
+      "Biết ơn"
+    ]
+  },
+  {
+    "key": "WomensDayLavenderField",
+    "product": "womensDay",
+    "name": "Oải Hương - Tím Khói",
+    "category": "nature",
+    "description": "Sắc tím khói dịu nhẹ, bó oải hương thắt nơ & những hạt hoa bay, bố cục chia đôi hiện đại, bình yên như cánh đồng hoa vùng Provence.",
+    "tags": [
+      "Oải hương",
+      "Tím",
+      "Bình yên",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "WomensDayButterflyMint",
+    "product": "womensDay",
+    "name": "Cánh Bướm - Bạc Hà",
+    "category": "cute",
+    "description": "Nền bạc hà tươi mát, những cánh bướm hồng cam bay lượn khắp thiệp, ảnh dạng tem thư đục lỗ, nhẹ nhàng & tự do.",
+    "tags": [
+      "Cánh bướm",
+      "Bạc hà",
+      "Tươi mát",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayHydrangeaBlue",
+    "product": "womensDay",
+    "name": "Cẩm Tú Cầu - Xanh Lam",
+    "category": "elegant",
+    "description": "Chùm cẩm tú cầu xanh lam & tím nhạt căng tròn, nền trắng xanh thanh lịch, khung ảnh vòm, sang trọng dành cho người phụ nữ tinh tế.",
+    "tags": [
+      "Cẩm tú cầu",
+      "Xanh lam",
+      "Thanh lịch",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "WomensDayLilyWhite",
+    "product": "womensDay",
+    "name": "Hoa Ly - Trắng Ngà",
+    "category": "elegant",
+    "description": "Đóa ly trắng kiêu hãnh với nhụy vàng, nền ngà xanh nhạt, khung ảnh viền kép & góc hoa văn, tinh khôi & thanh tao.",
+    "tags": [
+      "Hoa ly",
+      "Trắng",
+      "Ngà",
+      "Tinh khôi"
+    ]
+  },
+  {
+    "key": "WomensDayCamelliaNoir",
+    "product": "womensDay",
+    "name": "Trà Mi - Đen Trắng",
+    "category": "modern",
+    "description": "Phong cách thời trang đen trắng, đóa trà mi trắng nổi bật trên nền đen, ảnh đơn sắc & chữ in hoa, kiêu hãnh cho người phụ nữ hiện đại.",
+    "tags": [
+      "Trà mi",
+      "Đen trắng",
+      "Thời trang",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayPerfumeRose",
+    "product": "womensDay",
+    "name": "Nước Hoa - Hồng Kim Loại",
+    "category": "modern",
+    "description": "Tông hồng kim loại sang trọng, chai nước hoa pha lê & chữ ánh rose gold, ảnh viền khối lệch hiện đại, quyến rũ như một mùi hương.",
+    "tags": [
+      "Nước hoa",
+      "Rose gold",
+      "Quyến rũ",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayVioletBold",
+    "product": "womensDay",
+    "name": "Nữ Quyền - Tím Đậm",
+    "category": "modern",
+    "description": "Bìa tím đậm mạnh mẽ cùng biểu tượng nữ giới, sắc tím xanh của ngày Quốc tế Phụ nữ, chữ in hoa táo bạo, tôn vinh những người phụ nữ phi thường.",
+    "tags": [
+      "Nữ quyền",
+      "Tím",
+      "Mạnh mẽ",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayDaisyPeach",
+    "product": "womensDay",
+    "name": "Hoa Cúc - Cam Đào",
+    "category": "cute",
+    "description": "Nền cam đào tươi tắn, đóa cúc xoay nhẹ & cánh hoa bay, ảnh polaroid nghiêng, vui vẻ tràn đầy năng lượng cho ngày 8/3.",
+    "tags": [
+      "Hoa cúc",
+      "Cam đào",
+      "Tươi tắn",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "VNWomensDayNonLaGreen",
+    "product": "vietnameseWomensDay",
+    "name": "Nón Lá - Xanh Lúa",
+    "category": "traditional",
+    "description": "Chiếc nón lá vàng rơm trên nền xanh lúa non, đóa sen hồng & khung ảnh vòm, mộc mạc & duyên dáng như người con gái Việt.",
+    "tags": [
+      "Nón lá",
+      "Xanh lúa",
+      "Việt Nam",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "VNWomensDayFanRed",
+    "product": "vietnameseWomensDay",
+    "name": "Quạt Giấy - Đỏ Son",
+    "category": "traditional",
+    "description": "Chiếc quạt giấy đỏ son điểm hoa đào, nền kem lụa & góc khung hoa văn cổ, đằm thắm & nền nã như tà áo dài ngày lễ.",
+    "tags": [
+      "Quạt giấy",
+      "Đỏ son",
+      "Cổ điển",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "VNWomensDayRoseBlush",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Hồng - Hồng Phấn",
+    "category": "romantic",
+    "description": "Đóa hồng phấn e ấp trên nền hồng sữa, nhịp tim đập dưới mỗi lời nhắn & ảnh polaroid, ngọt ngào cho người con gái anh thương.",
+    "tags": [
+      "Hoa hồng",
+      "Hồng phấn",
+      "Ngọt ngào",
+      "Người yêu"
+    ]
+  },
+  {
+    "key": "VNWomensDayBouquetCream",
+    "product": "vietnameseWomensDay",
+    "name": "Bó Hoa - Kem Sữa",
+    "category": "elegant",
+    "description": "Bó hoa đất nung gói giấy kraft trên nền kem sữa, ảnh bầu dục viền kép, góc hoa văn & chữ in hoa giãn rộng, nhẹ nhàng mà sang trọng.",
+    "tags": [
+      "Bó hoa",
+      "Kem",
+      "Đất nung",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "VNWomensDayDaisyWhite",
+    "product": "vietnameseWomensDay",
+    "name": "Cúc Họa Mi - Trắng",
+    "category": "nature",
+    "description": "Cánh đồng cúc họa mi trắng muốt, loài hoa của Hà Nội đầu đông, trên nền xanh lá dịu, cánh hoa bay nhẹ, trong trẻo & lãng mạn.",
+    "tags": [
+      "Cúc họa mi",
+      "Trắng",
+      "Hà Nội",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "VNWomensDayHydrangeaPurple",
+    "product": "vietnameseWomensDay",
+    "name": "Cẩm Tú Cầu - Tím Đà Lạt",
+    "category": "nature",
+    "description": "Chùm cẩm tú cầu tím xanh mộng mơ của Đà Lạt, nền tím sương mềm, ảnh tròn viền sáng, cho người con gái thích những chuyến đi.",
+    "tags": [
+      "Cẩm tú cầu",
+      "Tím",
+      "Đà Lạt",
+      "Mộng mơ"
+    ]
+  },
+  {
+    "key": "VNWomensDayCamelliaRed",
+    "product": "vietnameseWomensDay",
+    "name": "Trà Mi - Đỏ Nhung",
+    "category": "elegant",
+    "description": "Đóa trà mi đỏ nhung kiêu sa, nền hồng kem & bố cục chia đôi hiện đại, chữ in hoa thanh lịch, nồng nàn cho người con gái anh yêu.",
+    "tags": [
+      "Trà mi",
+      "Đỏ nhung",
+      "Kiêu sa",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "VNWomensDayButterflyLilac",
+    "product": "vietnameseWomensDay",
+    "name": "Cánh Bướm - Tím Lilac",
+    "category": "cute",
+    "description": "Nền tím lilac pastel, đàn bướm tím hồng bay lượn & ảnh dạng tem thư đục lỗ, tinh nghịch đáng yêu cho cô gái của anh.",
+    "tags": [
+      "Cánh bướm",
+      "Lilac",
+      "Pastel",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "VNWomensDaySakuraPink",
+    "product": "vietnameseWomensDay",
+    "name": "Mai Anh Đào - Hồng",
+    "category": "romantic",
+    "description": "Nhành mai anh đào hồng thắm của cao nguyên, cánh hoa bay lả tả trên nền hồng phấn, ảnh bầu dục, lãng mạn như mùa hoa Đà Lạt.",
+    "tags": [
+      "Mai anh đào",
+      "Hồng",
+      "Đà Lạt",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayLilyGreen",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Ly - Xanh Ô Liu",
+    "category": "modern",
+    "description": "Đóa ly trắng trên nền xanh ô liu nhạt, ảnh viền khối lệch, chữ in hoa & nút vuông tối giản, hiện đại cho người phụ nữ độc lập.",
+    "tags": [
+      "Hoa ly",
+      "Xanh ô liu",
+      "Tối giản",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "VNWomensDayBambooJade",
+    "product": "vietnameseWomensDay",
+    "name": "Trúc Xanh - Ngọc Bích",
+    "category": "traditional",
+    "description": "Những thân trúc xanh ngọc thanh tao vươn cao, lá trúc nghiêng theo gió, nền xanh ngọc nhạt & khung ảnh viền kép, nền nã kiểu Á Đông.",
+    "tags": [
+      "Trúc",
+      "Ngọc bích",
+      "Á Đông",
+      "Thanh tao"
+    ]
+  },
+  {
+    "key": "VNWomensDayPerfumeGold",
+    "product": "vietnameseWomensDay",
+    "name": "Nước Hoa - Vàng Ánh Kim",
+    "category": "elegant",
+    "description": "Nền đen huyền bí, chai nước hoa vàng ánh kim & chữ mạ vàng, bố cục chia đôi sang trọng, quyến rũ như một mùi hương đắt giá.",
+    "tags": [
+      "Nước hoa",
+      "Đen",
+      "Vàng kim",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "VNWomensDayTulipCoral",
+    "product": "vietnameseWomensDay",
+    "name": "Tulip - San Hô",
+    "category": "modern",
+    "description": "Nhành tulip san hô tươi rói trên nền cam hồng, ảnh dạng vé đục lỗ viền đứt nét, trẻ trung & tràn đầy năng lượng.",
+    "tags": [
+      "Tulip",
+      "San hô",
+      "Trẻ trung",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineBalloonRed",
+    "product": "valentine",
+    "name": "Bóng Bay Trái Tim - Đỏ",
+    "category": "cute",
+    "description": "Chùm bóng bay trái tim đỏ hồng bay bổng, tim nhỏ rơi khắp thiệp, nhịp tim dưới lời nhắn & khung ảnh vòm, ngọt ngào cho ngày Valentine.",
+    "tags": [
+      "Bóng bay",
+      "Trái tim",
+      "Đỏ",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineCupidPink",
+    "product": "valentine",
+    "name": "Mũi Tên Cupid - Hồng",
+    "category": "cute",
+    "description": "Trái tim hồng bị mũi tên thần Cupid xuyên qua, nền hồng kẹo ngọt & ảnh tròn viền kép, tinh nghịch cho lời tỏ tình đầy bất ngờ.",
+    "tags": [
+      "Cupid",
+      "Mũi tên",
+      "Hồng",
+      "Tỏ tình"
+    ]
+  },
+  {
+    "key": "ValentineLockGold",
+    "product": "valentine",
+    "name": "Ổ Khóa Tình Yêu - Đỏ Rượu",
+    "category": "elegant",
+    "description": "Ổ khóa trái tim vàng trên nền đỏ rượu sâu thẳm, chữ mạ vàng & góc khung hoa văn, như lời hứa khóa chặt tình yêu mãi mãi.",
+    "tags": [
+      "Ổ khóa",
+      "Đỏ rượu",
+      "Vàng",
+      "Lời hứa"
+    ]
+  },
+  {
+    "key": "ValentineChocolateBrown",
+    "product": "valentine",
+    "name": "Hộp Chocolate - Nâu Hồng",
+    "category": "cute",
+    "description": "Hộp chocolate trái tim hồng đựng những viên kẹo nâu, nền nâu kem ấm áp & ảnh polaroid, ngọt ngào như vị chocolate ngày lễ tình nhân.",
+    "tags": [
+      "Chocolate",
+      "Nâu",
+      "Hồng",
+      "Ngọt ngào"
+    ]
+  },
+  {
+    "key": "ValentineCherryRed",
+    "product": "valentine",
+    "name": "Anh Đào Đôi - Đỏ Trắng",
+    "category": "modern",
+    "description": "Nền kẻ caro picnic đỏ trắng, cặp anh đào chín mọng chung một cuống & ảnh dạng tem thư, trẻ trung cho một buổi hẹn hò dã ngoại.",
+    "tags": [
+      "Anh đào",
+      "Caro",
+      "Đỏ trắng",
+      "Picnic"
+    ]
+  },
+  {
+    "key": "ValentineMoonNight",
+    "product": "valentine",
+    "name": "Trăng Tình Nhân - Xanh Đêm",
+    "category": "romantic",
+    "description": "Đêm xanh thẳm với vầng trăng khuyết vàng & chòm sao lấp lánh, ảnh bầu dục viền hồng, lãng mạn cho lời yêu đến tận cung trăng.",
+    "tags": [
+      "Trăng",
+      "Xanh đêm",
+      "Sao",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineCoffeeCream",
+    "product": "valentine",
+    "name": "Hẹn Cà Phê - Kem Sữa",
+    "category": "cute",
+    "description": "Hai tách cà phê sữa tỏa hơi thành trái tim, nền kem latte ấm áp & ảnh dạng vé hẹn hò, cho buổi cà phê đầu tiên hay mọi buổi hẹn.",
+    "tags": [
+      "Cà phê",
+      "Kem",
+      "Hẹn hò",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "ValentineRingBlush",
+    "product": "valentine",
+    "name": "Lời Cầu Hôn - Hồng Phấn",
+    "category": "romantic",
+    "description": "Chiếc nhẫn kim cương lấp lánh trên nền hồng phấn, ảnh bầu dục & góc khung hoa văn, dành cho khoảnh khắc quỳ gối hỏi cưới.",
+    "tags": [
+      "Cầu hôn",
+      "Nhẫn",
+      "Hồng phấn",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineVinylRetro",
+    "product": "valentine",
+    "name": "Đĩa Than - Retro",
+    "category": "modern",
+    "description": "Đĩa than xoay chậm in hình trái tim, nốt nhạc rơi nhẹ, nền kem cam retro & ảnh viền khối lệch, như bài hát chỉ riêng hai người.",
+    "tags": [
+      "Đĩa than",
+      "Retro",
+      "Âm nhạc",
+      "Cam"
+    ]
+  },
+  {
+    "key": "ValentineNoirRed",
+    "product": "valentine",
+    "name": "Đen Đỏ - Tối Giản",
+    "category": "modern",
+    "description": "Nền đen tuyền tối giản, trái tim đỏ lớn ẩn hiện phía sau, chữ in hoa & nút vuông, mạnh mẽ & đầy cuốn hút cho tình yêu hiện đại.",
+    "tags": [
+      "Đen đỏ",
+      "Tối giản",
+      "Trái tim",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineTulipLilac",
+    "product": "valentine",
+    "name": "Tulip - Tím Lilac",
+    "category": "romantic",
+    "description": "Nhành tulip tím lilac thanh lịch trên nền tím sữa, cánh hoa bay nhẹ & khung ảnh vòm, dịu dàng cho một tình yêu nở hoa mỗi ngày.",
+    "tags": [
+      "Tulip",
+      "Lilac",
+      "Tím",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineAirmailBlue",
+    "product": "valentine",
+    "name": "Thư Tay - Xanh Bưu Điện",
+    "category": "traditional",
+    "description": "Bìa viền sọc thư máy bay đỏ xanh cổ điển, máy bay giấy & phong bì sáp đỏ, ảnh tem thư đục lỗ & giấy kẻ dòng, cho lá thư tình gửi người phương xa.",
+    "tags": [
+      "Thư tay",
+      "Bưu điện",
+      "Cổ điển",
+      "Yêu xa"
+    ]
+  },
+  {
+    "key": "ValentinePastelHearts",
+    "product": "valentine",
+    "name": "Tim Pastel - Hồng Kem",
+    "category": "cute",
+    "description": "Những trái tim pastel hồng, xanh, vàng, tím xếp chồng đáng yêu, tim nhỏ đủ màu rơi & ảnh polaroid, ngọt như kẹo bông cho cặp đôi trẻ.",
+    "tags": [
+      "Trái tim",
+      "Pastel",
+      "Nhiều màu",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayGlobeBlue",
+    "product": "teachersDay",
+    "name": "Quả Địa Cầu - Xanh Lam",
+    "category": "modern",
+    "description": "Quả địa cầu xanh lam trên giá đỡ, máy bay giấy bay ngang & ảnh tròn viền kép, như lời cảm ơn thầy cô đã mở ra cả thế giới.",
+    "tags": [
+      "Địa cầu",
+      "Xanh lam",
+      "Tri thức",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayGradCapNavy",
+    "product": "teachersDay",
+    "name": "Mũ Tốt Nghiệp - Xanh Navy",
+    "category": "elegant",
+    "description": "Nền xanh navy học thuật, mũ tốt nghiệp với tua rua vàng, góc khung hoa văn & chữ ánh vàng, trang trọng như một lễ tri ân.",
+    "tags": [
+      "Mũ tốt nghiệp",
+      "Navy",
+      "Vàng",
+      "Trang trọng"
+    ]
+  },
+  {
+    "key": "TeachersDayPaperPlaneSky",
+    "product": "teachersDay",
+    "name": "Máy Bay Giấy - Xanh Trời",
+    "category": "cute",
+    "description": "Bầu trời xanh trong với máy bay giấy lượn vòng & mây trắng, ảnh polaroid nghiêng, như ước mơ được thầy cô chắp cánh bay xa.",
+    "tags": [
+      "Máy bay giấy",
+      "Xanh trời",
+      "Ước mơ",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayFountainPenInk",
+    "product": "teachersDay",
+    "name": "Bút Máy - Mực Tím",
+    "category": "traditional",
+    "description": "Cây bút máy & sắc mực tím tuổi học trò, nền giấy vở kẻ dòng ngà vàng, khung ảnh viền kép, như lá thư viết tay gửi thầy cô.",
+    "tags": [
+      "Bút máy",
+      "Mực tím",
+      "Học trò",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "TeachersDayOwlBrown",
+    "product": "teachersDay",
+    "name": "Cú Mèo Thông Thái - Nâu",
+    "category": "cute",
+    "description": "Chú cú mèo thông thái mắt tròn đậu trên cành, tông nâu ấm & khung ảnh vòm, dễ thương cho lời cảm ơn từ những học trò nhỏ.",
+    "tags": [
+      "Cú mèo",
+      "Nâu",
+      "Thông thái",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayNotebookGrid",
+    "product": "teachersDay",
+    "name": "Vở Ô Ly - Xanh Mực",
+    "category": "modern",
+    "description": "Nền giấy vở ô ly xanh mực với lề đỏ quen thuộc, thước kẻ & bút chì, ảnh viền khối lệch, gợi nhớ những trang vở năm nào.",
+    "tags": [
+      "Vở ô ly",
+      "Xanh mực",
+      "Học trò",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayBouquetRed",
+    "product": "teachersDay",
+    "name": "Bó Hoa Tri Ân - Đỏ Hồng",
+    "category": "romantic",
+    "description": "Bó hoa đỏ hồng rực rỡ gói giấy thắt nơ, cánh hoa bay nhẹ & ảnh bầu dục viền kép, trân trọng như bó hoa học trò dâng tặng thầy cô.",
+    "tags": [
+      "Bó hoa",
+      "Đỏ hồng",
+      "Tri ân",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "TeachersDayLampAmber",
+    "product": "teachersDay",
+    "name": "Ngọn Đèn - Hổ Phách",
+    "category": "elegant",
+    "description": "Ngọn đèn dầu tỏa ánh hổ phách giữa nền nâu đêm, đom đóm sáng nhẹ & ảnh tròn, như thầy cô là ngọn đèn soi đường cho học trò.",
+    "tags": [
+      "Đèn dầu",
+      "Hổ phách",
+      "Ấm áp",
+      "Tri ân"
+    ]
+  },
+  {
+    "key": "TeachersDayAbacusWood",
+    "product": "teachersDay",
+    "name": "Bàn Tính - Gỗ Sồi",
+    "category": "cute",
+    "description": "Chiếc bàn tính gỗ với những hạt màu tươi vui, nền kem gỗ sồi, ảnh dạng vé đục lỗ & bút chì xinh, cho lời cảm ơn không đếm xuể.",
+    "tags": [
+      "Bàn tính",
+      "Gỗ",
+      "Nhiều màu",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayInkBrush",
+    "product": "teachersDay",
+    "name": "Thư Pháp - Mực Tàu",
+    "category": "traditional",
+    "description": "Nền giấy dó mộc, cây bút lông & nét mực tàu phóng khoáng, con dấu son đỏ, bố cục chia đôi, đậm chất tôn sư trọng đạo.",
+    "tags": [
+      "Thư pháp",
+      "Mực tàu",
+      "Giấy dó",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TeachersDayScoreTenRed",
+    "product": "teachersDay",
+    "name": "Điểm 10 - Đỏ Son",
+    "category": "cute",
+    "description": "Con điểm 10 đỏ khoanh tròn quen thuộc trên trang vở kẻ dòng, sao vàng rơi & ảnh dạng tem thư, dí dỏm như món quà điểm 10 dành tặng thầy cô.",
+    "tags": [
+      "Điểm 10",
+      "Vở kẻ",
+      "Đỏ",
+      "Dí dỏm"
+    ]
+  },
+  {
+    "key": "TeachersDayLotusCream",
+    "product": "teachersDay",
+    "name": "Hoa Sen Tri Ân - Kem",
+    "category": "traditional",
+    "description": "Đóa sen hồng ngát hương vươn lên từ đáy thiệp, nền kem ngà & góc khung hoa văn, thanh cao như công ơn thầy cô.",
+    "tags": [
+      "Hoa sen",
+      "Kem",
+      "Thanh cao",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TeachersDaySchoolGreen",
+    "product": "teachersDay",
+    "name": "Mái Trường - Xanh Lá",
+    "category": "nature",
+    "description": "Ngôi trường mái đỏ giữa hàng cây xanh, lá rơi nhẹ, nền xanh lá dịu & ảnh polaroid, gợi nhớ mái trường & những năm tháng học trò.",
+    "tags": [
+      "Mái trường",
+      "Xanh lá",
+      "Hoài niệm",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "BirthdayDinoGreen",
+    "product": "birthday",
+    "name": "Khủng Long - Xanh Lá",
+    "category": "cute",
+    "description": "Chú khủng long xanh lá đáng yêu với gai cam, viền ảnh vỏ sò lượn sóng & cờ dây rực rỡ, cho cậu bé mê thế giới tiền sử.",
+    "tags": [
+      "Khủng long",
+      "Xanh lá",
+      "Bé trai",
+      "Vui nhộn"
+    ]
+  },
+  {
+    "key": "BirthdayUnicornDream",
+    "product": "birthday",
+    "name": "Kỳ Lân - Pastel Mộng Mơ",
+    "category": "cute",
+    "description": "Chú kỳ lân bờm cầu vồng, sừng vàng lấp lánh, ảnh tròn với vòng chấm xoay chậm, mộng mơ như một giấc mơ kẹo ngọt.",
+    "tags": [
+      "Kỳ lân",
+      "Pastel",
+      "Cầu vồng",
+      "Bé gái"
+    ]
+  },
+  {
+    "key": "BirthdayCircusRed",
+    "product": "birthday",
+    "name": "Rạp Xiếc - Đỏ Vàng",
+    "category": "cute",
+    "description": "Nền tia nắng vàng kem, lều xiếc sọc đỏ trắng với cờ dây & bóng bay, ảnh dạng vé xem xiếc, náo nhiệt như một đêm diễn sinh nhật.",
+    "tags": [
+      "Rạp xiếc",
+      "Đỏ vàng",
+      "Náo nhiệt",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayGamerNeon",
+    "product": "birthday",
+    "name": "Game Thủ - Xanh Neon",
+    "category": "modern",
+    "description": "Nền đen lưới neon như màn hình game, tay cầm phát sáng & ảnh cắt hình thoi, chữ in hoa xanh neon, cho game thủ tuổi teen lên level.",
+    "tags": [
+      "Game",
+      "Neon",
+      "Tuổi teen",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "BirthdayFootballField",
+    "product": "birthday",
+    "name": "Sân Cỏ - Xanh Bóng Đá",
+    "category": "modern",
+    "description": "Bìa sân cỏ kẻ sọc xanh với vạch giữa sân, ảnh tròn như vòng tròn trung tâm & quả bóng lăn, sôi động cho fan bóng đá nhí & tuổi teen.",
+    "tags": [
+      "Bóng đá",
+      "Sân cỏ",
+      "Xanh lá",
+      "Năng động"
+    ]
+  },
+  {
+    "key": "BirthdayMermaidTeal",
+    "product": "birthday",
+    "name": "Nàng Tiên Cá - Xanh Ngọc",
+    "category": "cute",
+    "description": "Biển xanh ngọc trong veo, vỏ sò hồng & sao biển vàng, bong bóng nước bay lên & ảnh viền vỏ sò lượn sóng, cho nàng tiên cá nhỏ.",
+    "tags": [
+      "Tiên cá",
+      "Xanh ngọc",
+      "Biển",
+      "Bé gái"
+    ]
+  },
+  {
+    "key": "BirthdayPizzaParty",
+    "product": "birthday",
+    "name": "Tiệc Pizza - Đỏ Cà Chua",
+    "category": "modern",
+    "description": "Nền khăn caro đỏ trắng, lát pizza phô mai kéo sợi & ảnh dán băng keo giấy, vui nhộn cho bữa tiệc sinh nhật của hội bạn thân.",
+    "tags": [
+      "Pizza",
+      "Caro",
+      "Đỏ",
+      "Hội bạn"
+    ]
+  },
+  {
+    "key": "BirthdayKaraokeStar",
+    "product": "birthday",
+    "name": "Karaoke - Tím Sân Khấu",
+    "category": "modern",
+    "description": "Sân khấu tím đêm với ánh đèn spotlight, micro lấp lánh & nốt nhạc rơi, tên phát sáng hồng neon, cho đêm sinh nhật hát hết mình.",
+    "tags": [
+      "Karaoke",
+      "Âm nhạc",
+      "Tím",
+      "Sân khấu"
+    ]
+  },
+  {
+    "key": "BirthdayPeonyBlush",
+    "product": "birthday",
+    "name": "Mẫu Đơn - Hồng Phấn Sang Trọng",
+    "category": "elegant",
+    "description": "Đóa mẫu đơn hồng phấn nở rộ, góc khung hoa văn mảnh & ảnh cắt hình thoi thanh lịch, nhẹ nhàng sang trọng cho sinh nhật người phụ nữ.",
+    "tags": [
+      "Mẫu đơn",
+      "Hồng phấn",
+      "Sang trọng",
+      "Phụ nữ"
+    ]
+  },
+  {
+    "key": "ChristmasReindeerCream",
+    "product": "christmas",
+    "name": "Tuần Lộc - Kem Nâu",
+    "category": "cute",
+    "description": "Chú tuần lộc mũi đỏ đáng yêu trên nền kem nâu ấm, nhành ô rô & tuyết rơi nhẹ, ảnh tròn với vòng chấm xoay, ngộ nghĩnh cho mùa Noel.",
+    "tags": [
+      "Tuần lộc",
+      "Kem nâu",
+      "Ấm áp",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasSantaRed",
+    "product": "christmas",
+    "name": "Mũ Noel - Đỏ Tuyết",
+    "category": "cute",
+    "description": "Bìa đỏ Noel rắc chấm tuyết trắng, đôi chuông vàng ngân vang, ảnh dán băng keo & chiếc mũ ông già Noel, rộn ràng như đêm 24.",
+    "tags": [
+      "Ông già Noel",
+      "Đỏ",
+      "Tuyết",
+      "Rộn ràng"
+    ]
+  },
+  {
+    "key": "ChristmasGiftStackGreen",
+    "product": "christmas",
+    "name": "Hộp Quà - Xanh Lá Vàng",
+    "category": "modern",
+    "description": "Chồng hộp quà đỏ, hồng & vàng thắt nơ trên nền xanh lá nhạt, ảnh hình thoi & chữ in hoa hiện đại, háo hức như phút mở quà.",
+    "tags": [
+      "Hộp quà",
+      "Xanh lá",
+      "Hiện đại",
+      "Háo hức"
+    ]
+  },
+  {
+    "key": "ChristmasVillageSnow",
+    "product": "christmas",
+    "name": "Làng Tuyết - Xanh Đêm",
+    "category": "nature",
+    "description": "Ngôi làng nhỏ phủ tuyết dưới bầu trời đêm xanh thẳm, cửa sổ ấm đèn vàng & tuyết rơi, ảnh viền vỏ sò, bình yên như đêm đông về nhà.",
+    "tags": [
+      "Làng tuyết",
+      "Xanh đêm",
+      "Bình yên",
+      "Mùa đông"
+    ]
+  },
+  {
+    "key": "ChristmasPoinsettiaRed",
+    "product": "christmas",
+    "name": "Hoa Trạng Nguyên - Đỏ Nhung",
+    "category": "traditional",
+    "description": "Đóa trạng nguyên đỏ nhung, loài hoa của mùa Giáng Sinh, trên nền kem ấm, ảnh bầu dục & góc khung hoa văn, trang trọng mà rực rỡ.",
+    "tags": [
+      "Trạng nguyên",
+      "Đỏ nhung",
+      "Truyền thống",
+      "Rực rỡ"
+    ]
+  },
+  {
+    "key": "ChristmasSnowGlobePink",
+    "product": "christmas",
+    "name": "Quả Cầu Tuyết - Hồng Phấn",
+    "category": "cute",
+    "description": "Quả cầu tuyết hồng phấn với cây thông nhỏ bên trong, tuyết rơi lấp lánh & ảnh tròn vòng chấm xoay, như giữ cả mùa đông trong lòng bàn tay.",
+    "tags": [
+      "Quả cầu tuyết",
+      "Hồng phấn",
+      "Lấp lánh",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasCandleGold",
+    "product": "christmas",
+    "name": "Nến Vàng - Xanh Rêu",
+    "category": "elegant",
+    "description": "Những ngọn nến lung linh trên nền xanh rêu sâu lắng, chữ mạ vàng, nhành ô rô & ánh đom đóm, ấm áp linh thiêng cho đêm Thánh.",
+    "tags": [
+      "Nến",
+      "Xanh rêu",
+      "Vàng",
+      "Linh thiêng"
+    ]
+  },
+  {
+    "key": "ChristmasAngelWhite",
+    "product": "christmas",
+    "name": "Thiên Thần - Trắng Ngọc",
+    "category": "romantic",
+    "description": "Đôi cánh thiên thần trắng muốt cùng vầng hào quang vàng, nền trắng ngọc thanh khiết & sao vàng rơi, dịu dàng như một phép màu đêm Noel.",
+    "tags": [
+      "Thiên thần",
+      "Trắng",
+      "Thanh khiết",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ChristmasPenguinIce",
+    "product": "christmas",
+    "name": "Chim Cánh Cụt - Xanh Băng",
+    "category": "cute",
+    "description": "Chú chim cánh cụt quàng khăn đỏ lạch bạch trên nền xanh băng, tuyết rơi & ảnh dán băng keo xanh, đáng yêu cho mùa đông của hai người.",
+    "tags": [
+      "Chim cánh cụt",
+      "Xanh băng",
+      "Tuyết",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayPoppyRed",
+    "product": "womensDay",
+    "name": "Hoa Anh Túc - Đỏ Cam",
+    "category": "modern",
+    "description": "Những đóa anh túc đỏ cam rực rỡ nhị đen, cánh hoa bay & ảnh dán băng keo, tự tin & nổi bật cho người phụ nữ cá tính.",
+    "tags": [
+      "Anh túc",
+      "Đỏ cam",
+      "Cá tính",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayMagnoliaIvory",
+    "product": "womensDay",
+    "name": "Mộc Lan - Trắng Ngà",
+    "category": "elegant",
+    "description": "Nhành mộc lan trắng ngà điểm hồng phấn, nền ngà thanh lịch & ảnh tròn vòng chấm xoay chậm, kiêu hãnh & dịu dàng.",
+    "tags": [
+      "Mộc lan",
+      "Trắng ngà",
+      "Thanh lịch",
+      "Dịu dàng"
+    ]
+  },
+  {
+    "key": "WomensDayIrisBlue",
+    "product": "womensDay",
+    "name": "Hoa Diên Vĩ - Xanh Tím",
+    "category": "elegant",
+    "description": "Đóa diên vĩ xanh tím kiêu sa với lá kiếm thanh mảnh, nền xanh tím nhạt & ảnh hình thoi, mạnh mẽ mà vẫn thật dịu dàng.",
+    "tags": [
+      "Diên vĩ",
+      "Xanh tím",
+      "Kiêu sa",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "WomensDayTeacupRose",
+    "product": "womensDay",
+    "name": "Tách Trà - Hồng Cổ Điển",
+    "category": "traditional",
+    "description": "Tách trà sứ vẽ hoa trên nền giấy dán tường chấm bi cổ điển, ảnh viền vỏ sò & giấy kẻ dòng, ấm áp như một buổi trà chiều.",
+    "tags": [
+      "Tách trà",
+      "Hồng",
+      "Cổ điển",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "WomensDayGerberaSunny",
+    "product": "womensDay",
+    "name": "Đồng Tiền - Cam Rực",
+    "category": "cute",
+    "description": "Đóa hoa đồng tiền cam rực xoay nhẹ trên nền cam đào, cánh hoa bay & ảnh tròn vòng chấm, tràn đầy năng lượng tích cực.",
+    "tags": [
+      "Đồng tiền",
+      "Cam",
+      "Năng lượng",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayWildflowerMeadow",
+    "product": "womensDay",
+    "name": "Hoa Dại - Đồng Cỏ",
+    "category": "nature",
+    "description": "Cả một thảm hoa dại cúc trắng, anh túc đỏ & oải hương mọc dưới chân thiệp, nền đồng cỏ xanh nhạt, tự do & tươi tắn.",
+    "tags": [
+      "Hoa dại",
+      "Đồng cỏ",
+      "Tự do",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "WomensDayHandbagChic",
+    "product": "womensDay",
+    "name": "Túi Xách - Đen Hồng Thời Trang",
+    "category": "modern",
+    "description": "Chiếc túi xách đen nắp hồng quai vàng trên nền hồng phấn, ảnh viền khối lệch & chữ in hoa, sành điệu cho cô nàng thời trang.",
+    "tags": [
+      "Túi xách",
+      "Đen hồng",
+      "Thời trang",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayCosmosPink",
+    "product": "womensDay",
+    "name": "Cúc Cánh Bướm - Hồng",
+    "category": "romantic",
+    "description": "Những bông cúc cánh bướm hồng mỏng manh đung đưa, cánh hoa bay theo gió & ảnh polaroid, nhẹ nhàng như một chiều thu.",
+    "tags": [
+      "Cúc cánh bướm",
+      "Hồng",
+      "Nhẹ nhàng",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "WomensDayAnemoneNavy",
+    "product": "womensDay",
+    "name": "Hoa Phong Quỳ - Xanh Navy",
+    "category": "elegant",
+    "description": "Đóa phong quỳ trắng nhị đen nổi bật trên nền xanh navy sâu, ảnh bầu dục & chữ in hoa, bí ẩn & cuốn hút.",
+    "tags": [
+      "Phong quỳ",
+      "Navy",
+      "Cuốn hút",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "VNWomensDayAoDaiBlue",
+    "product": "vietnameseWomensDay",
+    "name": "Áo Dài - Xanh Thiên Thanh",
+    "category": "traditional",
+    "description": "Tà áo dài xanh thiên thanh thêu hoa trắng treo trên mắc, chiếc nón lá & khung ảnh vòm, duyên dáng đậm chất người con gái Việt.",
+    "tags": [
+      "Áo dài",
+      "Xanh thiên thanh",
+      "Việt Nam",
+      "Duyên dáng"
+    ]
+  },
+  {
+    "key": "VNWomensDayLanternHoiAn",
+    "product": "vietnameseWomensDay",
+    "name": "Đèn Lồng Hội An - Vàng Đỏ",
+    "category": "traditional",
+    "description": "Những chiếc đèn lồng Hội An đỏ vàng lung linh trên nền phố cổ về đêm, đom đóm sáng nhẹ & khung ảnh viền kép, lãng mạn & hoài cổ.",
+    "tags": [
+      "Đèn lồng",
+      "Hội An",
+      "Phố cổ",
+      "Hoài cổ"
+    ]
+  },
+  {
+    "key": "VNWomensDayApricotYellow",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Mai - Vàng Rực",
+    "category": "traditional",
+    "description": "Nhành mai vàng rực rỡ nở trên cành nâu, cánh hoa rơi lả tả trên nền vàng kem & ảnh tròn vòng chấm xoay, tươi vui đậm chất Việt.",
+    "tags": [
+      "Hoa mai",
+      "Vàng",
+      "Rực rỡ",
+      "Việt Nam"
+    ]
+  },
+  {
+    "key": "VNWomensDayMilkFlowerGreen",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Sữa - Phố Thu Hà Nội",
+    "category": "nature",
+    "description": "Nhành hoa sữa trắng nồng nàn giữa lá xanh, nền xanh lá dịu của phố thu Hà Nội, ảnh dán băng keo & giấy kẻ dòng, đầy hoài niệm.",
+    "tags": [
+      "Hoa sữa",
+      "Hà Nội",
+      "Mùa thu",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "VNWomensDayLotusPondGreen",
+    "product": "vietnameseWomensDay",
+    "name": "Đầm Sen - Hồng Ngọc",
+    "category": "nature",
+    "description": "Đầm sen xanh mát với đóa sen hồng vươn lên giữa lá, mặt nước gợn sóng & ảnh bầu dục, thanh khiết như người con gái Việt.",
+    "tags": [
+      "Đầm sen",
+      "Hồng",
+      "Thanh khiết",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "VNWomensDayBicycleCream",
+    "product": "vietnameseWomensDay",
+    "name": "Xe Đạp Hoa - Kem Vintage",
+    "category": "romantic",
+    "description": "Chiếc xe đạp xanh ngọc chở giỏ hoa tươi trên nền kem vintage, cánh hoa bay & ảnh viền vỏ sò, lãng mạn như một chiều thu phố cổ.",
+    "tags": [
+      "Xe đạp",
+      "Giỏ hoa",
+      "Vintage",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayPhinBrown",
+    "product": "vietnameseWomensDay",
+    "name": "Cà Phê Phin - Nâu Sữa",
+    "category": "modern",
+    "description": "Ly cà phê phin nhỏ giọt tầng sữa đặc trên nền nâu sữa, ảnh viền khối lệch & chữ in hoa tối giản, mộc mạc mà rất Việt.",
+    "tags": [
+      "Cà phê phin",
+      "Nâu sữa",
+      "Tối giản",
+      "Việt Nam"
+    ]
+  },
+  {
+    "key": "VNWomensDayMagnoliaBlush",
+    "product": "vietnameseWomensDay",
+    "name": "Mộc Lan - Hồng Phấn",
+    "category": "romantic",
+    "description": "Nhành mộc lan hồng phấn e ấp trên nền hồng sữa, ảnh cắt hình thoi & cánh hoa bay, dịu dàng như người con gái anh thương.",
+    "tags": [
+      "Mộc lan",
+      "Hồng phấn",
+      "Dịu dàng",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayGerberaPink",
+    "product": "vietnameseWomensDay",
+    "name": "Đồng Tiền - Hồng Kẹo",
+    "category": "cute",
+    "description": "Đóa đồng tiền hồng kẹo ngọt ngào trên nền hồng phấn, ảnh polaroid nghiêng & cánh hoa bay, vui tươi cho cô gái đáng yêu của anh.",
+    "tags": [
+      "Đồng tiền",
+      "Hồng",
+      "Ngọt ngào",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineWaxSealRed",
+    "product": "valentine",
+    "name": "Sáp Niêm Phong - Đỏ Cổ Điển",
+    "category": "traditional",
+    "description": "Con dấu sáp đỏ in hình trái tim trên giấy kem cổ điển, phong bì thư tay, ảnh viền vỏ sò & giấy kẻ dòng, như lá thư tình thời xưa.",
+    "tags": [
+      "Sáp niêm phong",
+      "Đỏ",
+      "Thư tay",
+      "Cổ điển"
+    ]
+  },
+  {
+    "key": "ValentineKeyGold",
+    "product": "valentine",
+    "name": "Chìa Khóa Trái Tim - Vàng Đen",
+    "category": "elegant",
+    "description": "Chiếc chìa khóa trái tim mạ vàng trên nền đen sang trọng, chữ ánh kim, góc khung hoa văn & ảnh hình thoi, như lời trao trọn trái tim.",
+    "tags": [
+      "Chìa khóa",
+      "Vàng đen",
+      "Sang trọng",
+      "Lời hứa"
+    ]
+  },
+  {
+    "key": "ValentineTeddyHeart",
+    "product": "valentine",
+    "name": "Gấu Bông Ôm Tim - Hồng",
+    "category": "cute",
+    "description": "Chú gấu bông nâu đeo nơ hồng, tim nhỏ rơi khắp thiệp & ảnh tròn vòng chấm xoay, ấm áp như một cái ôm thật chặt.",
+    "tags": [
+      "Gấu bông",
+      "Hồng",
+      "Ấm áp",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineMacaronPastel",
+    "product": "valentine",
+    "name": "Macaron - Pastel Paris",
+    "category": "cute",
+    "description": "Chồng bánh macaron hồng, xanh bạc hà & vàng kem trên nền sọc pastel kiểu tiệm bánh Paris, ảnh polaroid, ngọt ngào & đáng yêu.",
+    "tags": [
+      "Macaron",
+      "Pastel",
+      "Paris",
+      "Ngọt ngào"
+    ]
+  },
+  {
+    "key": "ValentineCandleDinner",
+    "product": "valentine",
+    "name": "Bữa Tối Nến - Đỏ Rượu",
+    "category": "elegant",
+    "description": "Hai ly rượu vang & ngọn nến lung linh trên nền đỏ rượu sâu thẳm, ánh nến lấp lánh & ảnh bầu dục, lãng mạn cho bữa tối chỉ có hai người.",
+    "tags": [
+      "Bữa tối",
+      "Rượu vang",
+      "Nến",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineCameraRetro",
+    "product": "valentine",
+    "name": "Máy Ảnh - Retro Kỷ Niệm",
+    "category": "modern",
+    "description": "Chiếc máy ảnh retro cam đỏ trên nền giấy kem, ảnh dán băng keo như cuốn album & tim nhỏ rơi, lưu giữ mọi khung hình có hai người.",
+    "tags": [
+      "Máy ảnh",
+      "Retro",
+      "Kỷ niệm",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineLoveBirdsGreen",
+    "product": "valentine",
+    "name": "Đôi Chim Uyên Ương - Xanh Lá",
+    "category": "nature",
+    "description": "Đôi chim nhỏ tựa vào nhau trên cành, trái tim bay lên & cánh hoa rơi, nền xanh lá dịu dàng với khung ảnh vòm, mộc mạc mà ngọt ngào.",
+    "tags": [
+      "Uyên ương",
+      "Xanh lá",
+      "Chim",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "ValentineCloudNineBlue",
+    "product": "valentine",
+    "name": "Chín Tầng Mây - Xanh Hồng",
+    "category": "cute",
+    "description": "Bầu trời chuyển từ xanh sang hồng với mây trắng bồng bềnh, chùm bóng bay trái tim & ảnh tròn vòng chấm, bay bổng như đang yêu.",
+    "tags": [
+      "Bầu trời",
+      "Mây",
+      "Xanh hồng",
+      "Bay bổng"
+    ]
+  },
+  {
+    "key": "ValentineForeverLilac",
+    "product": "valentine",
+    "name": "Mãi Mãi - Tím Tối Giản",
+    "category": "modern",
+    "description": "Biểu tượng vô cực mềm mại ẩn hiện phía sau, nền tím nhạt tối giản, ảnh viền khối lệch & chữ in hoa, cho lời hứa mãi mãi.",
+    "tags": [
+      "Vô cực",
+      "Tím",
+      "Tối giản",
+      "Lời hứa"
+    ]
+  },
+  {
+    "key": "TeachersDayMicroscopeTeal",
+    "product": "teachersDay",
+    "name": "Kính Hiển Vi - Xanh Phòng Lab",
+    "category": "modern",
+    "description": "Chiếc kính hiển vi xanh ngọc trên nền phòng thí nghiệm sạch sẽ, ảnh cắt hình thoi & chữ in hoa, tri ân thầy cô đã thắp lửa khám phá.",
+    "tags": [
+      "Kính hiển vi",
+      "Khoa học",
+      "Xanh ngọc",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayCrayonRainbow",
+    "product": "teachersDay",
+    "name": "Bút Sáp - Cầu Vồng Mầm Non",
+    "category": "cute",
+    "description": "Hộp bút sáp nhiều màu xòe như cầu vồng, hoa giấy rơi & ảnh viền vỏ sò lượn sóng, ngây thơ như lời cảm ơn của các bé mầm non.",
+    "tags": [
+      "Bút sáp",
+      "Nhiều màu",
+      "Mầm non",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayMusicPurple",
+    "product": "teachersDay",
+    "name": "Khuông Nhạc - Tím Hồng",
+    "category": "romantic",
+    "description": "Khuông nhạc với những nốt nhạc tím hồng, nốt nhạc rơi nhẹ & ảnh tròn vòng chấm xoay, tri ân thầy cô dạy chúng em những giai điệu đầu đời.",
+    "tags": [
+      "Âm nhạc",
+      "Tím",
+      "Khuông nhạc",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "TeachersDayPaletteColor",
+    "product": "teachersDay",
+    "name": "Bảng Màu - Hội Họa",
+    "category": "cute",
+    "description": "Bảng màu họa sĩ với những vệt màu tươi & cây cọ, ảnh dán băng keo như tranh treo tường, tri ân thầy cô đã tô màu cho tuổi thơ.",
+    "tags": [
+      "Bảng màu",
+      "Hội họa",
+      "Nhiều màu",
+      "Sáng tạo"
+    ]
+  },
+  {
+    "key": "TeachersDayCompassBlue",
+    "product": "teachersDay",
+    "name": "Compa - Xanh Toán Học",
+    "category": "modern",
+    "description": "Chiếc compa vẽ cung tròn trên nền giấy kẻ ô xanh, ảnh viền khối lệch & thước kẻ, tri ân thầy cô đã vẽ nên con đường cho chúng em.",
+    "tags": [
+      "Compa",
+      "Toán học",
+      "Xanh",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayTreeGreen",
+    "product": "teachersDay",
+    "name": "Trồng Người - Xanh Lá",
+    "category": "nature",
+    "description": "Cây xanh tán rộng trĩu quả, lá rơi nhẹ trên nền xanh lá dịu & khung ảnh vòm, như lời tri ân \"vì lợi ích trăm năm trồng người\".",
+    "tags": [
+      "Cây xanh",
+      "Trồng người",
+      "Xanh lá",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "TeachersDayDrumRed",
+    "product": "teachersDay",
+    "name": "Trống Trường - Đỏ Son",
+    "category": "traditional",
+    "description": "Chiếc trống trường đỏ son mặt da vàng quen thuộc, góc khung hoa văn & khung ảnh viền kép, gợi nhớ tiếng trống tựu trường năm nào.",
+    "tags": [
+      "Trống trường",
+      "Đỏ son",
+      "Hoài niệm",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TeachersDayBookStackColor",
+    "product": "teachersDay",
+    "name": "Chồng Sách - Nhiều Màu",
+    "category": "cute",
+    "description": "Chồng sách nhiều màu với quả táo đỏ trên đỉnh, bút chì xinh & ảnh polaroid, tri ân thầy cô vì từng trang sách đã mở ra.",
+    "tags": [
+      "Chồng sách",
+      "Nhiều màu",
+      "Quả táo",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayLetterKraft",
+    "product": "teachersDay",
+    "name": "Thư Tay - Giấy Kraft",
+    "category": "traditional",
+    "description": "Phong bì giấy kraft niêm sáp đỏ, ảnh dạng tem thư đục lỗ & giấy viết thư kẻ dòng, mộc mạc như lá thư học trò gửi thầy cô.",
+    "tags": [
+      "Thư tay",
+      "Giấy kraft",
+      "Mộc mạc",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "BirthdayDonutPink",
+    "product": "birthday",
+    "name": "Bánh Donut - Hồng Dâu",
+    "category": "cute",
+    "description": "Chiếc donut phủ kem dâu rắc cốm nhiều màu, nền hồng sữa & ảnh viền mềm uốn lượn, ngọt lịm cho bữa tiệc của bé.",
+    "tags": [
+      "Donut",
+      "Hồng dâu",
+      "Ngọt ngào",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayPopcornMovie",
+    "product": "birthday",
+    "name": "Đêm Phim - Bỏng Ngô",
+    "category": "modern",
+    "description": "Đêm chiếu phim sinh nhật với hộp bỏng ngô sọc đỏ, nền xanh đêm rạp chiếu & ảnh dạng cuộn phim, cho hội bạn mê điện ảnh.",
+    "tags": [
+      "Điện ảnh",
+      "Bỏng ngô",
+      "Xanh đêm",
+      "Tuổi teen"
+    ]
+  },
+  {
+    "key": "BirthdayRobotSilver",
+    "product": "birthday",
+    "name": "Người Máy - Xanh Bạc",
+    "category": "cute",
+    "description": "Chú người máy xanh bạc mắt tròn ngộ nghĩnh, nền xanh công nghệ & ảnh cắt lục giác, cho cậu bé mê khoa học & lắp ráp.",
+    "tags": [
+      "Người máy",
+      "Xanh bạc",
+      "Công nghệ",
+      "Bé trai"
+    ]
+  },
+  {
+    "key": "BirthdayKittyPeach",
+    "product": "birthday",
+    "name": "Mèo Con - Hồng Đào",
+    "category": "cute",
+    "description": "Bé mèo hồng đào đeo nơ xinh, má ửng hồng, ảnh cắt hình trái tim & tim nhỏ rơi, ngọt ngào cho bé gái yêu mèo.",
+    "tags": [
+      "Mèo con",
+      "Hồng đào",
+      "Trái tim",
+      "Bé gái"
+    ]
+  },
+  {
+    "key": "BirthdayRaceCarRed",
+    "product": "birthday",
+    "name": "Xe Đua - Đỏ Caro",
+    "category": "modern",
+    "description": "Chiếc xe đua đỏ tốc độ trên nền cờ caro đen trắng, ảnh viền khối lệch & chữ in hoa mạnh mẽ, cho cậu bé mê tốc độ.",
+    "tags": [
+      "Xe đua",
+      "Đỏ",
+      "Caro",
+      "Bé trai"
+    ]
+  },
+  {
+    "key": "BirthdayCastleLilac",
+    "product": "birthday",
+    "name": "Lâu Đài - Tím Cổ Tích",
+    "category": "cute",
+    "description": "Tòa lâu đài cổ tích tím hồng cắm cờ vàng, sao lấp lánh rơi & ảnh trong khung vòm đôi như cổng lâu đài, cho nàng công chúa nhỏ.",
+    "tags": [
+      "Lâu đài",
+      "Tím",
+      "Cổ tích",
+      "Bé gái"
+    ]
+  },
+  {
+    "key": "BirthdayLollipopCandy",
+    "product": "birthday",
+    "name": "Kẹo Mút - Sắc Kẹo Ngọt",
+    "category": "cute",
+    "description": "Cây kẹo mút xoắn đỏ trắng thắt nơ, nền kem sọc kẹo & ảnh viền vỏ sò lượn sóng, ngọt ngào như một tiệm kẹo tuổi thơ.",
+    "tags": [
+      "Kẹo mút",
+      "Sắc kẹo",
+      "Ngọt ngào",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayWhaleOcean",
+    "product": "birthday",
+    "name": "Cá Voi - Xanh Biển",
+    "category": "cute",
+    "description": "Chú cá voi xanh phun nước thành hình hoa, sóng biển lăn tăn & ảnh viền mềm uốn lượn, mát lành cho bé yêu biển cả.",
+    "tags": [
+      "Cá voi",
+      "Xanh biển",
+      "Đại dương",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "BirthdayBalloonGold",
+    "product": "birthday",
+    "name": "Bóng Bay - Vàng Kim Đen",
+    "category": "elegant",
+    "description": "Chùm bóng bay vàng kim & đen bóng trên nền đen sang trọng, khung ảnh viền vàng & chữ mạ vàng, cho bữa tiệc người lớn thật đẳng cấp.",
+    "tags": [
+      "Bóng bay",
+      "Vàng kim",
+      "Đen",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "BirthdayCakeTierBlush",
+    "product": "birthday",
+    "name": "Bánh Kem Tầng - Hồng Phấn",
+    "category": "romantic",
+    "description": "Chiếc bánh kem tầng hồng phấn thắp nến, ảnh xếp chồng như những tấm thiệp & chữ nghiêng mềm mại, dịu dàng cho sinh nhật cô gái.",
+    "tags": [
+      "Bánh kem",
+      "Hồng phấn",
+      "Dịu dàng",
+      "Phụ nữ"
+    ]
+  },
+  {
+    "key": "BirthdayConfettiBold",
+    "product": "birthday",
+    "name": "Hoa Giấy - Sắc Màu Đậm",
+    "category": "modern",
+    "description": "Hoa giấy & ngôi sao sắc màu đậm nổ tung trên nền trắng, ảnh dán băng keo & chữ in hoa khỏe khoắn, trẻ trung & đầy năng lượng.",
+    "tags": [
+      "Hoa giấy",
+      "Nhiều màu",
+      "Năng động",
+      "Tuổi teen"
+    ]
+  },
+  {
+    "key": "BirthdayStarNight",
+    "product": "birthday",
+    "name": "Sao Đêm - Xanh Tím",
+    "category": "romantic",
+    "description": "Vầng trăng khuyết & chòm sao lấp lánh trên nền xanh tím huyền ảo, ảnh bầu dục viền sáng, lãng mạn cho buổi tiệc dưới bầu trời đêm.",
+    "tags": [
+      "Sao đêm",
+      "Trăng",
+      "Xanh tím",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "BirthdayGardenRose",
+    "product": "birthday",
+    "name": "Vườn Hồng - Kem Ngà",
+    "category": "nature",
+    "description": "Đóa hồng đỏ trong khung vòm đôi như cổng vườn, nền kem ngà & cánh hoa bay, thanh lịch cho sinh nhật người phụ nữ yêu hoa.",
+    "tags": [
+      "Hoa hồng",
+      "Kem",
+      "Vườn",
+      "Phụ nữ"
+    ]
+  },
+  {
+    "key": "BirthdayMilestoneSilver",
+    "product": "birthday",
+    "name": "Tuổi Mới - Bạc Ánh Kim",
+    "category": "elegant",
+    "description": "Hai ly champagne chạm nhau trên nền xám bạc thanh lịch, chữ ánh bạc & ảnh cắt lục giác, tinh tế cho những cột mốc tuổi tròn.",
+    "tags": [
+      "Champagne",
+      "Bạc",
+      "Cột mốc",
+      "Người lớn"
+    ]
+  },
+  {
+    "key": "BirthdayRetroVinyl",
+    "product": "birthday",
+    "name": "Retro 70s - Cam Nâu",
+    "category": "modern",
+    "description": "Đĩa than xoay trên nền sọc retro cam nâu thập niên 70, nốt nhạc rơi & ảnh tròn vòng chấm, cho bữa tiệc sinh nhật đậm chất hoài cổ.",
+    "tags": [
+      "Retro",
+      "Đĩa than",
+      "Cam nâu",
+      "Âm nhạc"
+    ]
+  },
+  {
+    "key": "BirthdayCampingForest",
+    "product": "birthday",
+    "name": "Cắm Trại - Xanh Rừng",
+    "category": "nature",
+    "description": "Rừng thông đêm sao, dây đèn nhỏ & ảnh polaroid, mộc mạc cho buổi tiệc sinh nhật cắm trại ngoài trời cùng bạn bè.",
+    "tags": [
+      "Cắm trại",
+      "Rừng thông",
+      "Ngoài trời",
+      "Bạn bè"
+    ]
+  },
+  {
+    "key": "BirthdayTropicalHibiscus",
+    "product": "birthday",
+    "name": "Nhiệt Đới - Dâm Bụt Đỏ",
+    "category": "nature",
+    "description": "Đóa dâm bụt đỏ rực trên nền xanh lá dừa mát rượi, ảnh dán băng keo & cánh hoa bay, sôi động cho buổi tiệc sinh nhật mùa hè.",
+    "tags": [
+      "Nhiệt đới",
+      "Dâm bụt",
+      "Mùa hè",
+      "Sôi động"
+    ]
+  },
+  {
+    "key": "BirthdayLongevityGold",
+    "product": "birthday",
+    "name": "Mừng Thọ - Vàng Kim",
+    "category": "traditional",
+    "description": "Quả đào tiên & mây lành trên nền kem vàng ấm, khung ảnh viền kép & góc hoa văn, trang nghiêm cho lễ mừng thọ ông bà.",
+    "tags": [
+      "Mừng thọ",
+      "Vàng kim",
+      "Kem",
+      "Ông bà"
+    ]
+  },
+  {
+    "key": "BirthdayLotusElder",
+    "product": "birthday",
+    "name": "Mừng Thọ - Sen Hồng",
+    "category": "traditional",
+    "description": "Đóa sen hồng thanh cao trong khung vòm đôi, nền kem ngà & cánh sen rơi nhẹ, trang nhã cho lễ mừng thọ đầm ấm của gia đình.",
+    "tags": [
+      "Mừng thọ",
+      "Hoa sen",
+      "Hồng",
+      "Gia đình"
+    ]
+  },
+  {
+    "key": "BirthdayCrownRoyal",
+    "product": "birthday",
+    "name": "Vương Miện - Đen Hoàng Gia",
+    "category": "elegant",
+    "description": "Vương miện vàng đính đá trên nền đen hoàng gia, ảnh cắt hình thoi & chữ mạ vàng, dành cho người được tôn vinh là ngôi sao của ngày hôm nay.",
+    "tags": [
+      "Vương miện",
+      "Đen",
+      "Vàng",
+      "Hoàng gia"
+    ]
+  },
+  {
+    "key": "BirthdayButterflyGarden",
+    "product": "birthday",
+    "name": "Vườn Bướm - Xanh Hồng",
+    "category": "cute",
+    "description": "Đàn bướm hồng cam bay lượn khắp thiệp trên nền xanh bạc hà, ảnh viền mềm uốn lượn, mộng mơ cho bé gái yêu thiên nhiên.",
+    "tags": [
+      "Cánh bướm",
+      "Xanh hồng",
+      "Thiên nhiên",
+      "Bé gái"
+    ]
+  },
+  {
+    "key": "BirthdayTeddyBlue",
+    "product": "birthday",
+    "name": "Thôi Nôi - Gấu Xanh",
+    "category": "cute",
+    "description": "Chú gấu bông xanh dịu đeo nơ vàng, nền xanh em bé & ảnh tròn vòng chấm xoay, đáng yêu cho tiệc thôi nôi của bé trai.",
+    "tags": [
+      "Thôi nôi",
+      "Gấu bông",
+      "Xanh",
+      "Bé trai"
+    ]
+  },
+  {
+    "key": "BirthdayCloudBaby",
+    "product": "birthday",
+    "name": "Mây Trắng - Xanh Em Bé",
+    "category": "cute",
+    "description": "Những đám mây trắng bồng bềnh & ngôi sao nhỏ trên nền trời xanh em bé, ảnh viền vỏ sò, nhẹ nhàng cho tiệc thôi nôi hay sinh nhật bé.",
+    "tags": [
+      "Mây trắng",
+      "Xanh em bé",
+      "Ngôi sao",
+      "Em bé"
+    ]
+  },
+  {
+    "key": "BirthdayFireworksNavy",
+    "product": "birthday",
+    "name": "Pháo Hoa - Xanh Navy",
+    "category": "modern",
+    "description": "Những chùm sao pháo hoa vàng hồng bừng sáng trên nền xanh navy, ảnh xếp chồng & chữ in hoa, rực rỡ cho đêm sinh nhật đáng nhớ.",
+    "tags": [
+      "Pháo hoa",
+      "Navy",
+      "Rực rỡ",
+      "Người lớn"
+    ]
+  },
+  {
+    "key": "BirthdayBohoWildflower",
+    "product": "birthday",
+    "name": "Boho - Hoa Dại Đất Nung",
+    "category": "nature",
+    "description": "Thảm hoa dại mọc dưới chân thiệp trên nền đất nung boho ấm áp, khung ảnh vòm & cánh hoa bay, phóng khoáng cho cô gái yêu tự do.",
+    "tags": [
+      "Boho",
+      "Hoa dại",
+      "Đất nung",
+      "Phụ nữ"
+    ]
+  },
+  {
+    "key": "ChristmasFireplaceCozy",
+    "product": "christmas",
+    "name": "Lò Sưởi - Đỏ Gạch",
+    "category": "traditional",
+    "description": "Lò sưởi gạch đỏ rực lửa với dây nguyệt quế điểm đèn vàng, ảnh xếp chồng như những tấm thiệp, ấm cúng cho đêm Noel bên nhau.",
+    "tags": [
+      "Lò sưởi",
+      "Đỏ gạch",
+      "Ấm cúng",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "ChristmasCookiesBakery",
+    "product": "christmas",
+    "name": "Bánh Quy - Nâu Bơ",
+    "category": "cute",
+    "description": "Những chiếc bánh quy ngôi sao, cây thông & trái tim phủ kem trắng, nền kem bơ & ảnh viền vỏ sò, thơm lừng như góc bếp đêm Noel.",
+    "tags": [
+      "Bánh quy",
+      "Nâu bơ",
+      "Góc bếp",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasPolarBearIce",
+    "product": "christmas",
+    "name": "Gấu Bắc Cực - Xanh Băng",
+    "category": "cute",
+    "description": "Chú gấu Bắc Cực trắng muốt quàng khăn đỏ, tuyết rơi trên nền xanh băng & ảnh viền mềm uốn lượn, đáng yêu cho mùa đông của hai người.",
+    "tags": [
+      "Gấu Bắc Cực",
+      "Xanh băng",
+      "Tuyết",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasMistletoeKiss",
+    "product": "christmas",
+    "name": "Tầm Gửi - Trắng Xanh",
+    "category": "romantic",
+    "description": "Nhành tầm gửi treo nơ đỏ, nơi các cặp đôi trao nhau nụ hôn đêm Noel, nền trắng xanh dịu & ảnh cắt hình trái tim.",
+    "tags": [
+      "Tầm gửi",
+      "Trắng xanh",
+      "Nụ hôn",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ChristmasLanternSnow",
+    "product": "christmas",
+    "name": "Đèn Lồng Tuyết - Xanh Đêm",
+    "category": "elegant",
+    "description": "Chiếc đèn lồng phủ tuyết thắp nến lung linh giữa đêm xanh thẳm, ánh vàng ấm & khung vòm đôi, bình yên như lời nguyện đêm Thánh.",
+    "tags": [
+      "Đèn lồng",
+      "Xanh đêm",
+      "Ánh nến",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ChristmasTreeGold",
+    "product": "christmas",
+    "name": "Cây Thông - Vàng Lấp Lánh",
+    "category": "elegant",
+    "description": "Cây thông nét vàng điểm đèn lấp lánh trên nền đen sang trọng, chữ mạ vàng & ảnh cắt lục giác, hiện đại mà đầy không khí lễ hội.",
+    "tags": [
+      "Cây thông",
+      "Vàng",
+      "Đen",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ChristmasWreathWhite",
+    "product": "christmas",
+    "name": "Vòng Hoa - Trắng Tối Giản",
+    "category": "modern",
+    "description": "Vòng hoa Giáng Sinh xanh lá thắt nơ đỏ trên nền trắng tinh tối giản, ảnh bầu dục & chữ in hoa, thanh lịch cho cặp đôi hiện đại.",
+    "tags": [
+      "Vòng hoa",
+      "Trắng",
+      "Tối giản",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ChristmasOrnamentNavy",
+    "product": "christmas",
+    "name": "Quả Châu - Xanh Navy Bạc",
+    "category": "elegant",
+    "description": "Những quả châu bạc & xanh treo lắc lư trên nền navy sâu thẳm, chữ ánh bạc & ảnh cắt hình thoi, sang trọng cho mùa lễ hội.",
+    "tags": [
+      "Quả châu",
+      "Navy",
+      "Bạc",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ChristmasCandyStripeMint",
+    "product": "christmas",
+    "name": "Kẹo Gậy - Xanh Bạc Hà",
+    "category": "cute",
+    "description": "Bìa sọc chéo xanh bạc hà trắng như kẹo gậy vị the, nhành ô rô & ảnh dán băng keo, mát lành & tinh nghịch cho mùa Noel.",
+    "tags": [
+      "Kẹo gậy",
+      "Bạc hà",
+      "Sọc",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasSnowmanNight",
+    "product": "christmas",
+    "name": "Người Tuyết - Đêm Xanh",
+    "category": "cute",
+    "description": "Chú người tuyết quàng khăn đỏ đứng giữa đêm xanh tuyết rơi, ảnh tròn vòng chấm xoay & chữ vàng ấm, đáng yêu & bình yên.",
+    "tags": [
+      "Người tuyết",
+      "Đêm xanh",
+      "Tuyết",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasReindeerPlaid",
+    "product": "christmas",
+    "name": "Tuần Lộc - Caro Đỏ",
+    "category": "cute",
+    "description": "Chú tuần lộc mũi đỏ trên nền vải caro đỏ đen ấm áp, ảnh polaroid & tuyết rơi trắng, vui nhộn như chiếc áo len ngày Noel.",
+    "tags": [
+      "Tuần lộc",
+      "Caro",
+      "Đỏ đen",
+      "Vui nhộn"
+    ]
+  },
+  {
+    "key": "ChristmasRibbonRed",
+    "product": "christmas",
+    "name": "Nơ Quà - Đỏ Tối Giản",
+    "category": "modern",
+    "description": "Chiếc nơ đỏ lớn như gói quà khổng lồ trên nền trắng ngà, ảnh viền khối lệch & chữ in hoa tối giản, món quà Giáng Sinh dành riêng cho em.",
+    "tags": [
+      "Nơ quà",
+      "Đỏ",
+      "Tối giản",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ChristmasPineForest",
+    "product": "christmas",
+    "name": "Rừng Thông - Xanh Sương",
+    "category": "nature",
+    "description": "Đồi thông phủ sương xanh nhạt dưới chân thiệp, tuyết rơi nhẹ & khung ảnh vòm, tĩnh lặng như một buổi sáng mùa đông trên núi.",
+    "tags": [
+      "Rừng thông",
+      "Xanh sương",
+      "Mùa đông",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "ChristmasStarGold",
+    "product": "christmas",
+    "name": "Ngôi Sao - Vàng Kim",
+    "category": "elegant",
+    "description": "Ngôi sao vàng lớn tỏa sáng giữa nền đỏ rượu, những vì sao nhỏ rơi & ảnh tròn viền sáng, như ngôi sao dẫn lối đêm Giáng Sinh.",
+    "tags": [
+      "Ngôi sao",
+      "Vàng kim",
+      "Đỏ rượu",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ChristmasBellsSilver",
+    "product": "christmas",
+    "name": "Chuông Bạc - Xanh Băng",
+    "category": "elegant",
+    "description": "Đôi chuông bạc thắt nơ xanh băng ngân vang trên nền trắng xanh, khung ảnh viền kép & chữ ánh bạc, trong trẻo như tiếng chuông đêm Noel.",
+    "tags": [
+      "Chuông",
+      "Bạc",
+      "Xanh băng",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ChristmasStockingPlaid",
+    "product": "christmas",
+    "name": "Tất Noel - Caro Xanh",
+    "category": "traditional",
+    "description": "Chiếc tất Noel đỏ treo trên nền vải caro xanh lá ấm áp, dây cờ đỏ vàng & ảnh tem thư đục lỗ, cổ điển như mùa Noel ngày bé.",
+    "tags": [
+      "Tất Noel",
+      "Caro xanh",
+      "Cổ điển",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "ChristmasPenguinPink",
+    "product": "christmas",
+    "name": "Cánh Cụt - Hồng Kẹo",
+    "category": "cute",
+    "description": "Chú chim cánh cụt quàng khăn hồng trên nền hồng kẹo ngọt, tim nhỏ rơi & ảnh cắt hình trái tim, đáng yêu cho mùa Noel đầu tiên bên nhau.",
+    "tags": [
+      "Chim cánh cụt",
+      "Hồng",
+      "Trái tim",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasMoonSilver",
+    "product": "christmas",
+    "name": "Trăng Bạc - Tím Sương",
+    "category": "romantic",
+    "description": "Vầng trăng bạc giữa nền tím sương huyền ảo, sao lấp lánh rơi & ảnh viền mềm uốn lượn, mơ màng cho đêm Giáng Sinh lãng mạn.",
+    "tags": [
+      "Trăng",
+      "Tím sương",
+      "Bạc",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ChristmasVillageWarm",
+    "product": "christmas",
+    "name": "Làng Noel - Kem Ấm",
+    "category": "nature",
+    "description": "Ngôi làng nhỏ mái phủ tuyết với cửa sổ vàng ấm trên nền kem, ảnh dạng cuộn phim & tuyết rơi, hoài niệm như một bộ phim Giáng Sinh.",
+    "tags": [
+      "Làng Noel",
+      "Kem ấm",
+      "Hoài niệm",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "ChristmasCocoaDate",
+    "product": "christmas",
+    "name": "Hẹn Cacao - Nâu Kem",
+    "category": "cute",
+    "description": "Cốc cacao nóng với kẹo dẻo trắng & trái tim nhỏ, nền nâu kem ấm & ảnh dạng vé hẹn hò, ngọt ngào cho buổi hẹn mùa đông.",
+    "tags": [
+      "Cacao",
+      "Nâu kem",
+      "Hẹn hò",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "ChristmasAngelGold",
+    "product": "christmas",
+    "name": "Thiên Thần - Đỏ Vàng",
+    "category": "elegant",
+    "description": "Đôi cánh thiên thần với vầng hào quang vàng trên nền đỏ rượu, sao vàng rơi & khung ảnh vòm, linh thiêng & lãng mạn đêm Thánh.",
+    "tags": [
+      "Thiên thần",
+      "Đỏ rượu",
+      "Vàng",
+      "Linh thiêng"
+    ]
+  },
+  {
+    "key": "ChristmasPoinsettiaNoir",
+    "product": "christmas",
+    "name": "Trạng Nguyên - Đen Vàng",
+    "category": "elegant",
+    "description": "Đóa trạng nguyên đỏ rực nổi bật trên nền đen tuyền, chữ mạ vàng & ảnh cắt lục giác, sang trọng & đầy cuốn hút đêm Noel.",
+    "tags": [
+      "Trạng nguyên",
+      "Đen",
+      "Vàng",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ChristmasSnowGlobeBlue",
+    "product": "christmas",
+    "name": "Quả Cầu Tuyết - Xanh Băng",
+    "category": "cute",
+    "description": "Quả cầu tuyết xanh băng với cây thông nhỏ bên trong, tuyết rơi lấp lánh & ảnh xếp chồng, như giữ mùa đông trong lòng bàn tay.",
+    "tags": [
+      "Quả cầu tuyết",
+      "Xanh băng",
+      "Lấp lánh",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ChristmasHollyRed",
+    "product": "christmas",
+    "name": "Ô Rô - Đỏ Tươi",
+    "category": "traditional",
+    "description": "Bìa đỏ tươi rực rỡ với nhành ô rô xanh ở hai góc, tuyết trắng rơi & ảnh viền vỏ sò, đậm chất Giáng Sinh truyền thống.",
+    "tags": [
+      "Ô rô",
+      "Đỏ tươi",
+      "Truyền thống",
+      "Rực rỡ"
+    ]
+  },
+  {
+    "key": "ChristmasGingerbreadMint",
+    "product": "christmas",
+    "name": "Bánh Gừng - Xanh Bạc Hà",
+    "category": "cute",
+    "description": "Chàng bánh gừng tươi cười trên nền xanh bạc hà chấm bi, cốc cacao & ảnh tròn vòng chấm xoay, tươi mát cho mùa Noel ngọt ngào.",
+    "tags": [
+      "Bánh gừng",
+      "Bạc hà",
+      "Chấm bi",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayDaffodilYellow",
+    "product": "womensDay",
+    "name": "Thủy Tiên - Vàng Chanh",
+    "category": "nature",
+    "description": "Đóa thủy tiên vàng chanh tinh khôi trong khung vòm đôi, nền xanh vàng dịu & cánh hoa bay, tươi mới như một khởi đầu.",
+    "tags": [
+      "Thủy tiên",
+      "Vàng chanh",
+      "Tươi mới",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "WomensDayChrysanthemumGold",
+    "product": "womensDay",
+    "name": "Cúc Vàng - Vàng Kim",
+    "category": "traditional",
+    "description": "Đóa cúc vàng nhiều tầng cánh, loài hoa của sự trường thọ & biết ơn, trên nền kem vàng & khung ảnh viền kép trang trọng.",
+    "tags": [
+      "Hoa cúc",
+      "Vàng kim",
+      "Biết ơn",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "WomensDayHibiscusCoral",
+    "product": "womensDay",
+    "name": "Dâm Bụt - San Hô",
+    "category": "nature",
+    "description": "Đóa dâm bụt san hô rực rỡ nhụy vàng, nền cam hồng nhiệt đới & ảnh viền mềm uốn lượn, phóng khoáng & đầy sức sống.",
+    "tags": [
+      "Dâm bụt",
+      "San hô",
+      "Nhiệt đới",
+      "Rực rỡ"
+    ]
+  },
+  {
+    "key": "WomensDayCallaLilyWhite",
+    "product": "womensDay",
+    "name": "Rum Trắng - Xanh Ngọc",
+    "category": "elegant",
+    "description": "Những đóa hoa rum trắng thanh mảnh nhụy vàng trên nền xanh ngọc nhạt, ảnh cắt lục giác & chữ nghiêng, tinh tế & kiêu hãnh.",
+    "tags": [
+      "Hoa rum",
+      "Trắng",
+      "Xanh ngọc",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "WomensDayDahliaBurgundy",
+    "product": "womensDay",
+    "name": "Thược Dược - Đỏ Rượu",
+    "category": "elegant",
+    "description": "Đóa thược dược nhiều tầng cánh đỏ rượu & hồng phấn nổi bật trên nền đỏ sẫm, chữ ánh vàng & ảnh cắt hình thoi, quyến rũ đầy bí ẩn.",
+    "tags": [
+      "Thược dược",
+      "Đỏ rượu",
+      "Quyến rũ",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "WomensDayPansyViolet",
+    "product": "womensDay",
+    "name": "Hoa Păng-Xê - Tím Vàng",
+    "category": "cute",
+    "description": "Đóa păng-xê tím vàng như khuôn mặt cười, nền tím nhạt & ảnh viền vỏ sò, tinh nghịch & đáng yêu cho ngày 8/3.",
+    "tags": [
+      "Păng-xê",
+      "Tím vàng",
+      "Tinh nghịch",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayLilyValleyMint",
+    "product": "womensDay",
+    "name": "Linh Lan - Xanh Bạc Hà",
+    "category": "romantic",
+    "description": "Nhành linh lan trắng nhỏ xinh như những chiếc chuông, nền xanh bạc hà & ảnh cắt hình trái tim, mang lời chúc hạnh phúc trở về.",
+    "tags": [
+      "Linh lan",
+      "Bạc hà",
+      "Hạnh phúc",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "WomensDayMirrorRose",
+    "product": "womensDay",
+    "name": "Gương Soi - Hồng Vàng",
+    "category": "modern",
+    "description": "Chiếc gương cầm tay viền vàng điểm trái tim trên nền hồng phấn, ảnh viền khối lệch & chữ in hoa, cho người phụ nữ luôn yêu chính mình.",
+    "tags": [
+      "Gương soi",
+      "Hồng vàng",
+      "Yêu bản thân",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayPearlsIvory",
+    "product": "womensDay",
+    "name": "Chuỗi Ngọc Trai - Trắng Ngà",
+    "category": "elegant",
+    "description": "Chuỗi ngọc trai mặt trái tim trên nền trắng ngà thanh lịch, ảnh bầu dục & chữ nghiêng, quý phái như người phụ nữ bạn trân trọng.",
+    "tags": [
+      "Ngọc trai",
+      "Trắng ngà",
+      "Quý phái",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "WomensDaySunHatBeach",
+    "product": "womensDay",
+    "name": "Mũ Cói - Biển Xanh",
+    "category": "cute",
+    "description": "Chiếc mũ cói vành rộng cài hoa trên nền xanh biển & cát vàng, ảnh dán băng keo, rạng rỡ cho người phụ nữ yêu tự do & những chuyến đi.",
+    "tags": [
+      "Mũ cói",
+      "Biển",
+      "Du lịch",
+      "Tự do"
+    ]
+  },
+  {
+    "key": "WomensDayTulipPinkStack",
+    "product": "womensDay",
+    "name": "Tulip - Hồng Sữa",
+    "category": "romantic",
+    "description": "Nhành tulip hồng sữa dịu dàng trên nền hồng kem, ảnh xếp chồng như những lá thư & cánh hoa bay, ngọt ngào cho người phụ nữ bạn thương.",
+    "tags": [
+      "Tulip",
+      "Hồng sữa",
+      "Ngọt ngào",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "WomensDayRoseGarden",
+    "product": "womensDay",
+    "name": "Vườn Hồng - Đỏ Nhung",
+    "category": "romantic",
+    "description": "Đóa hồng đỏ nhung kiêu sa trên nền hồng kem, nhịp tim dưới lời nhắn & khung ảnh vòm, nồng nàn như một lời tri ân.",
+    "tags": [
+      "Hoa hồng",
+      "Đỏ nhung",
+      "Nồng nàn",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "WomensDayOrchidPurple",
+    "product": "womensDay",
+    "name": "Lan Hồ Điệp - Tím Hồng",
+    "category": "elegant",
+    "description": "Cành lan hồ điệp tím hồng vươn dài trên nền tím sữa, ảnh tròn vòng chấm xoay & chữ nghiêng, sang trọng như người phụ nữ bạn ngưỡng mộ.",
+    "tags": [
+      "Lan hồ điệp",
+      "Tím hồng",
+      "Sang trọng",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "WomensDayPeonyNoir",
+    "product": "womensDay",
+    "name": "Mẫu Đơn - Đen Hồng",
+    "category": "elegant",
+    "description": "Đóa mẫu đơn hồng phấn nở rộ trên nền đen tuyền, chữ ánh vàng & ảnh cắt hình trái tim, quyến rũ & đầy sang trọng.",
+    "tags": [
+      "Mẫu đơn",
+      "Đen hồng",
+      "Quyến rũ",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "WomensDayLotusPink",
+    "product": "womensDay",
+    "name": "Hoa Sen - Hồng Thanh Khiết",
+    "category": "traditional",
+    "description": "Đóa sen hồng vươn lên thanh khiết, nền hồng kem & ảnh viền vỏ sò, cánh sen rơi nhẹ, dịu dàng như người phụ nữ Á Đông.",
+    "tags": [
+      "Hoa sen",
+      "Hồng",
+      "Thanh khiết",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "WomensDayLavenderBlue",
+    "product": "womensDay",
+    "name": "Oải Hương - Xanh Lam",
+    "category": "nature",
+    "description": "Bó oải hương tím xanh thắt nơ trên nền xanh lam nhạt, ảnh viền mềm uốn lượn & hạt hoa bay, bình yên như một chiều Provence.",
+    "tags": [
+      "Oải hương",
+      "Xanh lam",
+      "Bình yên",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "WomensDayCamelliaPink",
+    "product": "womensDay",
+    "name": "Trà Mi - Hồng Phấn",
+    "category": "romantic",
+    "description": "Đóa trà mi hồng phấn nhiều lớp cánh mềm mại, nền hồng sữa & ảnh polaroid nghiêng, ngọt ngào như một lời cảm ơn.",
+    "tags": [
+      "Trà mi",
+      "Hồng phấn",
+      "Ngọt ngào",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "WomensDayMagnoliaSage",
+    "product": "womensDay",
+    "name": "Mộc Lan - Xanh Xô Thơm",
+    "category": "modern",
+    "description": "Nhành mộc lan trắng trên nền xanh xô thơm hiện đại, ảnh dạng cuộn phim & chữ in hoa, tối giản mà vẫn đầy chất thơ.",
+    "tags": [
+      "Mộc lan",
+      "Xanh xô thơm",
+      "Tối giản",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayButterflyGold",
+    "product": "womensDay",
+    "name": "Cánh Bướm - Đen Vàng",
+    "category": "elegant",
+    "description": "Những cánh bướm vàng hồng bay trên nền đen huyền bí, chữ ánh vàng & ảnh cắt lục giác, kiêu sa cho người phụ nữ dám bay cao.",
+    "tags": [
+      "Cánh bướm",
+      "Đen vàng",
+      "Kiêu sa",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "WomensDayTeacupMint",
+    "product": "womensDay",
+    "name": "Tách Trà - Xanh Bạc Hà",
+    "category": "cute",
+    "description": "Tách trà sứ vẽ hoa trên nền xanh bạc hà chấm bi, ảnh tem thư đục lỗ & cánh hoa bay, ấm áp cho buổi trà chiều cùng người thương.",
+    "tags": [
+      "Tách trà",
+      "Bạc hà",
+      "Trà chiều",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayPerfumeLilac",
+    "product": "womensDay",
+    "name": "Nước Hoa - Tím Lilac",
+    "category": "modern",
+    "description": "Chai nước hoa tím lilac nắp vàng trên nền tím sữa, ảnh cắt hình thoi & chữ in hoa, quyến rũ nhẹ nhàng như một mùi hương riêng.",
+    "tags": [
+      "Nước hoa",
+      "Lilac",
+      "Quyến rũ",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayBouquetKraft",
+    "product": "womensDay",
+    "name": "Bó Hoa - Giấy Kraft",
+    "category": "traditional",
+    "description": "Bó hoa đỏ hồng gói giấy kraft thắt nơ trên nền kem nâu mộc mạc, ảnh dạng vé đục lỗ & giấy kẻ dòng, chân thành như một món quà tự tay gói.",
+    "tags": [
+      "Bó hoa",
+      "Giấy kraft",
+      "Mộc mạc",
+      "Chân thành"
+    ]
+  },
+  {
+    "key": "WomensDayGerberaRainbow",
+    "product": "womensDay",
+    "name": "Đồng Tiền - Sắc Cầu Vồng",
+    "category": "cute",
+    "description": "Đóa đồng tiền nhiều màu xoay nhẹ trên nền trắng kem, cánh hoa đủ màu rơi & ảnh tròn vòng chấm, vui tươi tràn ngập năng lượng.",
+    "tags": [
+      "Đồng tiền",
+      "Nhiều màu",
+      "Vui tươi",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "WomensDayVenusCoral",
+    "product": "womensDay",
+    "name": "Biểu Tượng Nữ - San Hô",
+    "category": "modern",
+    "description": "Biểu tượng nữ giới cách điệu trên nền san hô rực rỡ, ảnh xếp chồng & chữ in hoa mạnh mẽ, tôn vinh sức mạnh của phụ nữ.",
+    "tags": [
+      "Nữ quyền",
+      "San hô",
+      "Mạnh mẽ",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "WomensDayWildflowerSunset",
+    "product": "womensDay",
+    "name": "Hoa Dại - Hoàng Hôn",
+    "category": "nature",
+    "description": "Thảm hoa dại dưới bầu trời hoàng hôn cam hồng, khung vòm đôi & cánh hoa bay, lãng mạn như một buổi chiều đồng nội.",
+    "tags": [
+      "Hoa dại",
+      "Hoàng hôn",
+      "Đồng nội",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "VNWomensDayKiteBlue",
+    "product": "vietnameseWomensDay",
+    "name": "Cánh Diều - Xanh Trời",
+    "category": "cute",
+    "description": "Cánh diều nhiều màu bay cao trên nền trời xanh trong, mây trắng & ảnh viền mềm uốn lượn, tuổi thơ & những ước mơ bay xa.",
+    "tags": [
+      "Cánh diều",
+      "Xanh trời",
+      "Ước mơ",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "VNWomensDayFlameTreeRed",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Phượng - Đỏ Thắm",
+    "category": "romantic",
+    "description": "Nhành phượng vĩ đỏ thắm lá xanh mềm, cánh hoa bay như mùa hạ năm nào, khung vòm đôi & nền hồng kem, đầy kỷ niệm thanh xuân.",
+    "tags": [
+      "Hoa phượng",
+      "Đỏ thắm",
+      "Thanh xuân",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayBoatRiver",
+    "product": "vietnameseWomensDay",
+    "name": "Sông Nước - Thuyền Ba Lá",
+    "category": "nature",
+    "description": "Con thuyền ba lá mui vàng trôi trên sông nước miền Tây, đóa sen hồng & sóng gợn, ảnh dạng cuộn phim, mộc mạc & đằm thắm.",
+    "tags": [
+      "Sông nước",
+      "Thuyền",
+      "Miền Tây",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "VNWomensDayChrysanthemumYellow",
+    "product": "vietnameseWomensDay",
+    "name": "Cúc Vàng - Vàng Nắng Thu",
+    "category": "traditional",
+    "description": "Đóa cúc vàng nhiều tầng cánh xoay nhẹ trên nền kem nắng thu, khung ảnh viền kép & góc hoa văn, đằm thắm & ấm áp.",
+    "tags": [
+      "Hoa cúc",
+      "Vàng",
+      "Mùa thu",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "VNWomensDayHibiscusRed",
+    "product": "vietnameseWomensDay",
+    "name": "Dâm Bụt - Đỏ Hàng Rào",
+    "category": "nature",
+    "description": "Đóa dâm bụt đỏ thắm như hàng rào quê nhà, nền xanh lá dịu & ảnh viền vỏ sò, giản dị mà nồng nàn.",
+    "tags": [
+      "Dâm bụt",
+      "Đỏ",
+      "Quê nhà",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "VNWomensDayAoDaiRed",
+    "product": "vietnameseWomensDay",
+    "name": "Áo Dài - Đỏ Son",
+    "category": "traditional",
+    "description": "Tà áo dài đỏ son thêu hoa trên mắc, chiếc nón lá & khung ảnh vòm, nền kem lụa, rạng rỡ như ngày lễ hội.",
+    "tags": [
+      "Áo dài",
+      "Đỏ son",
+      "Lễ hội",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "VNWomensDayAoDaiPink",
+    "product": "vietnameseWomensDay",
+    "name": "Áo Dài - Hồng Phấn",
+    "category": "romantic",
+    "description": "Tà áo dài hồng phấn thêu hoa trắng nhẹ bay, ảnh cắt hình trái tim & cánh hoa rơi, dịu dàng như người con gái anh thương.",
+    "tags": [
+      "Áo dài",
+      "Hồng phấn",
+      "Dịu dàng",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayNonLaLotus",
+    "product": "vietnameseWomensDay",
+    "name": "Nón Lá - Sen Hồng",
+    "category": "traditional",
+    "description": "Chiếc nón lá vàng rơm bên đóa sen hồng thanh khiết, ảnh bầu dục & nền kem xanh, đậm chất người con gái Việt.",
+    "tags": [
+      "Nón lá",
+      "Hoa sen",
+      "Việt Nam",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "VNWomensDayLanternPink",
+    "product": "vietnameseWomensDay",
+    "name": "Đèn Lồng - Hồng Tím Phố Hội",
+    "category": "romantic",
+    "description": "Những chiếc đèn lồng hồng tím lung linh như phố Hội lên đèn, nền tím đêm & ảnh xếp chồng, lãng mạn cho buổi hẹn hò.",
+    "tags": [
+      "Đèn lồng",
+      "Hồng tím",
+      "Phố Hội",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayDaffodilCream",
+    "product": "vietnameseWomensDay",
+    "name": "Thủy Tiên - Kem Vàng",
+    "category": "nature",
+    "description": "Đóa thủy tiên vàng thanh tao trên nền kem dịu, ảnh cắt lục giác & cánh hoa bay, tinh khôi như người con gái anh thương.",
+    "tags": [
+      "Thủy tiên",
+      "Kem vàng",
+      "Tinh khôi",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "VNWomensDayDahliaPurple",
+    "product": "vietnameseWomensDay",
+    "name": "Thược Dược - Tím Mận",
+    "category": "elegant",
+    "description": "Đóa thược dược tím mận nhiều tầng cánh trên nền tím sữa, ảnh cắt hình thoi & chữ in hoa, kiêu sa & đầy cuốn hút.",
+    "tags": [
+      "Thược dược",
+      "Tím mận",
+      "Kiêu sa",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "VNWomensDayPansyBlue",
+    "product": "vietnameseWomensDay",
+    "name": "Păng-Xê - Xanh Tím",
+    "category": "cute",
+    "description": "Đóa păng-xê xanh tím nhụy vàng như một nụ cười, nền xanh lam nhạt & ảnh tròn vòng chấm xoay, đáng yêu cho cô gái của anh.",
+    "tags": [
+      "Păng-xê",
+      "Xanh tím",
+      "Nụ cười",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "VNWomensDayPearlsBlush",
+    "product": "vietnameseWomensDay",
+    "name": "Ngọc Trai - Hồng Phấn",
+    "category": "elegant",
+    "description": "Chuỗi ngọc trai mặt trái tim trên nền hồng phấn dịu, ảnh viền khối lệch & chữ nghiêng, quý giá như người con gái anh trân trọng.",
+    "tags": [
+      "Ngọc trai",
+      "Hồng phấn",
+      "Quý giá",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "VNWomensDaySunHatSummer",
+    "product": "vietnameseWomensDay",
+    "name": "Mũ Cói - Hè Rực Rỡ",
+    "category": "cute",
+    "description": "Chiếc mũ cói cài hoa trên nền xanh biển cát vàng, ảnh dán băng keo, trẻ trung cho cô gái thích những chuyến đi cùng anh.",
+    "tags": [
+      "Mũ cói",
+      "Mùa hè",
+      "Du lịch",
+      "Trẻ trung"
+    ]
+  },
+  {
+    "key": "VNWomensDayMirrorGold",
+    "product": "vietnameseWomensDay",
+    "name": "Gương Soi - Đen Vàng",
+    "category": "elegant",
+    "description": "Chiếc gương cầm tay viền vàng trên nền đen sang trọng, chữ mạ vàng & ảnh tem thư đục lỗ, cho cô gái luôn tự tin tỏa sáng.",
+    "tags": [
+      "Gương soi",
+      "Đen vàng",
+      "Tự tin",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "VNWomensDayCallaGreen",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Rum - Xanh Lá Tối Giản",
+    "category": "modern",
+    "description": "Những đóa hoa rum trắng trên nền xanh lá tối giản, bố cục chia đôi & chữ in hoa, thanh lịch cho cô gái hiện đại.",
+    "tags": [
+      "Hoa rum",
+      "Xanh lá",
+      "Tối giản",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "VNWomensDayFanBlue",
+    "product": "vietnameseWomensDay",
+    "name": "Quạt Giấy - Xanh Gốm Sứ",
+    "category": "traditional",
+    "description": "Chiếc quạt giấy xanh lam như men gốm sứ cổ, điểm hoa trắng trên nền trắng ngà, khung ảnh viền kép & góc hoa văn, thanh nhã kiểu Á Đông.",
+    "tags": [
+      "Quạt giấy",
+      "Xanh gốm sứ",
+      "Cổ điển",
+      "Á Đông"
+    ]
+  },
+  {
+    "key": "VNWomensDayPhinCream",
+    "product": "vietnameseWomensDay",
+    "name": "Cà Phê Phin - Kem Pastel",
+    "category": "cute",
+    "description": "Ly cà phê phin nhỏ giọt trên nền kem pastel, ảnh polaroid nghiêng & giấy kẻ dòng, ngọt ngào như buổi sáng có em.",
+    "tags": [
+      "Cà phê phin",
+      "Kem pastel",
+      "Buổi sáng",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "VNWomensDayBicyclePink",
+    "product": "vietnameseWomensDay",
+    "name": "Xe Đạp - Hồng Mùa Thu",
+    "category": "romantic",
+    "description": "Chiếc xe đạp hồng chở giỏ hoa đầy trên nền hồng kem, ảnh viền mềm uốn lượn & cánh hoa bay, lãng mạn như một chiều thu Hà Nội.",
+    "tags": [
+      "Xe đạp",
+      "Hồng",
+      "Mùa thu",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayMilkFlowerNight",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Sữa - Đêm Thu",
+    "category": "romantic",
+    "description": "Nhành hoa sữa trắng nồng nàn giữa đêm thu xanh thẳm, hoa nhỏ rơi như sao & ảnh bầu dục, lãng mạn như phố đêm Hà Nội.",
+    "tags": [
+      "Hoa sữa",
+      "Đêm thu",
+      "Hà Nội",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VNWomensDayLilyValleyWhite",
+    "product": "vietnameseWomensDay",
+    "name": "Linh Lan - Trắng Tinh Khôi",
+    "category": "elegant",
+    "description": "Nhành linh lan trắng nhỏ như những chiếc chuông hạnh phúc, nền trắng xanh tinh khôi & ảnh cắt hình trái tim, trong trẻo & dịu dàng.",
+    "tags": [
+      "Linh lan",
+      "Trắng",
+      "Hạnh phúc",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "VNWomensDayApricotRed",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Mai - Đỏ Vàng",
+    "category": "traditional",
+    "description": "Nhành mai vàng rực rỡ trên nền đỏ son may mắn, cánh hoa rơi & ảnh viền vỏ sò, tươi vui & đậm chất Việt.",
+    "tags": [
+      "Hoa mai",
+      "Đỏ vàng",
+      "May mắn",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "VNWomensDayKiteSunset",
+    "product": "vietnameseWomensDay",
+    "name": "Cánh Diều - Hoàng Hôn",
+    "category": "modern",
+    "description": "Cánh diều bay trên bầu trời hoàng hôn cam tím, ảnh dạng cuộn phim & chữ in hoa, hoài niệm những chiều lộng gió bên nhau.",
+    "tags": [
+      "Cánh diều",
+      "Hoàng hôn",
+      "Hoài niệm",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "VNWomensDayRoseRed",
+    "product": "vietnameseWomensDay",
+    "name": "Hoa Hồng - Đỏ Thắm",
+    "category": "romantic",
+    "description": "Đóa hồng đỏ thắm nồng nàn, nhịp tim dưới mỗi lời nhắn & ảnh xếp chồng như những lá thư, cho người con gái anh yêu nhất.",
+    "tags": [
+      "Hoa hồng",
+      "Đỏ thắm",
+      "Nồng nàn",
+      "Người yêu"
+    ]
+  },
+  {
+    "key": "VNWomensDayOrchidWhite",
+    "product": "vietnameseWomensDay",
+    "name": "Lan Hồ Điệp - Trắng Ngà",
+    "category": "elegant",
+    "description": "Cành lan hồ điệp trắng ngà nhụy vàng trong khung vòm đôi, nền ngà xanh nhạt, sang trọng & tinh tế cho người con gái anh trân trọng.",
+    "tags": [
+      "Lan hồ điệp",
+      "Trắng ngà",
+      "Sang trọng",
+      "Tinh tế"
+    ]
+  },
+  {
+    "key": "ValentineUmbrellaRain",
+    "product": "valentine",
+    "name": "Chung Ô - Mưa Trái Tim",
+    "category": "romantic",
+    "description": "Chiếc ô đỏ hồng che cho hai người giữa cơn mưa trái tim, nền xám xanh dịu & ảnh viền mềm uốn lượn, lãng mạn như một ngày mưa có nhau.",
+    "tags": [
+      "Chung ô",
+      "Mưa",
+      "Trái tim",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineHeartGarland",
+    "product": "valentine",
+    "name": "Dây Trái Tim - Hồng Vàng",
+    "category": "cute",
+    "description": "Dây treo trái tim đỏ hồng vàng chăng ngang thiệp, nền hồng kem & ảnh dán băng keo, rộn ràng như một góc trang trí ngày lễ tình nhân.",
+    "tags": [
+      "Dây trái tim",
+      "Hồng vàng",
+      "Rộn ràng",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineMovieTickets",
+    "product": "valentine",
+    "name": "Vé Xem Phim - Đỏ Rạp Chiếu",
+    "category": "modern",
+    "description": "Đôi vé xem phim đỏ hồng xếp chéo, bỏng ngô & ảnh dạng cuộn phim, cho buổi hẹn hò xem phim đầu tiên hay mọi buổi tối bên nhau.",
+    "tags": [
+      "Vé phim",
+      "Rạp chiếu",
+      "Hẹn hò",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineSwanLake",
+    "product": "valentine",
+    "name": "Thiên Nga - Hồ Xanh",
+    "category": "elegant",
+    "description": "Đôi thiên nga trắng tựa cổ thành hình trái tim trên mặt hồ xanh dịu, ảnh bầu dục & chữ nghiêng, thủy chung & thanh lịch.",
+    "tags": [
+      "Thiên nga",
+      "Hồ xanh",
+      "Thủy chung",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ValentineStrawberryChoco",
+    "product": "valentine",
+    "name": "Dâu Chocolate - Hồng Nâu",
+    "category": "cute",
+    "description": "Trái dâu tây nhúng chocolate rưới kem trắng, nền hồng sữa & ảnh cắt hình trái tim, ngọt ngào như vị tình yêu ngày Valentine.",
+    "tags": [
+      "Dâu tây",
+      "Chocolate",
+      "Hồng nâu",
+      "Ngọt ngào"
+    ]
+  },
+  {
+    "key": "ValentineRoseNoir",
+    "product": "valentine",
+    "name": "Hồng Đỏ - Đen Tuyền",
+    "category": "elegant",
+    "description": "Đóa hồng đỏ thắm trên nền đen tuyền, chữ mạ vàng & ảnh cắt lục giác, nồng nàn & đầy kiêu hãnh cho tình yêu trưởng thành.",
+    "tags": [
+      "Hoa hồng",
+      "Đen",
+      "Đỏ",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ValentineBalloonPastel",
+    "product": "valentine",
+    "name": "Bóng Bay Tim - Pastel",
+    "category": "cute",
+    "description": "Chùm bóng bay trái tim hồng, xanh & vàng pastel bay bổng, ảnh tròn vòng chấm xoay & tim nhỏ rơi, ngọt ngào cho cặp đôi trẻ.",
+    "tags": [
+      "Bóng bay",
+      "Pastel",
+      "Trái tim",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineLetterPink",
+    "product": "valentine",
+    "name": "Thư Tình - Hồng Phong Bì",
+    "category": "romantic",
+    "description": "Phong bì hồng niêm trái tim mở ra bức ảnh tròn, nền hồng phấn & giấy kẻ dòng, như lá thư tình viết tay gửi riêng em.",
+    "tags": [
+      "Thư tình",
+      "Phong bì",
+      "Hồng",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentinePadlockSilver",
+    "product": "valentine",
+    "name": "Khóa Tình Yêu - Bạc Hồng",
+    "category": "modern",
+    "description": "Ổ khóa trái tim bạc hồng trên nền xám hồng hiện đại, ảnh cắt hình thoi & chữ in hoa, như lời hứa khóa chặt tình yêu.",
+    "tags": [
+      "Ổ khóa",
+      "Bạc hồng",
+      "Lời hứa",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineRingNoir",
+    "product": "valentine",
+    "name": "Cầu Hôn - Đen Vàng",
+    "category": "elegant",
+    "description": "Chiếc nhẫn kim cương lấp lánh trên nền đen sang trọng, chữ mạ vàng & ảnh cắt hình trái tim, cho khoảnh khắc trọng đại nhất đời.",
+    "tags": [
+      "Cầu hôn",
+      "Nhẫn",
+      "Đen vàng",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ValentineCupidGold",
+    "product": "valentine",
+    "name": "Mũi Tên Cupid - Kem Vàng",
+    "category": "elegant",
+    "description": "Trái tim đỏ trúng mũi tên Cupid vàng trên nền kem ngà, khung vòm đôi & góc hoa văn, cổ điển như một tấm thiệp tình yêu xưa.",
+    "tags": [
+      "Cupid",
+      "Kem vàng",
+      "Cổ điển",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "ValentineLoveBirdsPink",
+    "product": "valentine",
+    "name": "Đôi Chim Nhỏ - Hồng Đào",
+    "category": "cute",
+    "description": "Đôi chim nhỏ hồng đào tựa vào nhau trên cành, tim bay lên & ảnh viền vỏ sò, đáng yêu cho cặp đôi lúc nào cũng dính lấy nhau.",
+    "tags": [
+      "Đôi chim",
+      "Hồng đào",
+      "Dính nhau",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineVinylNeon",
+    "product": "valentine",
+    "name": "Đĩa Than - Neon Đêm",
+    "category": "modern",
+    "description": "Đĩa than xoay chậm dưới ánh neon hồng tím trên nền đêm, nốt nhạc rơi & ảnh xếp chồng, như bài hát của hai người trong đêm.",
+    "tags": [
+      "Đĩa than",
+      "Neon",
+      "Âm nhạc",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineChocolateGold",
+    "product": "valentine",
+    "name": "Chocolate - Nâu Vàng",
+    "category": "elegant",
+    "description": "Hộp chocolate trái tim trên nền nâu cacao sang trọng, chữ ánh vàng & khung ảnh viền kép, đậm đà như vị tình yêu trưởng thành.",
+    "tags": [
+      "Chocolate",
+      "Nâu cacao",
+      "Vàng",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "ValentineCherryPink",
+    "product": "valentine",
+    "name": "Anh Đào Đôi - Hồng Caro",
+    "category": "cute",
+    "description": "Cặp anh đào đỏ chín mọng trên nền caro hồng trắng, ảnh polaroid & tim nhỏ rơi, tươi trẻ cho buổi picnic hẹn hò.",
+    "tags": [
+      "Anh đào",
+      "Caro hồng",
+      "Picnic",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineMoonPink",
+    "product": "valentine",
+    "name": "Trăng Hồng - Hoàng Hôn",
+    "category": "romantic",
+    "description": "Vầng trăng khuyết trên bầu trời hoàng hôn hồng tím, sao nhỏ lấp lánh & ảnh viền mềm uốn lượn, lãng mạn cho buổi hẹn lúc chiều tà.",
+    "tags": [
+      "Trăng",
+      "Hoàng hôn",
+      "Hồng tím",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineCameraFilm",
+    "product": "valentine",
+    "name": "Máy Ảnh - Phim Đen",
+    "category": "modern",
+    "description": "Chiếc máy ảnh đỏ trên nền đen phòng tối, ảnh dạng cuộn phim & chữ in hoa, lưu lại từng khoảnh khắc yêu thương của hai người.",
+    "tags": [
+      "Máy ảnh",
+      "Phim",
+      "Đen đỏ",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineMacaronMint",
+    "product": "valentine",
+    "name": "Macaron - Xanh Bạc Hà",
+    "category": "cute",
+    "description": "Chồng macaron bạc hà, hồng & vàng kem trên nền xanh mint, ảnh tem thư đục lỗ, ngọt ngào như tiệm bánh nhỏ ở Paris.",
+    "tags": [
+      "Macaron",
+      "Bạc hà",
+      "Paris",
+      "Ngọt ngào"
+    ]
+  },
+  {
+    "key": "ValentineWineRose",
+    "product": "valentine",
+    "name": "Rượu Vang - Hồng Rosé",
+    "category": "elegant",
+    "description": "Hai ly rượu rosé & ngọn nến trên nền hồng đào ấm, ảnh bầu dục & chữ nghiêng, lãng mạn cho bữa tối ngày lễ tình nhân.",
+    "tags": [
+      "Rượu vang",
+      "Rosé",
+      "Nến",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineKeyBlush",
+    "product": "valentine",
+    "name": "Chìa Khóa - Hồng Phấn",
+    "category": "romantic",
+    "description": "Chiếc chìa khóa trái tim vàng trên nền hồng phấn dịu, khung vòm đôi & tim nhỏ rơi, như lời trao em chìa khóa trái tim anh.",
+    "tags": [
+      "Chìa khóa",
+      "Hồng phấn",
+      "Trái tim",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineHeartBold",
+    "product": "valentine",
+    "name": "Tim Đậm - Đỏ Hồng",
+    "category": "modern",
+    "description": "Những trái tim đỏ hồng sắc nét xếp chồng trên nền trắng, ảnh viền khối lệch & chữ in hoa táo bạo, mạnh mẽ cho tình yêu hiện đại.",
+    "tags": [
+      "Trái tim",
+      "Đỏ hồng",
+      "Táo bạo",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ValentineTulipRed",
+    "product": "valentine",
+    "name": "Tulip - Đỏ Tình Yêu",
+    "category": "romantic",
+    "description": "Nhành tulip đỏ, biểu tượng của tình yêu trọn vẹn, trên nền kem hồng, khung ảnh vòm & cánh hoa bay, nồng nàn & chân thành.",
+    "tags": [
+      "Tulip",
+      "Đỏ",
+      "Tình yêu",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ValentineForeverGold",
+    "product": "valentine",
+    "name": "Mãi Mãi - Navy Vàng",
+    "category": "elegant",
+    "description": "Biểu tượng vô cực vàng kim ẩn hiện trên nền navy sâu thẳm, chữ mạ vàng & ảnh cắt lục giác, cho lời hứa yêu nhau đến mãi mãi.",
+    "tags": [
+      "Vô cực",
+      "Navy",
+      "Vàng",
+      "Lời hứa"
+    ]
+  },
+  {
+    "key": "ValentineCoffeeMint",
+    "product": "valentine",
+    "name": "Hẹn Cà Phê - Xanh Bạc Hà",
+    "category": "cute",
+    "description": "Hai tách cà phê tỏa hơi thành trái tim trên nền xanh bạc hà, ảnh dạng vé hẹn hò, ngọt ngào cho buổi cà phê sáng cuối tuần.",
+    "tags": [
+      "Cà phê",
+      "Bạc hà",
+      "Hẹn hò",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ValentineSunflowerLove",
+    "product": "valentine",
+    "name": "Hướng Dương - Nắng Của Anh",
+    "category": "nature",
+    "description": "Đóa hướng dương vàng rực trên nền kem nắng, ảnh cắt hình trái tim & cánh hoa bay, vì em là ánh nắng của anh.",
+    "tags": [
+      "Hướng dương",
+      "Vàng nắng",
+      "Ánh nắng",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "TeachersDayLightbulbYellow",
+    "product": "teachersDay",
+    "name": "Bóng Đèn Ý Tưởng - Vàng Sáng",
+    "category": "modern",
+    "description": "Bóng đèn vàng tỏa sáng như một ý tưởng lớn trên nền kem vàng, ảnh cắt lục giác & chữ in hoa, tri ân thầy cô đã thắp sáng trí tuệ.",
+    "tags": [
+      "Bóng đèn",
+      "Ý tưởng",
+      "Vàng",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayTrophyGold",
+    "product": "teachersDay",
+    "name": "Cúp Vàng - Tri Ân",
+    "category": "elegant",
+    "description": "Chiếc cúp vàng in ngôi sao đỏ trong khung vòm đôi, nền kem ngà & sao vàng rơi, như danh hiệu cao quý nhất dành tặng thầy cô.",
+    "tags": [
+      "Cúp vàng",
+      "Vinh danh",
+      "Kem ngà",
+      "Trang trọng"
+    ]
+  },
+  {
+    "key": "TeachersDayChalkboardGreen",
+    "product": "teachersDay",
+    "name": "Bảng Đen - Xanh Lớp Học",
+    "category": "traditional",
+    "description": "Chiếc bảng đen trên giá gỗ với nét phấn trắng quen thuộc, nền kem lớp học & khung ảnh viền kép, gợi nhớ những tiết học năm nào.",
+    "tags": [
+      "Bảng đen",
+      "Phấn trắng",
+      "Lớp học",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "TeachersDayBackpackBlue",
+    "product": "teachersDay",
+    "name": "Ba Lô - Xanh Tựu Trường",
+    "category": "cute",
+    "description": "Chiếc ba lô xanh đeo sao vàng sẵn sàng đến trường, nền xanh trời & ảnh xếp chồng, tươi vui như ngày đầu tựu trường.",
+    "tags": [
+      "Ba lô",
+      "Xanh",
+      "Tựu trường",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayGlassesBook",
+    "product": "teachersDay",
+    "name": "Kính & Sách - Đỏ Đô",
+    "category": "modern",
+    "description": "Cặp kính đỏ đô đặt trên trang sách mở, nền kem giấy & ảnh viền khối lệch, chữ in hoa tối giản, tri ân người thầy uyên bác.",
+    "tags": [
+      "Kính",
+      "Sách",
+      "Đỏ đô",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayFlameTree",
+    "product": "teachersDay",
+    "name": "Hoa Phượng - Sân Trường",
+    "category": "nature",
+    "description": "Nhành phượng đỏ rực sân trường cùng lá xanh mềm, cánh hoa bay & khung ảnh vòm, gợi nhớ mùa hè & những năm tháng học trò.",
+    "tags": [
+      "Hoa phượng",
+      "Sân trường",
+      "Mùa hè",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "TeachersDayKiteDream",
+    "product": "teachersDay",
+    "name": "Cánh Diều Ước Mơ - Xanh Trời",
+    "category": "cute",
+    "description": "Cánh diều nhiều màu bay cao trên bầu trời xanh, ảnh viền mềm uốn lượn, như ước mơ được thầy cô nâng cánh bay xa.",
+    "tags": [
+      "Cánh diều",
+      "Ước mơ",
+      "Xanh trời",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayChrysanthemum",
+    "product": "teachersDay",
+    "name": "Cúc Vàng - Tri Ân",
+    "category": "traditional",
+    "description": "Đóa cúc vàng nhiều tầng cánh, loài hoa của lòng biết ơn, trên nền kem & ảnh viền vỏ sò, trang trọng mà ấm áp.",
+    "tags": [
+      "Hoa cúc",
+      "Vàng",
+      "Biết ơn",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TeachersDayRoseBouquet",
+    "product": "teachersDay",
+    "name": "Bó Hồng - Hồng Phấn Tri Ân",
+    "category": "romantic",
+    "description": "Bó hồng phấn thắt nơ gói giấy, ảnh cắt hình trái tim & cánh hoa bay, như tấm lòng học trò dành tặng thầy cô.",
+    "tags": [
+      "Bó hoa",
+      "Hồng phấn",
+      "Tri ân",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "TeachersDayOwlNight",
+    "product": "teachersDay",
+    "name": "Cú Mèo - Đêm Tri Thức",
+    "category": "elegant",
+    "description": "Chú cú mèo thông thái đậu trên cành giữa đêm xanh thẳm, sao lấp lánh & ảnh tròn vòng chấm xoay, tri ân người thầy dẫn lối tri thức.",
+    "tags": [
+      "Cú mèo",
+      "Đêm xanh",
+      "Tri thức",
+      "Thanh lịch"
+    ]
+  },
+  {
+    "key": "TeachersDayGlobeVintage",
+    "product": "teachersDay",
+    "name": "Địa Cầu - Cổ Điển Nâu",
+    "category": "traditional",
+    "description": "Quả địa cầu cổ điển tông nâu sepia trên giấy ngả màu thời gian, ảnh tem thư đục lỗ & giấy kẻ dòng, như những trang sách địa lý năm xưa.",
+    "tags": [
+      "Địa cầu",
+      "Cổ điển",
+      "Sepia",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "TeachersDayPencilYellow",
+    "product": "teachersDay",
+    "name": "Bút Chì - Vàng Tươi",
+    "category": "modern",
+    "description": "Cây bút chì vàng tươi nằm nghiêng trên nền giấy kẻ ô, ảnh dán băng keo & chữ in hoa, giản dị như dụng cụ học tập đầu đời.",
+    "tags": [
+      "Bút chì",
+      "Vàng",
+      "Giấy kẻ ô",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayAppleRed",
+    "product": "teachersDay",
+    "name": "Quả Táo Đỏ - Bàn Học",
+    "category": "cute",
+    "description": "Quả táo đỏ bóng đặt trên chồng sách, nền kem gỗ ấm & ảnh polaroid, món quà nhỏ xinh học trò đặt lên bàn thầy cô.",
+    "tags": [
+      "Quả táo",
+      "Đỏ",
+      "Bàn học",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TeachersDayLampGreen",
+    "product": "teachersDay",
+    "name": "Đèn Dầu - Xanh Ngọc Cổ",
+    "category": "traditional",
+    "description": "Ngọn đèn dầu tỏa ánh vàng trên nền xanh ngọc cổ điển, ảnh bầu dục & chữ nghiêng, như ánh sáng thầy cô thắp lên năm nào.",
+    "tags": [
+      "Đèn dầu",
+      "Xanh ngọc",
+      "Cổ điển",
+      "Ánh sáng"
+    ]
+  },
+  {
+    "key": "TeachersDayGradCapGold",
+    "product": "teachersDay",
+    "name": "Mũ Tốt Nghiệp - Kem Vàng",
+    "category": "elegant",
+    "description": "Mũ tốt nghiệp đen tua rua vàng trên nền kem sang trọng, ảnh cắt hình thoi & chữ in hoa, cho lời tri ân trong ngày ra trường.",
+    "tags": [
+      "Mũ tốt nghiệp",
+      "Kem vàng",
+      "Ra trường",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TeachersDayLotusPink",
+    "product": "teachersDay",
+    "name": "Sen Hồng - Ngát Hương Tri Ân",
+    "category": "traditional",
+    "description": "Đóa sen hồng vươn lên từ đáy thiệp, cánh sen rơi nhẹ & ảnh dạng cuộn phim, như hương sen ngát mãi tình thầy trò.",
+    "tags": [
+      "Hoa sen",
+      "Hồng",
+      "Ngát hương",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TeachersDayBrushRed",
+    "product": "teachersDay",
+    "name": "Thư Pháp - Đỏ Son",
+    "category": "traditional",
+    "description": "Cây bút lông & con dấu son đỏ trên nền đỏ son trang trọng, nét mực phóng khoáng & bố cục chia đôi, đậm chất tôn sư trọng đạo.",
+    "tags": [
+      "Thư pháp",
+      "Đỏ son",
+      "Tôn sư",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TeachersDayMicroscopeNight",
+    "product": "teachersDay",
+    "name": "Kính Hiển Vi - Xanh Đêm",
+    "category": "modern",
+    "description": "Chiếc kính hiển vi trên nền xanh đêm như phòng thí nghiệm, sao nhỏ rơi & ảnh xếp chồng, tri ân thầy cô đã dạy chúng em biết khám phá.",
+    "tags": [
+      "Khoa học",
+      "Kính hiển vi",
+      "Xanh đêm",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayTreeAutumn",
+    "product": "teachersDay",
+    "name": "Cây Mùa Thu - Cam Lá Phong",
+    "category": "nature",
+    "description": "Cây xanh tán cam vàng mùa thu trĩu quả, lá rơi lả tả & ảnh viền mềm uốn lượn, như những mùa cây thầy cô vun trồng.",
+    "tags": [
+      "Cây xanh",
+      "Mùa thu",
+      "Cam vàng",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "TeachersDayPaperPlanePink",
+    "product": "teachersDay",
+    "name": "Máy Bay Giấy - Hồng Pastel",
+    "category": "cute",
+    "description": "Chiếc máy bay giấy lượn vòng trên nền hồng pastel, mây trắng & ảnh cắt hình trái tim, dễ thương như lời cảm ơn của học trò nhỏ.",
+    "tags": [
+      "Máy bay giấy",
+      "Hồng pastel",
+      "Dễ thương",
+      "Học trò"
+    ]
+  },
+  {
+    "key": "TeachersDayBookStackNavy",
+    "product": "teachersDay",
+    "name": "Chồng Sách - Navy Vàng",
+    "category": "elegant",
+    "description": "Chồng sách bìa navy & vàng với quả táo đỏ trên nền xanh navy học thuật, chữ ánh vàng & khung ảnh viền kép, trang trọng & uyên bác.",
+    "tags": [
+      "Chồng sách",
+      "Navy",
+      "Vàng",
+      "Học thuật"
+    ]
+  },
+  {
+    "key": "TeachersDaySchoolBlue",
+    "product": "teachersDay",
+    "name": "Mái Trường - Xanh Trời",
+    "category": "nature",
+    "description": "Ngôi trường mái đỏ giữa hàng cây dưới bầu trời xanh, ảnh dán băng keo & lá rơi nhẹ, gợi nhớ mái trường thân yêu.",
+    "tags": [
+      "Mái trường",
+      "Xanh trời",
+      "Hoài niệm",
+      "Thiên nhiên"
+    ]
+  },
+  {
+    "key": "TeachersDayMusicGold",
+    "product": "teachersDay",
+    "name": "Khuông Nhạc - Đen Vàng",
+    "category": "elegant",
+    "description": "Khuông nhạc với những nốt nhạc vàng trên nền đen sang trọng, ảnh bầu dục & chữ ánh vàng, tri ân người thầy dạy chúng em yêu âm nhạc.",
+    "tags": [
+      "Âm nhạc",
+      "Đen vàng",
+      "Khuông nhạc",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TeachersDayCompassGreen",
+    "product": "teachersDay",
+    "name": "Compa - Xanh Lá Hình Học",
+    "category": "modern",
+    "description": "Chiếc compa vẽ cung tròn trên nền xanh lá kẻ ô, ảnh dạng vé đục lỗ & thước kẻ, tri ân thầy cô dạy chúng em những đường tròn đầu tiên.",
+    "tags": [
+      "Compa",
+      "Hình học",
+      "Xanh lá",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TeachersDayLetterBlue",
+    "product": "teachersDay",
+    "name": "Thư Tay - Xanh Phong Bì",
+    "category": "traditional",
+    "description": "Phong bì xanh niêm trái tim mở ra bức ảnh tròn, nền xanh nhạt & giấy viết thư kẻ dòng, chân thành như lá thư học trò gửi thầy cô.",
+    "tags": [
+      "Thư tay",
+      "Phong bì",
+      "Xanh",
+      "Chân thành"
+    ]
+  },
+  {
+    "key": "TetLixiRed",
+    "product": "lunarNewYear",
+    "name": "Lì Xì Đỏ - Đỏ Son",
+    "category": "traditional",
+    "description": "Phong bao lì xì đỏ son in hoa mai vàng, chuỗi đồng tiền may mắn & hoa rơi lả tả, ảnh lồng trong phong thư, gửi lời chúc đầu năm thật đủ đầy.",
+    "tags": [
+      "Lì xì",
+      "Đỏ son",
+      "Truyền thống",
+      "Năm mới"
+    ]
+  },
+  {
+    "key": "TetMaiGold",
+    "product": "lunarNewYear",
+    "name": "Hoa Mai Vàng - Nắng Xuân",
+    "category": "nature",
+    "description": "Cành mai vàng nở bung trong nắng xuân, hoa mai rơi lả tả trên nền vàng kem & ảnh vòm cổng, mang cả mùa xuân phương Nam vào tấm thiệp.",
+    "tags": [
+      "Hoa mai",
+      "Vàng",
+      "Mùa xuân",
+      "Miền Nam"
+    ]
+  },
+  {
+    "key": "TetDaoPink",
+    "product": "lunarNewYear",
+    "name": "Hoa Đào - Hồng Phấn",
+    "category": "romantic",
+    "description": "Cành đào phai hồng phấn với nụ hoa chúm chím, cánh đào bay nhẹ & ảnh khung bầu dục, dịu dàng như mùa xuân đất Bắc.",
+    "tags": [
+      "Hoa đào",
+      "Hồng phấn",
+      "Mùa xuân",
+      "Miền Bắc"
+    ]
+  },
+  {
+    "key": "TetBanhChungGreen",
+    "product": "lunarNewYear",
+    "name": "Bánh Chưng - Xanh Lá Dong",
+    "category": "traditional",
+    "description": "Chiếc bánh chưng vuông vức gói lá dong buộc lạt, ấm trà nóng & khung ảnh viền kép, gợi nhớ đêm canh nồi bánh bên bếp lửa hồng.",
+    "tags": [
+      "Bánh chưng",
+      "Xanh lá",
+      "Truyền thống",
+      "Gia đình"
+    ]
+  },
+  {
+    "key": "TetFirecrackerRed",
+    "product": "lunarNewYear",
+    "name": "Dây Pháo - Đỏ Rực",
+    "category": "traditional",
+    "description": "Dây pháo vàng treo cao trên nền đỏ rực, giấy pháo bay khắp nơi & ảnh huy hiệu tròn, rộn ràng như phút giao thừa.",
+    "tags": [
+      "Dây pháo",
+      "Đỏ rực",
+      "Giao thừa",
+      "Rộn ràng"
+    ]
+  },
+  {
+    "key": "TetKumquatOrange",
+    "product": "lunarNewYear",
+    "name": "Cây Quất - Cam Ấm",
+    "category": "nature",
+    "description": "Chậu quất sai trĩu quả treo thẻ đỏ may mắn, nền cam đào ấm áp & ảnh viền mềm uốn lượn, chúc một năm sung túc, lộc đầy cành.",
+    "tags": [
+      "Cây quất",
+      "Cam",
+      "Sung túc",
+      "Ấm áp"
+    ]
+  },
+  {
+    "key": "TetLanternNight",
+    "product": "lunarNewYear",
+    "name": "Đèn Lồng - Đêm Giao Thừa",
+    "category": "elegant",
+    "description": "Đôi đèn lồng vàng tỏa sáng trên nền đỏ thẫm đêm giao thừa, chữ mạ vàng, sao rơi & ảnh khung cổng đôi, trang trọng cho lời chúc năm mới.",
+    "tags": [
+      "Đèn lồng",
+      "Đỏ thẫm",
+      "Giao thừa",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TetFireworksNavy",
+    "product": "lunarNewYear",
+    "name": "Pháo Hoa - Xanh Đêm",
+    "category": "modern",
+    "description": "Pháo hoa nhiều màu bừng sáng giữa bầu trời xanh đêm lấp lánh sao, ảnh khung tròn & chữ in hoa, rực rỡ khoảnh khắc chuyển giao năm mới.",
+    "tags": [
+      "Pháo hoa",
+      "Xanh đêm",
+      "Giao thừa",
+      "Rực rỡ"
+    ]
+  },
+  {
+    "key": "TetCoupletsRed",
+    "product": "lunarNewYear",
+    "name": "Câu Đối Đỏ - Giấy Dó",
+    "category": "traditional",
+    "description": "Đôi câu đối đỏ chữ vàng treo hai bên, nét mực tàu & dấu triện son trên nền giấy dó mộc mạc, bố cục chia đôi đậm hồn Tết cổ truyền.",
+    "tags": [
+      "Câu đối",
+      "Giấy dó",
+      "Thư pháp",
+      "Cổ truyền"
+    ]
+  },
+  {
+    "key": "TetCoinsJade",
+    "product": "lunarNewYear",
+    "name": "Đồng Tiền Vàng - Xanh Ngọc",
+    "category": "elegant",
+    "description": "Chuỗi đồng tiền vàng thắt tua trên nền xanh ngọc sâu, chữ mạ vàng, góc hoa văn & ảnh cắt hình thoi, chúc một năm tài lộc vững bền.",
+    "tags": [
+      "Đồng tiền",
+      "Xanh ngọc",
+      "Tài lộc",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TetFruitTrayCream",
+    "product": "lunarNewYear",
+    "name": "Mâm Ngũ Quả - Vàng Kem",
+    "category": "traditional",
+    "description": "Mâm ngũ quả đầy đặn với bưởi, quýt, chuối trên đĩa đỏ viền vàng, ảnh tem bưu chính & nền vàng kem, cầu chúc năm mới đủ đầy.",
+    "tags": [
+      "Mâm ngũ quả",
+      "Vàng kem",
+      "Đủ đầy",
+      "Gia đình"
+    ]
+  },
+  {
+    "key": "TetWatermelonFresh",
+    "product": "lunarNewYear",
+    "name": "Dưa Hấu - Đỏ Tươi",
+    "category": "cute",
+    "description": "Miếng dưa hấu ruột đỏ vỏ xanh, chấm bi rơi vui mắt & ảnh viền vỏ sò trên nền xanh non, chúc năm mới may mắn đỏ như ruột dưa.",
+    "tags": [
+      "Dưa hấu",
+      "Đỏ tươi",
+      "May mắn",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TetCandyTrayPink",
+    "product": "lunarNewYear",
+    "name": "Khay Mứt Tết - Đỏ Hồng",
+    "category": "cute",
+    "description": "Khay mứt tròn đỏ viền vàng đầy hạt dưa, mứt sen, kẹo lạc, ảnh lục giác & chấm bi rơi, ngọt ngào như những ngày Tết.",
+    "tags": [
+      "Khay mứt",
+      "Đỏ hồng",
+      "Ngọt ngào",
+      "Ngày Tết"
+    ]
+  },
+  {
+    "key": "TetTeapotCream",
+    "product": "lunarNewYear",
+    "name": "Ấm Trà Ngày Xuân - Kem Ngà",
+    "category": "elegant",
+    "description": "Ấm trà sứ vẽ hoa đỏ cùng đôi chén nhỏ, nét mực mảnh & ảnh polaroid trên nền kem ngà, thong thả như sáng mùng Một bên chén trà.",
+    "tags": [
+      "Ấm trà",
+      "Kem ngà",
+      "Thanh lịch",
+      "Mùng Một"
+    ]
+  },
+  {
+    "key": "TetDaoMinimal",
+    "product": "lunarNewYear",
+    "name": "Đào Phai - Tối Giản",
+    "category": "modern",
+    "description": "Một nhành đào phai giữa nền trắng ngà tối giản, chữ in hoa giãn rộng & ảnh viền khối lệch, tinh tế cho lời chúc Tết hiện đại.",
+    "tags": [
+      "Hoa đào",
+      "Tối giản",
+      "Hiện đại",
+      "Trắng ngà"
+    ]
+  },
+  {
+    "key": "TetMaiRed",
+    "product": "lunarNewYear",
+    "name": "Mai Vàng - Nền Đỏ Son",
+    "category": "traditional",
+    "description": "Cành mai vàng rực trên nền đỏ son, mây lành viền vàng, hoa mai rơi & góc hoa văn cổ điển, đậm sắc Tết phương Nam rộn ràng.",
+    "tags": [
+      "Hoa mai",
+      "Đỏ son",
+      "Vàng",
+      "Truyền thống"
+    ]
+  },
+  {
+    "key": "TetBambooGreen",
+    "product": "lunarNewYear",
+    "name": "Trúc Xanh - Thanh Tao",
+    "category": "nature",
+    "description": "Khóm trúc xanh thẳng đốt, lá non rơi nhẹ & ảnh dán băng keo trên nền xanh nhạt thanh tao, chúc một năm mới vững vàng, bình an.",
+    "tags": [
+      "Cây trúc",
+      "Xanh lá",
+      "Thanh tao",
+      "Bình an"
+    ]
+  },
+  {
+    "key": "TetOrchidPurple",
+    "product": "lunarNewYear",
+    "name": "Lan Hồ Điệp - Tím Sang",
+    "category": "elegant",
+    "description": "Cành lan hồ điệp tím sang trọng, góc khung hoa văn & ảnh bầu dục trên nền tím sữa, món quà Tết tinh tế gửi người trân quý.",
+    "tags": [
+      "Lan hồ điệp",
+      "Tím",
+      "Sang trọng",
+      "Quà Tết"
+    ]
+  },
+  {
+    "key": "TetChrysanthemumYellow",
+    "product": "lunarNewYear",
+    "name": "Cúc Mâm Xôi - Vàng Nắng",
+    "category": "nature",
+    "description": "Đóa cúc mâm xôi vàng óng nhiều tầng cánh, cánh hoa rơi & ảnh viền vỏ sò, sắc vàng tươi tắn chúc một năm mạnh khỏe, trường thọ.",
+    "tags": [
+      "Hoa cúc",
+      "Vàng",
+      "Trường thọ",
+      "Tươi tắn"
+    ]
+  },
+  {
+    "key": "TetFanRed",
+    "product": "lunarNewYear",
+    "name": "Quạt Giấy - Đỏ Hoa Văn",
+    "category": "traditional",
+    "description": "Chiếc quạt giấy đỏ in hoa, mây lành viền vàng & ảnh cắt hình thoi trên nền hồng đất ấm áp, mang nét duyên dáng ngày xuân.",
+    "tags": [
+      "Quạt giấy",
+      "Đỏ",
+      "Mây lành",
+      "Duyên dáng"
+    ]
+  },
+  {
+    "key": "TetCalligraphyInk",
+    "product": "lunarNewYear",
+    "name": "Ông Đồ - Mực Tàu",
+    "category": "traditional",
+    "description": "Ngọn bút lông, nét mực tàu & dấu triện son trên nền giấy dó, ảnh dạng tem cổ, gợi hình ông đồ cho chữ bên phố ngày xuân.",
+    "tags": [
+      "Thư pháp",
+      "Mực tàu",
+      "Ông đồ",
+      "Cổ truyền"
+    ]
+  },
+  {
+    "key": "TetKiteSky",
+    "product": "lunarNewYear",
+    "name": "Cánh Diều Mùa Xuân - Xanh Trời",
+    "category": "cute",
+    "description": "Cánh diều nhiều màu bay cao giữa trời xuân xanh trong, hoa đào bay & ảnh viền mềm uốn lượn, chúc một năm mới bay cao bay xa.",
+    "tags": [
+      "Cánh diều",
+      "Xanh trời",
+      "Mùa xuân",
+      "Ước mơ"
+    ]
+  },
+  {
+    "key": "TetGiftRed",
+    "product": "lunarNewYear",
+    "name": "Quà Biếu Tết - Đỏ Nơ Vàng",
+    "category": "modern",
+    "description": "Hộp quà đỏ thắt nơ vàng, sao nhỏ rơi & ảnh xếp chồng trên nền kem hồng, thiệp chúc Tết lịch sự gửi đối tác, đồng nghiệp hay khách hàng.",
+    "tags": [
+      "Quà Tết",
+      "Đối tác",
+      "Đỏ",
+      "Lịch sự"
+    ]
+  },
+  {
+    "key": "TetHoiAnNight",
+    "product": "lunarNewYear",
+    "name": "Đêm Hoa Đăng - Phố Cổ",
+    "category": "romantic",
+    "description": "Những chiếc đèn lồng phố cổ lung linh trên nền tím đêm, sao lấp lánh & ảnh khung tròn, lãng mạn cho một đêm xuân dạo phố.",
+    "tags": [
+      "Đèn lồng",
+      "Phố cổ",
+      "Tím đêm",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "TetBoatMarket",
+    "product": "lunarNewYear",
+    "name": "Chợ Hoa Trên Sông - Miền Tây",
+    "category": "nature",
+    "description": "Chiếc ghe chở đầy hoa trái xuôi dòng sông nước miền Tây, ảnh dải phim & nền xanh ngọc mát lành, gợi không khí chợ hoa ngày giáp Tết.",
+    "tags": [
+      "Chợ hoa",
+      "Miền Tây",
+      "Sông nước",
+      "Xanh ngọc"
+    ]
+  },
+  {
+    "key": "TetPeachLongevity",
+    "product": "lunarNewYear",
+    "name": "Đào Tiên - Chúc Thọ Đầu Xuân",
+    "category": "traditional",
+    "description": "Quả đào tiên hồng thắm & mây lành viền vàng trên nền kem đào, ảnh huy hiệu tròn, kính cẩn chúc thọ ông bà nhân dịp đầu năm mới.",
+    "tags": [
+      "Đào tiên",
+      "Chúc thọ",
+      "Ông bà",
+      "Kem đào"
+    ]
+  },
+  {
+    "key": "TetTeacupJade",
+    "product": "lunarNewYear",
+    "name": "Chén Trà Xuân - Xanh Ngọc",
+    "category": "elegant",
+    "description": "Tách trà vẽ hoa đặt trên đĩa sứ, ấm trà nhỏ & ảnh dạng vé đục lỗ trên nền xanh ngọc dịu, thư thái cho buổi trà đầu năm.",
+    "tags": [
+      "Chén trà",
+      "Xanh ngọc",
+      "Thư thái",
+      "Đầu năm"
+    ]
+  },
+  {
+    "key": "TetLixiGold",
+    "product": "lunarNewYear",
+    "name": "Lì Xì Vàng - Sơn Mài Đen",
+    "category": "elegant",
+    "description": "Phong bao lì xì vàng kim trên nền đen sơn mài, chữ mạ vàng, sao rơi & ảnh khung cổng đôi, sang trọng cho lời chúc phú quý đầu năm.",
+    "tags": [
+      "Lì xì",
+      "Đen sơn mài",
+      "Vàng kim",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TetLixiPink",
+    "product": "lunarNewYear",
+    "name": "Mừng Tuổi - Hồng Kẹo",
+    "category": "cute",
+    "description": "Phong lì xì hồng kẹo xinh xắn, sao nhỏ rơi & ảnh hình trái tim trên nền hồng sữa, thiệp mừng tuổi đáng yêu cho các bé.",
+    "tags": [
+      "Lì xì",
+      "Hồng",
+      "Mừng tuổi",
+      "Trẻ em"
+    ]
+  },
+  {
+    "key": "TetMaiCream",
+    "product": "lunarNewYear",
+    "name": "Mai Vàng - Tối Giản Kem",
+    "category": "modern",
+    "description": "Một nhành mai vàng mảnh trên nền kem tối giản, chữ in hoa giãn rộng & bố cục chia đôi, thanh lịch cho lời chúc Tết hiện đại.",
+    "tags": [
+      "Hoa mai",
+      "Tối giản",
+      "Kem",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TetDaoWine",
+    "product": "lunarNewYear",
+    "name": "Đào Thắm - Đỏ Rượu",
+    "category": "romantic",
+    "description": "Cành đào thắm trên nền đỏ rượu sâu lắng, cánh đào bay & ảnh hình trái tim, lãng mạn cho cái Tết đầu tiên bên nhau.",
+    "tags": [
+      "Hoa đào",
+      "Đỏ rượu",
+      "Lãng mạn",
+      "Cặp đôi"
+    ]
+  },
+  {
+    "key": "TetBanhChungKraft",
+    "product": "lunarNewYear",
+    "name": "Gói Bánh Chưng - Giấy Kraft",
+    "category": "cute",
+    "description": "Bánh chưng xanh buộc lạt trên nền giấy kraft nâu mộc, ảnh dán băng keo viền trắng, ấm cúng như đêm cả nhà quây quần gói bánh.",
+    "tags": [
+      "Bánh chưng",
+      "Giấy kraft",
+      "Mộc mạc",
+      "Ấm cúng"
+    ]
+  },
+  {
+    "key": "TetFireworksGold",
+    "product": "lunarNewYear",
+    "name": "Pháo Hoa Vàng - Đen Huyền",
+    "category": "elegant",
+    "description": "Pháo hoa vàng kim nở rộ trên nền đen huyền, sao vàng rơi, chữ mạ vàng & ảnh dải phim, sang trọng như đêm đếm ngược đón năm mới.",
+    "tags": [
+      "Pháo hoa",
+      "Đen",
+      "Vàng kim",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TetKumquatForest",
+    "product": "lunarNewYear",
+    "name": "Quất Lộc - Xanh Rêu",
+    "category": "elegant",
+    "description": "Chậu quất vàng trĩu quả trên nền xanh rêu sâu, chữ mạ vàng & ảnh vòm cổng, trang nhã cho lời chúc lộc xuân phơi phới.",
+    "tags": [
+      "Cây quất",
+      "Xanh rêu",
+      "Lộc xuân",
+      "Trang nhã"
+    ]
+  },
+  {
+    "key": "TetCandyLacquer",
+    "product": "lunarNewYear",
+    "name": "Hộp Mứt Sơn Mài - Đỏ Đen",
+    "category": "elegant",
+    "description": "Khay mứt sơn mài đỏ viền vàng trên nền đen huyền, góc hoa văn & ảnh lục giác, sang trọng như bàn tiếp khách ngày Tết.",
+    "tags": [
+      "Khay mứt",
+      "Sơn mài",
+      "Đen đỏ",
+      "Sang trọng"
+    ]
+  },
+  {
+    "key": "TetTeapotBlue",
+    "product": "lunarNewYear",
+    "name": "Gốm Lam - Bát Tràng",
+    "category": "elegant",
+    "description": "Ấm trà gốm men lam vẽ hoa, chén nhỏ & nét chấm phá trên nền trắng sứ, ảnh polaroid, thanh nhã như gốm Bát Tràng ngày xuân.",
+    "tags": [
+      "Gốm lam",
+      "Bát Tràng",
+      "Trắng sứ",
+      "Thanh nhã"
+    ]
+  },
+  {
+    "key": "TetDalatBlossom",
+    "product": "lunarNewYear",
+    "name": "Mai Anh Đào - Đà Lạt",
+    "category": "nature",
+    "description": "Cành mai anh đào hồng phớt bên đồi thông Đà Lạt, cánh hoa bay & ảnh viền mềm uốn lượn, mùa xuân se lạnh mộng mơ.",
+    "tags": [
+      "Mai anh đào",
+      "Đà Lạt",
+      "Đồi thông",
+      "Mộng mơ"
+    ]
+  },
+  {
+    "key": "TetBuntingYellow",
+    "product": "lunarNewYear",
+    "name": "Cờ Hoa Ngày Tết - Vàng Tươi",
+    "category": "cute",
+    "description": "Dây cờ hoa đỏ vàng giăng ngang, dây pháo treo & giấy pháo bay, ảnh dạng vé trên nền vàng tươi, rộn rã như phố phường ngày Tết.",
+    "tags": [
+      "Cờ hoa",
+      "Vàng tươi",
+      "Rộn rã",
+      "Phố Tết"
+    ]
+  },
+  {
+    "key": "TetLotusPagoda",
+    "product": "lunarNewYear",
+    "name": "Sen Hồng - Lễ Chùa Đầu Năm",
+    "category": "traditional",
+    "description": "Đóa sen hồng nhụy vàng, dây đèn lung linh trên nền nâu trầm ấm & ảnh khung cổng đôi, cầu an cho chuyến lễ chùa đầu năm.",
+    "tags": [
+      "Hoa sen",
+      "Lễ chùa",
+      "Nâu trầm",
+      "Cầu an"
+    ]
+  },
+  {
+    "key": "TetLetterDao",
+    "product": "lunarNewYear",
+    "name": "Thư Chúc Tết - Đào Hồng",
+    "category": "romantic",
+    "description": "Một lá thư chúc Tết kẹp cành đào hồng, cánh hoa rơi & ảnh lồng trong phong thư, gửi người thương những lời chân thành nhất.",
+    "tags": [
+      "Thư tay",
+      "Hoa đào",
+      "Hồng",
+      "Chân thành"
+    ]
+  },
+  {
+    "key": "TetModernRed",
+    "product": "lunarNewYear",
+    "name": "Tết Hiện Đại - Đỏ Cam",
+    "category": "modern",
+    "description": "Nền đỏ cam đậm nét, đôi đèn lồng tối giản & chữ in hoa lớn, ảnh viền khối lệch, phá cách cho thế hệ đón Tết kiểu mới.",
+    "tags": [
+      "Hiện đại",
+      "Đỏ cam",
+      "Phá cách",
+      "Gen Z"
+    ]
+  },
+  {
+    "key": "TetPastelMint",
+    "product": "lunarNewYear",
+    "name": "Xuân Pastel - Bạc Hà Đào",
+    "category": "cute",
+    "description": "Chậu quất xinh trên nền bạc hà pastel, điểm sắc đào hồng & ảnh xếp chồng, nhẹ nhàng tươi mát cho cái Tết trẻ trung.",
+    "tags": [
+      "Pastel",
+      "Bạc hà",
+      "Trẻ trung",
+      "Tươi mát"
+    ]
+  },
+  {
+    "key": "TetPhinMorning",
+    "product": "lunarNewYear",
+    "name": "Cà Phê Sáng Mùng Một - Nâu Sữa",
+    "category": "modern",
+    "description": "Ly cà phê phin nhỏ giọt sáng mùng Một, nền nâu sữa ấm & ảnh dạng tem, chữ in hoa tối giản cho người yêu nhịp sống chậm ngày Tết.",
+    "tags": [
+      "Cà phê phin",
+      "Nâu sữa",
+      "Mùng Một",
+      "Chậm rãi"
+    ]
+  },
+  {
+    "key": "TetBicycleFlowers",
+    "product": "lunarNewYear",
+    "name": "Xe Đạp Chở Hoa - Phố Xuân",
+    "category": "romantic",
+    "description": "Chiếc xe đạp đỏ chở giỏ hoa xuân dạo phố, cánh hoa rơi & ảnh dải phim trên nền kem hồng, hoài niệm như những ngày giáp Tết Hà Nội.",
+    "tags": [
+      "Xe đạp",
+      "Giỏ hoa",
+      "Hà Nội",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "TetAoDaiRed",
+    "product": "lunarNewYear",
+    "name": "Áo Dài Du Xuân - Đỏ Hoa Mai",
+    "category": "traditional",
+    "description": "Tà áo dài đỏ thêu hoa bên cành mai vàng, hoa rơi & ảnh huy hiệu tròn trên nền kem, rạng rỡ cho chuyến du xuân đầu năm.",
+    "tags": [
+      "Áo dài",
+      "Đỏ",
+      "Hoa mai",
+      "Du xuân"
+    ]
+  },
+  {
+    "key": "TetFruitTrayRed",
+    "product": "lunarNewYear",
+    "name": "Mâm Ngũ Quả - Đỏ Sơn Son",
+    "category": "traditional",
+    "description": "Mâm ngũ quả trên đĩa vàng giữa nền đỏ sơn son thếp vàng, góc hoa văn & khung ảnh viền kép, trang trọng như bàn thờ gia tiên ngày Tết.",
+    "tags": [
+      "Mâm ngũ quả",
+      "Đỏ sơn son",
+      "Thếp vàng",
+      "Gia tiên"
+    ]
+  },
+  {
+    "key": "TetSealModern",
+    "product": "lunarNewYear",
+    "name": "Triện Son - Tối Giản",
+    "category": "modern",
+    "description": "Một dấu triện son vuông vức trên nền trắng giấy, nét mực mảnh & ảnh dán băng keo, tối giản mà vẫn đậm chất Tết Việt.",
+    "tags": [
+      "Triện son",
+      "Tối giản",
+      "Trắng",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "TetMaiJade",
+    "product": "lunarNewYear",
+    "name": "Vườn Mai - Xanh Ngọc",
+    "category": "nature",
+    "description": "Cành mai vàng vươn mình trên nền xanh ngọc mát, mai rơi nhẹ & ảnh cắt hình thoi, tươi tắn như khu vườn ngày đầu xuân.",
+    "tags": [
+      "Hoa mai",
+      "Xanh ngọc",
+      "Tươi tắn",
+      "Vườn xuân"
+    ]
+  },
+  {
+    "key": "TetLanternPink",
+    "product": "lunarNewYear",
+    "name": "Đèn Lồng - Hồng Đào",
+    "category": "cute",
+    "description": "Đôi đèn lồng hồng đào đung đưa, hoa đào rơi & ảnh hình trái tim trên nền hồng phấn, ngọt ngào cho lời chúc Tết gửi người thương.",
+    "tags": [
+      "Đèn lồng",
+      "Hồng đào",
+      "Ngọt ngào",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "TetGiftNavy",
+    "product": "lunarNewYear",
+    "name": "Quà Tết Doanh Nghiệp - Xanh Than",
+    "category": "modern",
+    "description": "Hộp quà vàng thắt nơ trên nền xanh than lịch lãm, đường kẻ mảnh, chữ in hoa & ảnh xếp chồng, chuyên nghiệp cho lời chúc Tết gửi khách hàng, đối tác.",
+    "tags": [
+      "Doanh nghiệp",
+      "Xanh than",
+      "Chuyên nghiệp",
+      "Đối tác"
+    ]
+  }
+]

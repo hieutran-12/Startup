@@ -1,0 +1,9 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#111111;--paper:#1c1c1c;--paper2:#262626;--ink:#f5f2ee;--soft:#b5afa8;--paperInk:#f5f2ee;--paperSoft:#b5afa8;--accent:#ffffff;--accent2:#e8e4de;--accent3:#d9c08a;--leaf:#4a4a4a;--line:rgba(245,242,238,.5);--rule:rgba(245,242,238,.18);--onAccent:#111;--radius:0px;--heroBg:#111}
+.heroArt{bottom:2%;right:-8%;width:min(240px,60vw)}
+.kicker{font:600 13px/1.3 var(--body);letter-spacing:.32em;text-transform:uppercase}
+.heading{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(28px,7vw,40px)}
+.open,.action,.unit{border-radius:0}
+.photo img{filter:grayscale(1)}
+.heroTitle{font-weight:500}
+.closingArt{width:min(140px,40%)}

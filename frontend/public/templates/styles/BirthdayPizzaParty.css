@@ -1,0 +1,8 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#fff8f2;--paper:#fff;--paper2:#fbe4dc;--ink:#3a1c16;--soft:#7d5a50;--accent:#d8433a;--accent2:#f7c6a3;--accent3:#f6cf6a;--leaf:#4f9a4a;--line:rgba(58,28,22,.4);--rule:rgba(58,28,22,.13);--radius:14px;--heroBg:repeating-conic-gradient(#f9d6d3 0 25%,#fff 0 50%) 0 0/40px 40px}
+.heroArt{top:4%;right:-8%;width:min(190px,56vw);rotate:14deg;animation:float 7s ease-in-out infinite}
+.kicker{font:600 13px/1.3 var(--body);letter-spacing:.32em;text-transform:uppercase}
+.heroName{color:var(--accent)}
+.closingArt{width:min(160px,44%)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

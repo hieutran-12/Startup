@@ -1,0 +1,489 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Vows Serverless Stack (API Gateway + Lambda + DynamoDB + S3)
+Parameters:
+  domainName:
+    Type: String
+  hostedZoneID:
+    Type: String
+  certificateARN:
+    Type: String
+  originSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+  backendBundle:
+    Type: String
+    NoEcho: true
+    MaxLength: 3000
+  adapterLayerARN:
+    Type: String
+  githubRepository:
+    Type: String
+  githubSubject:
+    Type: String
+  createGithubProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+Conditions:
+  hasRepository: !Not [!Equals [!Ref githubRepository, ""]]
+  makeProvider: !And [!Condition hasRepository, !Equals [!Ref createGithubProvider, "true"]]
+Resources:
+  table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: vows
+      BillingMode: PAY_PER_REQUEST
+      DeletionProtectionEnabled: true
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+        - AttributeName: GSI2PK
+          AttributeType: S
+        - AttributeName: GSI2SK
+          AttributeType: S
+        - AttributeName: GSI3PK
+          AttributeType: S
+        - AttributeName: GSI3SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: GSI2
+          KeySchema:
+            - AttributeName: GSI2PK
+              KeyType: HASH
+            - AttributeName: GSI2SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: GSI3
+          KeySchema:
+            - AttributeName: GSI3PK
+              KeyType: HASH
+            - AttributeName: GSI3SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      TimeToLiveSpecification:
+        AttributeName: TTL
+        Enabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+  bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub vows${AWS::AccountId}
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: false
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: false
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - !Sub https://${domainName}
+            AllowedMethods: [PUT, GET, HEAD]
+            AllowedHeaders: ["*"]
+            ExposedHeaders: [ETag]
+            MaxAge: 3600
+      LifecycleConfiguration:
+        Rules:
+          - Id: abortUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+          - Id: expireReleases
+            Status: Enabled
+            Prefix: deploy/
+            ExpirationInDays: 7
+  bucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref bucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource:
+              - !Sub ${bucket.Arn}/_next/static/*
+              - !Sub ${bucket.Arn}/templates/*
+              - !Sub ${bucket.Arn}/media/*
+              - !Sub ${bucket.Arn}/uploads/*
+              - !Sub ${bucket.Arn}/favicon.svg
+          - Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt bucket.Arn
+              - !Sub ${bucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+  APIRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: vowsAPI
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:ConditionCheckItem, dynamodb:Query, dynamodb:BatchGetItem]
+                Resource:
+                  - !GetAtt table.Arn
+                  - !Sub ${table.Arn}/index/*
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource: !Sub ${bucket.Arn}/uploads/*
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt bucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: uploads/*
+  webRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+  APILogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/vowsAPI
+      RetentionInDays: 14
+  webLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/vowsWeb
+      RetentionInDays: 14
+  APIFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: APILogs
+    Properties:
+      FunctionName: vowsAPI
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: run.sh
+      MemorySize: 1024
+      Timeout: 120
+      Role: !GetAtt APIRole.Arn
+      Layers:
+        - !Ref adapterLayerARN
+      Code:
+        ZipFile: placeholder
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_PORT: "8080"
+          AWS_LWA_READINESS_CHECK_PATH: /api/health
+          backendBundle: !Ref backendBundle
+          dynamoTable: !Ref table
+          s3Bucket: !Ref bucket
+          AWSRegion: !Ref AWS::Region
+  webFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: webLogs
+    Properties:
+      FunctionName: vowsWeb
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: run.sh
+      MemorySize: 1024
+      Timeout: 15
+      Role: !GetAtt webRole.Arn
+      Layers:
+        - !Ref adapterLayerARN
+      Code:
+        ZipFile: placeholder
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_PORT: "8080"
+          PORT: "8080"
+          HOSTNAME: 127.0.0.1
+          NODE_ENV: production
+          APIOrigin: !Sub https://${domainName}
+          siteURL: !Sub https://${domainName}
+  httpAPI:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: vows
+      ProtocolType: HTTP
+      DisableExecuteApiEndpoint: true
+  APIIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref httpAPI
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt APIFunction.Arn
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 30000
+  webIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref httpAPI
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt webFunction.Arn
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 30000
+  staticIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref httpAPI
+      IntegrationType: HTTP_PROXY
+      IntegrationMethod: GET
+      IntegrationUri: !Sub https://${bucket.RegionalDomainName}
+      PayloadFormatVersion: "1.0"
+      TimeoutInMillis: 30000
+      RequestParameters:
+        "overwrite:path": $request.path
+  APIRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: ANY /api/{proxy+}
+      Target: !Sub integrations/${APIIntegration}
+  nextStaticRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: GET /_next/static/{proxy+}
+      Target: !Sub integrations/${staticIntegration}
+  templatesRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: GET /templates/{proxy+}
+      Target: !Sub integrations/${staticIntegration}
+  mediaRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: GET /media/{proxy+}
+      Target: !Sub integrations/${staticIntegration}
+  uploadsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: GET /uploads/{proxy+}
+      Target: !Sub integrations/${staticIntegration}
+  faviconRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: GET /favicon.svg
+      Target: !Sub integrations/${staticIntegration}
+  webRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref httpAPI
+      RouteKey: $default
+      Target: !Sub integrations/${webIntegration}
+  APIStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref httpAPI
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 500
+        ThrottlingRateLimit: 200
+  APIGatewayPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref APIFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${httpAPI}/*
+  webGatewayPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref webFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${httpAPI}/*
+  customDomain:
+    Type: AWS::ApiGatewayV2::DomainName
+    Properties:
+      DomainName: !Ref domainName
+      DomainNameConfigurations:
+        - CertificateArn: !Ref certificateARN
+          EndpointType: REGIONAL
+          SecurityPolicy: TLS_1_2
+  domainMapping:
+    Type: AWS::ApiGatewayV2::ApiMapping
+    DependsOn: APIStage
+    Properties:
+      ApiId: !Ref httpAPI
+      DomainName: !Ref customDomain
+      Stage: $default
+  DNSIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref hostedZoneID
+      Name: !Ref domainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt customDomain.RegionalDomainName
+        HostedZoneId: !GetAtt customDomain.RegionalHostedZoneId
+  warmRuleA:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(5 minutes)
+      State: ENABLED
+      Targets:
+        - Id: warmAPI1
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"warm","secret":"${originSecret}"}'
+        - Id: warmAPI2
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"warm","secret":"${originSecret}"}'
+        - Id: warmAPI3
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"warm","secret":"${originSecret}"}'
+        - Id: warmAPI4
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"warm","secret":"${originSecret}"}'
+        - Id: warmWeb1
+          Arn: !GetAtt webFunction.Arn
+          Input: '{"job":"warm"}'
+  warmRuleB:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(5 minutes)
+      State: ENABLED
+      Targets:
+        - Id: warmAPI5
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"warm","secret":"${originSecret}"}'
+        - Id: warmAPI6
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"warm","secret":"${originSecret}"}'
+        - Id: warmWeb2
+          Arn: !GetAtt webFunction.Arn
+          Input: '{"job":"warm"}'
+  nightlyRule:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: cron(0 19 * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: nightly
+          Arn: !GetAtt APIFunction.Arn
+          Input: !Sub '{"job":"nightly","secret":"${originSecret}"}'
+  warmAPIPermissionA:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref APIFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt warmRuleA.Arn
+  warmAPIPermissionB:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref APIFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt warmRuleB.Arn
+  warmWebPermissionA:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref webFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt warmRuleA.Arn
+  warmWebPermissionB:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref webFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt warmRuleB.Arn
+  nightlyPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref APIFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt nightlyRule.Arn
+  githubProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: makeProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+      ThumbprintList: [6938fd4d98bab03faadb97b34396831e3780aea1, 1c58a3a8518e8759bf075b76b750d4f2df264fcd]
+  deployRole:
+    Type: AWS::IAM::Role
+    Condition: hasRepository
+    Properties:
+      RoleName: vowsDeploy
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${githubRepository}:environment:Production
+                  - !Sub ${githubSubject}:environment:Production
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AdministratorAccess
+Outputs:
+  bucketName:
+    Value: !Ref bucket
+  siteTarget:
+    Value: !GetAtt customDomain.RegionalDomainName
+  deployRoleARN:
+    Condition: hasRepository
+    Value: !GetAtt deployRole.Arn

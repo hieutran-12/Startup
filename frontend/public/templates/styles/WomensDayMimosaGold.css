@@ -1,0 +1,9 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#f5f3e8;--paper:#fffdf6;--paper2:#ebe6c8;--ink:#2f3524;--soft:#6c715c;--accent:#e3b820;--accent2:#f2d65c;--accent3:#c99a12;--leaf:#7c9a6a;--line:rgba(47,53,36,.4);--rule:rgba(47,53,36,.13);--onAccent:#2f3524;--radius:8px;--heroBg:radial-gradient(110% 70% at 85% 8%,#faf1c4 0%,#faf1c400 60%),radial-gradient(90% 60% at 0% 100%,#e8eddc 0%,#e8eddc00 70%),#f5f3e8}
+.heroArt{top:4%;left:-8%;width:min(260px,56vw)}
+.fall i{color:#f2d65c;width:9px}
+.fall i:nth-child(3n){color:#e3b820}
+.heroTitle,.heroName{font-style:italic;font-weight:500}
+.heroTitle{color:var(--ink)}
+.closingArt{width:min(180px,50%)}
+.kicker,.heroName,.eventName,.salutation,.signature,.unit b,.days b,.timeline b,.countdownDone{color:#94720a}

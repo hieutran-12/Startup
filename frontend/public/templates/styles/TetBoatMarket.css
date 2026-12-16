@@ -1,0 +1,6 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#eef7f4;--paper:#fff;--paper2:#d2e9e0;--ink:#173029;--soft:#526a62;--accent:#b8401a;--accent2:#e0457b;--accent3:#f6c21c;--leaf:#3f8a5c;--line:rgba(23,48,41,.4);--rule:rgba(23,48,41,.13);--radius:12px;--heroBg:radial-gradient(110% 70% at 85% 8%,#cfeade 0%,#cfeade00 60%),radial-gradient(90% 60% at 0% 100%,#fbeec4 0%,#fbeec400 70%),#eef7f4}
+.heroArt{bottom:2%;right:-8%;width:min(260px,60vw);bottom:4%}
+.fall i{color:#f6c21c;width:11px;opacity:.6}
+.fall i:nth-child(3n){color:#e0457b}
+.closingArt{width:min(200px,56%)}

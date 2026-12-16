@@ -1,0 +1,479 @@
+@import "tailwindcss";
+@source not "./templates/designs";
+:root {
+  --cdBlush: #f3d6db;
+  --cdBlushRGB: 243, 214, 219;
+  --cdBlush0: rgba(var(--cdBlushRGB), 0);
+  --cdInk: #3a1220;
+  --cdInkRGB: 58, 18, 32;
+  --cdInkSoft: #5e2c3b;
+  --cdMuted: #66303f;
+  --cdRose: #9c3459;
+  --cdRoseRGB: 156, 52, 89;
+  --cdWine: #5b1730;
+  --cdWineRGB: 91, 23, 48;
+  --cdOnWine: #ffe4ec;
+  --cdLine: rgba(var(--cdInkRGB), 0.14);
+  --cdHeroFallback: #8a2846;
+  --cdFontDisplay: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --cdFontBody: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cdWrap: 1240px;
+  --cdGutter: 24px;
+  --cdEase: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cdSurfaceRGB: 248, 226, 230;
+  --cdSurface: rgba(var(--cdSurfaceRGB), 0.72);
+  --cdSurfaceSolid: #f6dde1;
+  --cdTintRGB: 255, 247, 249;
+  --cdBackdrop: url("/media/backgroundWedding.webp") right top / cover no-repeat;
+  color-scheme: light;
+}
+:root[data-product="birthday"] {
+  --cdBackdrop: url("/media/backgroundBirthday.webp") right top / cover no-repeat;
+  --cdBlush: #fdf1c4;
+  --cdBlushRGB: 253, 241, 196;
+  --cdInk: #3a1428;
+  --cdInkRGB: 58, 20, 40;
+  --cdInkSoft: #5c2a45;
+  --cdMuted: #683050;
+  --cdRose: #a8225a;
+  --cdRoseRGB: 168, 34, 90;
+  --cdWine: #6e1640;
+  --cdWineRGB: 110, 22, 64;
+  --cdOnWine: #ffe3f0;
+  --cdHeroFallback: #a8225a;
+  --cdSurfaceRGB: 254, 247, 220;
+  --cdSurfaceSolid: #fdf5d6;
+  --cdTintRGB: 255, 252, 239;
+}
+:root[data-product="christmas"] {
+  --cdBackdrop: url("/media/backgroundChristmas.webp") right top / cover no-repeat;
+  --cdBlush: #e0eedf;
+  --cdBlushRGB: 224, 238, 223;
+  --cdInk: #0f2a1d;
+  --cdInkRGB: 15, 42, 29;
+  --cdInkSoft: #2c4a3b;
+  --cdMuted: #33503e;
+  --cdRose: #a8262f;
+  --cdRoseRGB: 168, 38, 47;
+  --cdWine: #1d4a33;
+  --cdWineRGB: 29, 74, 51;
+  --cdOnWine: #e6f5ea;
+  --cdHeroFallback: #1d4a33;
+  --cdSurfaceRGB: 237, 245, 236;
+  --cdSurfaceSolid: #e9f3e8;
+  --cdTintRGB: 248, 252, 247;
+}
+:root[data-product="lunarNewYear"] {
+  --cdBackdrop: url("/media/backgroundLunarNewYear.webp") right top / cover no-repeat;
+  --cdBlush: #fbdfba;
+  --cdBlushRGB: 251, 223, 186;
+  --cdInk: #3d1306;
+  --cdInkRGB: 61, 19, 6;
+  --cdInkSoft: #602a14;
+  --cdMuted: #6b3416;
+  --cdRose: #a8121c;
+  --cdRoseRGB: 168, 18, 28;
+  --cdWine: #7e1210;
+  --cdWineRGB: 126, 18, 16;
+  --cdOnWine: #ffe9c2;
+  --cdHeroFallback: #9e1616;
+  --cdSurfaceRGB: 253, 237, 214;
+  --cdSurfaceSolid: #fce8cc;
+  --cdTintRGB: 255, 250, 240;
+}
+:root[data-product="womensDay"] {
+  --cdBackdrop: url("/media/backgroundWomensDay.webp") right top / cover no-repeat;
+  --cdBlush: #ede1f6;
+  --cdBlushRGB: 237, 225, 246;
+  --cdInk: #2a1338;
+  --cdInkRGB: 42, 19, 56;
+  --cdInkSoft: #47305a;
+  --cdMuted: #533a66;
+  --cdRose: #8a3aa8;
+  --cdRoseRGB: 138, 58, 168;
+  --cdWine: #4b1d66;
+  --cdWineRGB: 75, 29, 102;
+  --cdOnWine: #f1e4fb;
+  --cdHeroFallback: #6a2a8a;
+  --cdSurfaceRGB: 244, 237, 249;
+  --cdSurfaceSolid: #f2eaf8;
+  --cdTintRGB: 251, 248, 253;
+}
+:root[data-product="vietnameseWomensDay"] {
+  --cdBackdrop: url("/media/backgroundVietnameseWomensDay.webp") right top / cover no-repeat;
+  --cdBlush: #d8eff0;
+  --cdBlushRGB: 216, 239, 240;
+  --cdInk: #0d2c30;
+  --cdInkRGB: 13, 44, 48;
+  --cdInkSoft: #29484c;
+  --cdMuted: #305055;
+  --cdRose: #a8355a;
+  --cdRoseRGB: 168, 53, 90;
+  --cdWine: #175259;
+  --cdWineRGB: 23, 82, 89;
+  --cdOnWine: #dcf2f4;
+  --cdHeroFallback: #175259;
+  --cdSurfaceRGB: 232, 246, 246;
+  --cdSurfaceSolid: #e3f4f4;
+  --cdTintRGB: 246, 252, 252;
+}
+:root[data-product="valentine"] {
+  --cdBackdrop: url("/media/backgroundValentine.webp") right top / cover no-repeat;
+  --cdBlush: #fbefe8;
+  --cdBlushRGB: 251, 239, 232;
+  --cdInk: #3e0a16;
+  --cdInkRGB: 62, 10, 22;
+  --cdInkSoft: #62202f;
+  --cdMuted: #6e2434;
+  --cdRose: #b51c40;
+  --cdRoseRGB: 181, 28, 64;
+  --cdWine: #860f2a;
+  --cdWineRGB: 134, 15, 42;
+  --cdOnWine: #ffe1e7;
+  --cdHeroFallback: #a8163a;
+  --cdSurfaceRGB: 253, 246, 242;
+  --cdSurfaceSolid: #fdf5f0;
+  --cdTintRGB: 255, 251, 249;
+}
+:root[data-product="teachersDay"] {
+  --cdBackdrop: url("/media/backgroundTeachersDay.webp") right top / cover no-repeat;
+  --cdBlush: #dfe8f6;
+  --cdBlushRGB: 223, 232, 246;
+  --cdInk: #101f38;
+  --cdInkRGB: 16, 31, 56;
+  --cdInkSoft: #2a3a58;
+  --cdMuted: #334566;
+  --cdRose: #2d5fa6;
+  --cdRoseRGB: 45, 95, 166;
+  --cdWine: #1a3566;
+  --cdWineRGB: 26, 53, 102;
+  --cdOnWine: #e2ebfb;
+  --cdHeroFallback: #1a3566;
+  --cdSurfaceRGB: 236, 241, 250;
+  --cdSurfaceSolid: #e8eef9;
+  --cdTintRGB: 247, 249, 254;
+}
+:root[data-product]:not([data-product="wedding"]) {
+  --mantine-color-pink-filled: var(--cdRose);
+  --mantine-color-pink-filled-hover: var(--cdWine);
+  --mantine-color-pink-light: rgba(var(--cdRoseRGB), 0.1);
+  --mantine-color-pink-light-hover: rgba(var(--cdRoseRGB), 0.16);
+  --mantine-color-pink-light-color: var(--cdRose);
+  --mantine-color-pink-outline: var(--cdRose);
+  --mantine-color-pink-outline-hover: rgba(var(--cdRoseRGB), 0.06);
+  --mantine-color-pink-text: var(--cdRose);
+}
+:root[data-mantine-color-scheme="light"] {
+  --mantine-color-body: var(--cdBlush);
+}
+.mantine-Card-root,
+.mantine-Paper-root {
+  background: var(--cdSurface);
+}
+.mantine-Input-input,
+.mantine-PasswordInput-innerInput {
+  background: var(--cdSurface);
+}
+.mantine-Menu-dropdown,
+.mantine-Popover-dropdown,
+.mantine-Modal-content {
+  background: var(--cdSurfaceSolid);
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--cdBlush);
+  color: var(--cdInk);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(var(--cdBlushRGB), 0.6), rgba(var(--cdBlushRGB), 0.6)), var(--cdBackdrop);
+}
+@media (max-width: 760px) {
+  body::before {
+    background-position: 22% top;
+  }
+}
+a { color: var(--cdInk); }
+a:hover { color: var(--cdRose); }
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--cdWine); outline-offset: 3px; }
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.mantine-Modal-inner {
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+}
+.mantine-Modal-inner::-webkit-scrollbar {
+  display: none;
+}
+.mantine-Modal-root,
+.mantine-Modal-overlay,
+.mantine-Modal-inner {
+  overflow: hidden !important;
+  scrollbar-width: none;
+}
+.mantine-Modal-root::-webkit-scrollbar,
+.mantine-Modal-overlay::-webkit-scrollbar,
+.mantine-Modal-inner::-webkit-scrollbar {
+  display: none;
+}
+:root:root[data-mantine-color-scheme] {
+  --mantine-color-pink-0: color-mix(in srgb, var(--cdRose) 6%, #fff);
+  --mantine-color-pink-1: color-mix(in srgb, var(--cdRose) 12%, #fff);
+  --mantine-color-pink-2: color-mix(in srgb, var(--cdRose) 22%, #fff);
+  --mantine-color-pink-3: color-mix(in srgb, var(--cdRose) 38%, #fff);
+  --mantine-color-pink-4: color-mix(in srgb, var(--cdRose) 60%, #fff);
+  --mantine-color-pink-5: color-mix(in srgb, var(--cdRose) 82%, #fff);
+  --mantine-color-pink-6: var(--cdRose);
+  --mantine-color-pink-7: color-mix(in srgb, var(--cdRose) 50%, var(--cdWine));
+  --mantine-color-pink-8: var(--cdWine);
+  --mantine-color-pink-9: color-mix(in srgb, var(--cdWine) 80%, #000);
+  --mantine-color-pink-filled: var(--cdWine);
+  --mantine-color-pink-filled-hover: color-mix(in srgb, var(--cdWine) 86%, #000);
+  --mantine-color-pink-light: rgba(var(--cdRoseRGB), 0.1);
+  --mantine-color-pink-light-hover: rgba(var(--cdRoseRGB), 0.17);
+  --mantine-color-pink-light-color: var(--cdWine);
+  --mantine-color-pink-outline: var(--cdWine);
+  --mantine-color-pink-outline-hover: rgba(var(--cdRoseRGB), 0.08);
+  --mantine-color-pink-text: var(--cdRose);
+  --mantine-color-dimmed: var(--cdInkSoft);
+  --mantine-color-text: var(--cdInk);
+  --mantine-color-placeholder: rgba(var(--cdInkRGB), 0.45);
+  --mantine-color-default-border: rgba(var(--cdInkRGB), 0.18);
+  --mantine-color-gray-0: color-mix(in srgb, var(--cdInk) 3%, #fff);
+  --mantine-color-gray-1: color-mix(in srgb, var(--cdInk) 6%, #fff);
+  --mantine-color-gray-2: color-mix(in srgb, var(--cdInk) 10%, #fff);
+  --mantine-color-gray-3: color-mix(in srgb, var(--cdInk) 16%, #fff);
+  --mantine-color-gray-4: color-mix(in srgb, var(--cdInk) 26%, #fff);
+  --mantine-color-gray-5: color-mix(in srgb, var(--cdInk) 40%, #fff);
+  --mantine-color-gray-6: color-mix(in srgb, var(--cdInk) 58%, #fff);
+  --mantine-color-gray-7: var(--cdInkSoft);
+  --mantine-color-gray-8: color-mix(in srgb, var(--cdInk) 80%, #fff);
+  --mantine-color-gray-9: var(--cdInk);
+  --mantine-color-gray-filled: var(--cdInkSoft);
+  --mantine-color-gray-filled-hover: var(--cdInk);
+  --mantine-color-gray-light: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-gray-light-hover: rgba(var(--cdInkRGB), 0.12);
+  --mantine-color-gray-light-color: var(--cdInkSoft);
+  --mantine-color-gray-outline: var(--cdInkSoft);
+  --mantine-color-gray-outline-hover: rgba(var(--cdInkRGB), 0.06);
+  --mantine-color-gray-text: var(--cdInkSoft);
+  --mantine-color-red-0: color-mix(in srgb, var(--cdRose) 6%, #fff);
+  --mantine-color-red-1: color-mix(in srgb, var(--cdRose) 12%, #fff);
+  --mantine-color-red-2: color-mix(in srgb, var(--cdRose) 22%, #fff);
+  --mantine-color-red-3: color-mix(in srgb, var(--cdRose) 38%, #fff);
+  --mantine-color-red-4: color-mix(in srgb, var(--cdRose) 60%, #fff);
+  --mantine-color-red-5: color-mix(in srgb, var(--cdRose) 82%, #fff);
+  --mantine-color-red-6: var(--cdRose);
+  --mantine-color-red-7: color-mix(in srgb, var(--cdRose) 50%, var(--cdWine));
+  --mantine-color-red-8: var(--cdWine);
+  --mantine-color-red-9: color-mix(in srgb, var(--cdWine) 80%, #000);
+  --mantine-color-red-filled: var(--cdWine);
+  --mantine-color-red-filled-hover: color-mix(in srgb, var(--cdWine) 86%, #000);
+  --mantine-color-red-light: rgba(var(--cdRoseRGB), 0.12);
+  --mantine-color-red-light-hover: rgba(var(--cdRoseRGB), 0.2);
+  --mantine-color-red-light-color: var(--cdWine);
+  --mantine-color-red-outline: var(--cdWine);
+  --mantine-color-red-outline-hover: rgba(var(--cdRoseRGB), 0.12);
+  --mantine-color-red-text: var(--cdWine);
+  --mantine-color-orange-0: color-mix(in srgb, var(--cdRose) 6%, #fff);
+  --mantine-color-orange-1: color-mix(in srgb, var(--cdRose) 12%, #fff);
+  --mantine-color-orange-2: color-mix(in srgb, var(--cdRose) 22%, #fff);
+  --mantine-color-orange-3: color-mix(in srgb, var(--cdRose) 38%, #fff);
+  --mantine-color-orange-4: color-mix(in srgb, var(--cdRose) 60%, #fff);
+  --mantine-color-orange-5: color-mix(in srgb, var(--cdRose) 82%, #fff);
+  --mantine-color-orange-6: var(--cdRose);
+  --mantine-color-orange-7: color-mix(in srgb, var(--cdRose) 50%, var(--cdWine));
+  --mantine-color-orange-8: var(--cdWine);
+  --mantine-color-orange-9: color-mix(in srgb, var(--cdWine) 80%, #000);
+  --mantine-color-orange-filled: var(--cdWine);
+  --mantine-color-orange-filled-hover: color-mix(in srgb, var(--cdWine) 86%, #000);
+  --mantine-color-orange-light: rgba(var(--cdRoseRGB), 0.08);
+  --mantine-color-orange-light-hover: rgba(var(--cdRoseRGB), 0.14);
+  --mantine-color-orange-light-color: var(--cdRose);
+  --mantine-color-orange-outline: var(--cdWine);
+  --mantine-color-orange-outline-hover: rgba(var(--cdRoseRGB), 0.08);
+  --mantine-color-orange-text: var(--cdRose);
+  --mantine-color-yellow-0: color-mix(in srgb, var(--cdRose) 6%, #fff);
+  --mantine-color-yellow-1: color-mix(in srgb, var(--cdRose) 12%, #fff);
+  --mantine-color-yellow-2: color-mix(in srgb, var(--cdRose) 22%, #fff);
+  --mantine-color-yellow-3: color-mix(in srgb, var(--cdRose) 38%, #fff);
+  --mantine-color-yellow-4: color-mix(in srgb, var(--cdRose) 60%, #fff);
+  --mantine-color-yellow-5: color-mix(in srgb, var(--cdRose) 82%, #fff);
+  --mantine-color-yellow-6: var(--cdRose);
+  --mantine-color-yellow-7: color-mix(in srgb, var(--cdRose) 50%, var(--cdWine));
+  --mantine-color-yellow-8: var(--cdWine);
+  --mantine-color-yellow-9: color-mix(in srgb, var(--cdWine) 80%, #000);
+  --mantine-color-yellow-filled: var(--cdWine);
+  --mantine-color-yellow-filled-hover: color-mix(in srgb, var(--cdWine) 86%, #000);
+  --mantine-color-yellow-light: rgba(var(--cdRoseRGB), 0.08);
+  --mantine-color-yellow-light-hover: rgba(var(--cdRoseRGB), 0.14);
+  --mantine-color-yellow-light-color: var(--cdRose);
+  --mantine-color-yellow-outline: var(--cdWine);
+  --mantine-color-yellow-outline-hover: rgba(var(--cdRoseRGB), 0.08);
+  --mantine-color-yellow-text: var(--cdRose);
+  --mantine-color-green-0: color-mix(in srgb, var(--cdInkSoft) 6%, #fff);
+  --mantine-color-green-1: color-mix(in srgb, var(--cdInkSoft) 12%, #fff);
+  --mantine-color-green-2: color-mix(in srgb, var(--cdInkSoft) 22%, #fff);
+  --mantine-color-green-3: color-mix(in srgb, var(--cdInkSoft) 38%, #fff);
+  --mantine-color-green-4: color-mix(in srgb, var(--cdInkSoft) 60%, #fff);
+  --mantine-color-green-5: color-mix(in srgb, var(--cdInkSoft) 82%, #fff);
+  --mantine-color-green-6: var(--cdInkSoft);
+  --mantine-color-green-7: color-mix(in srgb, var(--cdInkSoft) 50%, var(--cdInk));
+  --mantine-color-green-8: var(--cdInk);
+  --mantine-color-green-9: color-mix(in srgb, var(--cdInk) 80%, #000);
+  --mantine-color-green-filled: var(--cdInk);
+  --mantine-color-green-filled-hover: color-mix(in srgb, var(--cdInk) 86%, #000);
+  --mantine-color-green-light: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-green-light-hover: rgba(var(--cdInkRGB), 0.12);
+  --mantine-color-green-light-color: var(--cdInk);
+  --mantine-color-green-outline: var(--cdInk);
+  --mantine-color-green-outline-hover: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-green-text: var(--cdInk);
+  --mantine-color-teal-0: color-mix(in srgb, var(--cdInkSoft) 6%, #fff);
+  --mantine-color-teal-1: color-mix(in srgb, var(--cdInkSoft) 12%, #fff);
+  --mantine-color-teal-2: color-mix(in srgb, var(--cdInkSoft) 22%, #fff);
+  --mantine-color-teal-3: color-mix(in srgb, var(--cdInkSoft) 38%, #fff);
+  --mantine-color-teal-4: color-mix(in srgb, var(--cdInkSoft) 60%, #fff);
+  --mantine-color-teal-5: color-mix(in srgb, var(--cdInkSoft) 82%, #fff);
+  --mantine-color-teal-6: var(--cdInkSoft);
+  --mantine-color-teal-7: color-mix(in srgb, var(--cdInkSoft) 50%, var(--cdInk));
+  --mantine-color-teal-8: var(--cdInk);
+  --mantine-color-teal-9: color-mix(in srgb, var(--cdInk) 80%, #000);
+  --mantine-color-teal-filled: var(--cdInk);
+  --mantine-color-teal-filled-hover: color-mix(in srgb, var(--cdInk) 86%, #000);
+  --mantine-color-teal-light: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-teal-light-hover: rgba(var(--cdInkRGB), 0.12);
+  --mantine-color-teal-light-color: var(--cdInk);
+  --mantine-color-teal-outline: var(--cdInk);
+  --mantine-color-teal-outline-hover: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-teal-text: var(--cdInk);
+  --mantine-color-blue-0: color-mix(in srgb, var(--cdInkSoft) 6%, #fff);
+  --mantine-color-blue-1: color-mix(in srgb, var(--cdInkSoft) 12%, #fff);
+  --mantine-color-blue-2: color-mix(in srgb, var(--cdInkSoft) 22%, #fff);
+  --mantine-color-blue-3: color-mix(in srgb, var(--cdInkSoft) 38%, #fff);
+  --mantine-color-blue-4: color-mix(in srgb, var(--cdInkSoft) 60%, #fff);
+  --mantine-color-blue-5: color-mix(in srgb, var(--cdInkSoft) 82%, #fff);
+  --mantine-color-blue-6: var(--cdInkSoft);
+  --mantine-color-blue-7: color-mix(in srgb, var(--cdInkSoft) 50%, var(--cdInk));
+  --mantine-color-blue-8: var(--cdInk);
+  --mantine-color-blue-9: color-mix(in srgb, var(--cdInk) 80%, #000);
+  --mantine-color-blue-filled: var(--cdInk);
+  --mantine-color-blue-filled-hover: color-mix(in srgb, var(--cdInk) 86%, #000);
+  --mantine-color-blue-light: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-blue-light-hover: rgba(var(--cdInkRGB), 0.12);
+  --mantine-color-blue-light-color: var(--cdInk);
+  --mantine-color-blue-outline: var(--cdInk);
+  --mantine-color-blue-outline-hover: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-blue-text: var(--cdInk);
+  --mantine-color-dark-0: color-mix(in srgb, var(--cdInkSoft) 6%, #fff);
+  --mantine-color-dark-1: color-mix(in srgb, var(--cdInkSoft) 12%, #fff);
+  --mantine-color-dark-2: color-mix(in srgb, var(--cdInkSoft) 22%, #fff);
+  --mantine-color-dark-3: color-mix(in srgb, var(--cdInkSoft) 38%, #fff);
+  --mantine-color-dark-4: color-mix(in srgb, var(--cdInkSoft) 60%, #fff);
+  --mantine-color-dark-5: color-mix(in srgb, var(--cdInkSoft) 82%, #fff);
+  --mantine-color-dark-6: var(--cdInkSoft);
+  --mantine-color-dark-7: color-mix(in srgb, var(--cdInkSoft) 50%, var(--cdInk));
+  --mantine-color-dark-8: var(--cdInk);
+  --mantine-color-dark-9: color-mix(in srgb, var(--cdInk) 80%, #000);
+  --mantine-color-dark-filled: var(--cdInk);
+  --mantine-color-dark-filled-hover: color-mix(in srgb, var(--cdInk) 86%, #000);
+  --mantine-color-dark-light: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-dark-light-hover: rgba(var(--cdInkRGB), 0.12);
+  --mantine-color-dark-light-color: var(--cdInk);
+  --mantine-color-dark-outline: var(--cdInk);
+  --mantine-color-dark-outline-hover: rgba(var(--cdInkRGB), 0.07);
+  --mantine-color-dark-text: var(--cdInk);
+  --mantine-color-disabled: rgba(var(--cdWineRGB), 0.12);
+  --mantine-color-anchor: var(--cdRose);
+  --mantine-color-error: var(--cdWine);
+  --mantine-color-disabled-color: rgba(var(--cdWineRGB), 0.45);
+  --mantine-color-disabled-border: rgba(var(--cdWineRGB), 0.16);
+}
+button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"], select:not(:disabled), summary, label:has(> input[type="checkbox"]:not(:disabled)), label:has(> input[type="radio"]:not(:disabled)), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled), input[type="color"]:not(:disabled), input[type="range"]:not(:disabled), .mantine-Select-input[readonly]:not([data-disabled]), .mantine-SegmentedControl-label, .mantine-Combobox-option, .mantine-ColorSwatch-root, .mantine-Slider-root, .mantine-Switch-track, .mantine-Chip-label, .mantine-Tabs-tab, .mantine-Menu-item, .mantine-CopyButton-root, a[href] {
+  cursor: pointer;
+}
+button:disabled, [data-disabled], [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.mantine-Button-root.mantine-Button-root {
+  border-radius: 999px;
+  font-family: var(--cdFontBody);
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.mantine-Button-root[data-variant="filled"]:not(:disabled):not([data-disabled]):not([data-loading]) {
+  box-shadow: 0 16px 32px -16px rgba(var(--cdWineRGB), 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+.mantine-Button-root[data-variant="filled"]:not(:disabled):not([data-disabled]):not([data-loading]):hover {
+  transform: translateY(-2px);
+}
+.mantine-Button-root[data-variant="default"] {
+  border-color: var(--cdLine);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--cdInk);
+}
+.mantine-Button-root[data-variant="default"]:not(:disabled):not([data-disabled]):hover {
+  border-color: var(--cdRose);
+  background: rgba(255, 255, 255, 0.7);
+}
+.mantine-Menu-dropdown.mantine-Menu-dropdown, .mantine-Combobox-dropdown.mantine-Combobox-dropdown, .mantine-Popover-dropdown.mantine-Popover-dropdown {
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(var(--cdTintRGB), 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 48px -24px rgba(var(--cdInkRGB), 0.4);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.mantine-Menu-item.mantine-Menu-item, .mantine-Combobox-option.mantine-Combobox-option {
+  min-height: 44px;
+  border-radius: 14px;
+  color: var(--cdInk);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.mantine-Menu-item.mantine-Menu-item[data-hovered], .mantine-Menu-item.mantine-Menu-item:hover, .mantine-Combobox-option.mantine-Combobox-option:hover, .mantine-Combobox-option.mantine-Combobox-option[data-combobox-selected] {
+  background: rgba(var(--cdRoseRGB), 0.1);
+  color: var(--cdInk);
+}
+.mantine-Combobox-option.mantine-Combobox-option[data-checked] {
+  color: var(--cdWine);
+  font-weight: 600;
+}
+.mantine-Menu-itemSection {
+  color: var(--cdRose);
+}
+.mantine-Menu-label.mantine-Menu-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--cdMuted);
+}
+.mantine-Menu-divider.mantine-Menu-divider {
+  border-color: var(--cdLine);
+}
+::selection {
+  background: rgba(var(--cdRoseRGB), 0.24);
+  color: var(--cdInk);
+}
+.mantine-Badge-root.mantine-Badge-root {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}

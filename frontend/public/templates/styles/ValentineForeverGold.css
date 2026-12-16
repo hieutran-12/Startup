@@ -1,0 +1,11 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#121d38;--paper:#fbf7ee;--paper2:#1d2a50;--ink:#f4efe3;--soft:#b9c1d4;--paperInk:#22304a;--paperSoft:#5f6b80;--accent:#d8b263;--accent2:#f2b6c6;--accent3:#f0d58a;--leaf:#d8b263;--line:rgba(216,178,99,.5);--rule:rgba(216,178,99,.18);--onAccent:#121d38;--radius:4px;--heroBg:radial-gradient(60% 45% at 50% 35%,#22335f 0%,#22335f00 70%),#121d38}
+.heroArt{top:50%;left:50%;translate:-50% -50%;width:min(540px,140vw);opacity:.25;animation:pulse 5s ease-in-out infinite}
+.fall i{color:#f0d58a;width:9px;opacity:.6}
+.heroName,.heroTitle{background:linear-gradient(180deg,#f6e3a8 0%,#d8b263 55%,#8a6d3b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heading{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(28px,7vw,40px)}
+.closingArt{width:min(170px,48%)}
+.demoPhotos .shot svg{color:var(--accent)}
+.eventName,.salutation,.signature,.unit b{color:#8a6a2a}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

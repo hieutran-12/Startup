@@ -1,0 +1,13 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#170b2e;--paper:rgba(255,255,255,.06);--paper2:#2a1752;--ink:#f6ecff;--soft:#bfa8e6;--paperInk:#f6ecff;--paperSoft:#bfa8e6;--accent:#ff4fd8;--accent2:#7a5cff;--accent3:#5ff2ff;--leaf:#7a5cff;--line:rgba(246,236,255,.5);--rule:rgba(246,236,255,.18);--onAccent:#170b2e;--radius:16px;--heroBg:radial-gradient(50% 40% at 20% 20%,#ff4fd855 0%,#ff4fd800 70%),radial-gradient(50% 40% at 85% 75%,#5ff2ff44 0%,#5ff2ff00 70%),#170b2e}
+.heroArt{top:0;left:50%;translate:-50% 0;width:min(200px,120vw);left:auto;right:6%;translate:none;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.fall i{color:#ff4fd8;width:10px}
+.fall i:nth-child(3n){color:#5ff2ff}
+.fall i:nth-child(3n+1){color:#fff}
+.paper,.event,.unit{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.paper{box-shadow:none;border:1px solid var(--rule)}
+.kicker{font:600 13px/1.3 var(--body);letter-spacing:.4em;text-transform:uppercase;color:var(--accent3)}
+.heroName{color:#fff;text-shadow:0 0 18px var(--accent),0 0 42px var(--accent)}
+.heading{text-shadow:0 0 22px rgba(255,79,216,.55)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

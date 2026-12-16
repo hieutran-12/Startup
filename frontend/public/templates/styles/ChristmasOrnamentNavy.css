@@ -1,0 +1,12 @@
+@import url(/templates/styles/CardBase.css);
+body{--bg:#121d38;--paper:rgba(255,255,255,.06);--paper2:#1d2a50;--ink:#eef2fb;--soft:#aeb8d0;--paperInk:#eef2fb;--paperSoft:#aeb8d0;--accent:#c9d2e0;--accent2:#5f7fb8;--accent3:#e8edf5;--leaf:#5f7fb8;--line:rgba(238,242,251,.5);--rule:rgba(238,242,251,.18);--onAccent:#121d38;--radius:20px;--heroBg:radial-gradient(60% 45% at 50% 30%,#22335f 0%,#22335f00 70%),#121d38}
+.heroArt{top:0;left:50%;translate:-50% 0;width:min(360px,120vw);left:auto;right:-4%;translate:none;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.fall i{color:#e8edf5;width:9px;opacity:.6}
+.paper,.event,.unit{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.paper{box-shadow:none;border:1px solid var(--rule)}
+.heroName,.heroTitle{background:linear-gradient(180deg,#ffffff 0%,#c9d2e0 55%,#7f8ca3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heading{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(28px,7vw,40px)}
+.closingArt{color:var(--accent3);width:min(90px,30%)}
+.demoPhotos .shot svg{color:var(--accent3)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.heroArt{animation:none}}

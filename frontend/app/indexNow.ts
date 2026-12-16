@@ -1,0 +1,1 @@
+export const indexNowKey = '0506e33769f5985048b43eabb25e49d2';

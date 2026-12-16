@@ -1,0 +1,12 @@
+.main { min-height: 100vh; background: color-mix(in srgb, var(--cdBlush) 28%, #fff); }
+.header { background: #fff; border-bottom: 1px solid var(--cdLine); }
+.navbar { background: #fff; border-right: 1px solid var(--cdLine); }
+.navLabel { font-size: 12px; font-weight: 600; color: var(--cdInkSoft); padding: 0 12px; margin-bottom: 4px; }
+.navLink { border-radius: 10px; font-weight: 500; color: var(--cdInk); }
+.navLink[data-active] { background: rgba(var(--cdRoseRGB), 0.12); color: var(--cdWine); }
+.card { background: #fff; border-color: var(--cdLine); }
+.kpiValue { font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--cdInk); }
+.pick { cursor: pointer; text-align: left; transition: box-shadow 0.15s, border-color 0.15s; }
+.pick:hover { border-color: rgba(var(--cdRoseRGB), 0.5); }
+.picked { border: 2px solid var(--cdRose); box-shadow: 0 10px 24px -16px rgba(var(--cdRoseRGB), 0.9); }
+.preview { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 8px; background: rgba(var(--cdRoseRGB), 0.06); }
