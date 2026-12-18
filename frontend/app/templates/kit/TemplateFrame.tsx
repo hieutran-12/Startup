@@ -3,7 +3,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const shell = (css: string, bodyClass: string) =>
-  `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${attr(css)}"></head><body class="${attr(bodyClass)}"></body></html>`;
+  `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${attr(css)}"><link rel="stylesheet" href="/templates/styles/motion.css"></head><body class="${attr(bodyClass)}"></body></html>`;
 export function TemplateFrame({
   css,
   bodyClass,

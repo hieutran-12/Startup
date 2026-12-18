@@ -195,7 +195,7 @@ function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | u
     spot?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [win, enabled, active]);
 }
-export function InvitationRender({ inv, watermark, contained = false, onPick, active, onReady }: { inv: PublicInvitationDTO; watermark: boolean; contained?: boolean; onPick?: (target: string) => void; active?: string | null; onReady?: () => void }) {
+export function InvitationRender({ inv, watermark, contained = false, onPick, active, onReady, motion = false }: { inv: PublicInvitationDTO; watermark: boolean; contained?: boolean; onPick?: (target: string) => void; active?: string | null; onReady?: () => void; motion?: boolean }) {
   const editing = !!onPick;
   const data = useMemo(() => ({ ...(inv.product === 'wedding' ? toTemplateData(inv) : toCardData(inv)), edit: editing }), [inv, editing]);
   const music = inv.musicMediaID ? inv.mediaByID[inv.musicMediaID]?.URL : undefined;
@@ -210,7 +210,7 @@ export function InvitationRender({ inv, watermark, contained = false, onPick, ac
   }, [win, contained]);
   return (
     <div className={contained ? styles.panel : styles.page}>
-      <TemplateView templateKey={inv.templateKey} data={data} title={renderTitle(inv) || 'Thiệp'} onReady={(next) => {
+      <TemplateView templateKey={inv.templateKey} data={data} title={renderTitle(inv) || 'Thiệp'} motion={motion && !editing && !contained} onReady={(next) => {
           setWin(next);
           onReady?.();
         }} />

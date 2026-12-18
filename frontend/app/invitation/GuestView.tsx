@@ -68,7 +68,7 @@ export function GuestView({ slug, side, initial }: { slug: string; side: Recipie
     if (!initial) void run(slug, side);
   }, [slug, side, initial, run]);
   useSeen(slug, !!opened || !!(initial && !isGate(initial)) || !!call.data);
-  if (opened) return <InvitationRender inv={opened} watermark={false} />;
+  if (opened) return <InvitationRender inv={opened} watermark={false} motion />;
   if (initial && isGate(initial)) return <SecretGate slug={slug} question={initial.question} onOpen={setOpened} />;
   if (call.error instanceof APIError && call.error.code === 'secretRequired') return <SecretGate slug={slug} question={call.error.message} onOpen={setOpened} />;
   const data = initial ?? call.data;
@@ -89,5 +89,5 @@ export function GuestView({ slug, side, initial }: { slug: string; side: Recipie
       </Container>
     );
   }
-  return <InvitationRender inv={data} watermark={false} />;
+  return <InvitationRender inv={data} watermark={false} motion />;
 }

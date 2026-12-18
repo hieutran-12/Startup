@@ -4,14 +4,20 @@ import { designs, type DesignModule } from '../designs/Registry';
 import { loadSheet, retheme } from '../cards/theme';
 import { type TemplateData, useX } from './Fill';
 import { TemplateFrame } from './TemplateFrame';
+import { MotionLayer } from './Motion';
 import type { CardData } from '../cards/kit';
 import { useEffect, useState } from 'react';
 type Loaded = { key: string; kind: 'wedding'; mod: DesignModule } | { key: string; kind: 'card'; mod: CardModule };
 type DesignTexts = { texts: Record<string, string>; labels: Record<string, string> };
-function Render({ mod, data }: { mod: DesignModule; data: TemplateData | null }) {
+function Render({ mod, data, motion }: { mod: DesignModule; data: TemplateData | null; motion: boolean }) {
   const x = useX(data, mod.meta);
   const Design = mod.default;
-  return <Design x={x} />;
+  return (
+    <>
+      <Design x={x} />
+      {motion && mod.motion && !data?.edit && <MotionLayer motion={mod.motion} data={data} />}
+    </>
+  );
 }
 const owns = (record: object, key: string) => Object.prototype.hasOwnProperty.call(record, key);
 const isCardDesign = (key: string) => owns(cardDesigns, key);
@@ -54,11 +60,13 @@ export function TemplateView({
   data,
   title,
   onReady,
+  motion = false,
 }: {
   templateKey: string;
   data: TemplateData | CardData | null;
   title: string;
   onReady?: (win: Window) => void;
+  motion?: boolean;
 }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   useEffect(() => {
@@ -80,7 +88,7 @@ export function TemplateView({
     const Design = current.mod.default;
     content = <Design data={data && 'product' in data ? data : null} />;
   } else {
-    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} />;
+    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} motion={motion} />;
   }
   return (
     <TemplateFrame key={templateKey} css={css} bodyClass={bodyClass} title={title} onReady={onReady} themeCSS={theme.css} ready={theme.ready}>
