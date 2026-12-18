@@ -4,7 +4,7 @@ import { APIError, NotFoundPage, getErrorMessage, useAuth, useCallAPI } from '@/
 import { Alert, Container, Skeleton, TextInput } from '@mantine/core';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import styles from './SecretGate.module.css';
-import { type Gate, isGate } from './share';
+import { type Gate, isGate } from './gate';
 import UI from '@/app/shared.module.css';
 const answerKey = (slug: string) => `cardAnswer:${slug}`;
 const fetchGuest = (signal: AbortSignal, slug: string, side: RecipientSide | undefined) => publicService.get(slug, side, signal).then((r) => r.data);
