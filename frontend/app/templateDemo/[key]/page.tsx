@@ -9,7 +9,7 @@ export default function TemplateDemoPage({ params }: { params: Promise<{ key: st
   if (!hasDesign(key)) notFound();
   return (
     <div style={{ position: 'fixed', inset: 0 }}>
-      <TemplateView templateKey={key} data={null} title="Xem Trước Mẫu Thiệp" onReady={setWin} />
+      <TemplateView templateKey={key} data={null} title="Xem Trước Mẫu Thiệp" onReady={setWin} motion />
       <Music win={win} />
     </div>
   );

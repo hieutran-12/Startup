@@ -5895,5 +5895,2276 @@
       "Chuyên nghiệp",
       "Đối tác"
     ]
+  },
+  {
+    "key": "OliveEvermore",
+    "product": "wedding",
+    "name": "Olive Evermore",
+    "category": "traditional",
+    "description": "Olive Evermore mang vẻ đẹp cổ điển đầy mê hoặc, là sự kết hợp hài hòa giữa sắc xanh olive trầm ấm, gam trắng kem tinh khôi và điểm nhấn đỏ burgundy quyến rũ.",
+    "tags": [
+      "Hàn Quốc",
+      "Cổ điển",
+      "Truyền thống",
+      "Lãng mạn",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "BlueSerenityThanhAmHanhPhuc",
+    "product": "wedding",
+    "name": "Blue Serenity – Thanh Âm Hạnh Phúc",
+    "category": "modern",
+    "description": "Blue Serenity là mẫu thiệp cưới điện tử mang phong cách Minimalist Elegant, nổi bật với gam màu xanh navy thanh lịch kết hợp sắc trắng tinh khôi.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Cổ điển",
+      "Sang trọng",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "VelvetNoirVeDepQuyPhai",
+    "product": "wedding",
+    "name": "Velvet Noir - Vẻ Đẹp Quý Phái",
+    "category": "modern",
+    "description": "Velvet Noir là mẫu thiệp cưới điện tử mang phong cách Luxury Minimalist, nổi bật với gam màu đỏ Burgundy quyến rũ kết hợp sắc trắng ngà tinh khôi.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "RoseAmourSacHongTinhYeu",
+    "product": "wedding",
+    "name": "Rosé Amour - Sắc hồng tình yêu",
+    "category": "cute",
+    "description": "Rosé Amour là mẫu thiệp cưới điện tử mang phong cách Romantic Elegant, nổi bật với gam màu hồng rosewood ngọt ngào kết hợp sắc trắng kem thanh lịch.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "DauSonHanhPhuc",
+    "product": "wedding",
+    "name": "Dấu Son Hạnh Phúc",
+    "category": "modern",
+    "description": "Mẫu thiệp cưới online mang phong cách tối giản, kết hợp sắc trắng tinh khôi và đỏ rượu vang sang trọng.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "ButterflyLove",
+    "product": "wedding",
+    "name": "Butterfly Love",
+    "category": "modern",
+    "description": "Butterfly Love là mẫu thiệp cưới điện tử mang phong cách Minimalist Romantic, nổi bật với gam màu trắng tinh khôi kết hợp sắc tím lavender nhẹ nhàng.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Lãng mạn",
+      "Hiện đại",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi221Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Đỏ Rượu Hoa Rum",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách sang trọng với envelope đỏ đô, hoa calla lily và ảnh cưới lãng mạn, tạo cảm giác ấm áp và đẳng cấp.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi84Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Studio Cổ Điển Trắng",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, sử dụng tông trắng kem làm chủ đạo kết hợp nhiều khung ảnh cưới tự nhiên, tạo cảm giác tinh tế và lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Cổ điển",
+      "Lãng mạn",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi3",
+    "product": "wedding",
+    "name": "Thiệp Cưới Bóng Bay Đỏ Hoa Hồng",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại với ảnh cưới làm điểm nhấn, tông màu trắng kem dịu dàng kết hợp chi tiết đỏ nổi bật.",
+    "tags": [
+      "Hàn Quốc",
+      "Hoa",
+      "Hiện đại",
+      "Đỏ",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "Template06",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Đỏ Chạm Để Mở",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với bao thư đỏ nổi bật, điểm xuyết họa tiết chữ Hỷ và ảnh cưới tông màu ấm áp, sang trọng.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Phong bì",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi59Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Khung Xám Hoa Rum Trắng",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc với tông màu kem sang trọng, sử dụng nhiều ảnh cưới tự nhiên, mang lại cảm giác lãng mạn và hiện đại.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi54Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Lễ Vu Quy Nụ Cười",
+    "category": "nature",
+    "description": "Thiệp phong cách Hàn Quốc nhẹ nhàng với tông trắng kem và xanh dương, điểm xuyết hoa cúc họa mi cùng ảnh cưới tươi tắn.",
+    "tags": [
+      "Hàn Quốc",
+      "Hoa",
+      "Lam",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "HongPhong",
+    "product": "wedding",
+    "name": "Hồng Phong",
+    "category": "traditional",
+    "description": "Hồng Phong – Mẫu thiệp cưới online màu đỏ sang trọng, nổi bật với thiết kế phong bì tinh tế ở phần mở đầu.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Phong bì",
+      "Đỏ",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi10Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Trắng Tinh Khôi Nhà Có Hỷ",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng ảnh cưới làm điểm nhấn chính trên nền trắng sang trọng, kết hợp các khối thông tin màu đỏ đô nổi bật.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Hiện đại",
+      "Đỏ",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi131Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Xanh Rêu Hoa Cúc",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc nhẹ nhàng với tông xanh rêu và hoa cúc dại, tạo cảm giác thiên nhiên, lãng mạn và tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "ThiepCuoi11Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Studio Trắng Đếm Ngược Đỏ Đô",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc với tông trắng kem thanh lịch, nhiều ảnh cưới lãng mạn và bố cục hiện đại.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi129Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tulip Nét Vẽ Ngày Vui",
+    "category": "modern",
+    "description": "Thiệp phong cách tối giản hiện đại với tông trắng kem và xanh mint, điểm xuyết nét vẽ hoa lá thanh thoát cùng ảnh cưới tươi sáng.",
+    "tags": [
+      "Tối giản",
+      "Hoa",
+      "Hiện đại",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi125Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Voan Bay Hoàng Hôn Kem",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc nhẹ nhàng với ảnh cưới ngoại cảnh lãng mạn, tông màu be - nâu ấm áp cùng họa tiết hoa lá thanh lịch.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Kem",
+      "Nâu"
+    ]
+  },
+  {
+    "key": "ThiepCuoi58Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Cầu Thang Cổ Điển Kem",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách vintage sang trọng với tông màu trầm ấm, nhiều ảnh cưới nghệ thuật và font chữ thanh lịch.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThoTinh2",
+    "product": "wedding",
+    "name": "Thơ Tình",
+    "category": "traditional",
+    "description": "Thiệp tông kem ấm với ảnh cưới kiểu Hàn thanh lịch, điểm xuyết chữ viết tay đỏ và họa tiết Hỷ, mang cảm giác ngọt ngào, tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Truyền thống",
+      "Lãng mạn",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi83Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Happy Wedding Tối Giản",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng tông màu kem và trắng chủ đạo kết hợp nhiều khung ảnh cưới tự nhiên, tạo cảm giác thanh lịch và tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Hiện đại",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi66Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Cổ Phục Đỏ Lồng Đèn",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông truyền thống với tông đỏ son nổi bật, hình ảnh cô dâu chú rể trong trang phục gấm vóc cùng họa tiết chữ Hỷ mang lại cảm giác ấm cún",
+    "tags": [
+      "Truyền thống",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi82New",
+    "product": "wedding",
+    "name": "Hương Sen",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách nhẹ nhàng với hoa sen pastel, nền trắng kem thanh thoát, tạo cảm giác tinh tế và lãng mạn.",
+    "tags": [
+      "Cổ điển",
+      "Truyền thống",
+      "Lãng mạn",
+      "Hoa sen",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "GreenLove",
+    "product": "wedding",
+    "name": "Green Love",
+    "category": "modern",
+    "description": "Thiệp cưới online tối giản với gam xanh olive hiện đại, phù hợp cho cặp đôi yêu thích phong cách tự nhiên.",
+    "tags": [
+      "Tối giản",
+      "Hiện đại",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "RoseLove",
+    "product": "wedding",
+    "name": "Rosé Love",
+    "category": "romantic",
+    "description": "Thiệp cưới online tông hồng dusty rose hiện đại, mang vẻ đẹp tinh tế và lãng mạn cho các cặp đôi.",
+    "tags": [
+      "Lãng mạn",
+      "Hiện đại",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi4",
+    "product": "wedding",
+    "name": "Thiệp Cưới Rừng Thông Tối Màu",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc với ảnh cưới ngoại cảnh giữa rừng thông xanh mát, tông màu be - trắng tinh tế, chữ viết tay mềm mại tạo cảm giác lãng mạn và tự n",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi65Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Thư Pháp Vàng Lâu Rồi Không Gặp",
+    "category": "romantic",
+    "description": "Thiệp mang phong cách Hàn Quốc hiện đại với tông màu be ấm áp, sử dụng nhiều ảnh cưới studio làm điểm nhấn.",
+    "tags": [
+      "Hàn Quốc",
+      "Hiện đại",
+      "Kem",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi67Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Trọn Vẹn Song Hỷ Đỏ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông kết hợp ảnh cưới kiểu Hàn, nền trắng kem sang trọng với điểm nhấn chữ Hỷ đỏ truyền thống.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Đỏ",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi70Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vườn Hoa Trắng Thanh Nhã",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc nhẹ nhàng với ảnh cưới ngoài trời ngập tràn hoa lá, tông màu trắng kem và xanh mint tạo cảm giác thanh lịch, lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi78Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Thư Pháp Hoa Ngữ",
+    "category": "nature",
+    "description": "Phong cách Hàn Quốc hiện đại với tông màu kem trang nhã, sử dụng nhiều ảnh cưới studio làm điểm nhấn, tạo cảm giác ngọt ngào và tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Hoa",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi223Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ô Trong Suốt Núi Sương",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách hiện đại với tông màu trắng kem và xanh lá nhẹ nhàng, sử dụng nhiều ảnh cưới ngoài trời lãng mạn, tạo cảm giác tự nhiên và ngọt ngào.",
+    "tags": [
+      "Lãng mạn",
+      "Hiện đại",
+      "Xanh lá",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "NgayThanhDoi",
+    "product": "wedding",
+    "name": "Ngày Thành Đôi",
+    "category": "modern",
+    "description": "Thiệp cưới Ngày Thành Đôi phong cách tối giản đặc biệt",
+    "tags": [
+      "Tối giản"
+    ]
+  },
+  {
+    "key": "ThiepCuoiDoTruyenThong07",
+    "product": "wedding",
+    "name": "Đỏ Truyền Thống",
+    "category": "traditional",
+    "description": "Thiệp cưới đỏ son sang trọng với họa tiết rồng phượng, ảnh cưới nổi bật và chữ viết tay thanh lịch.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi96Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chữ Viết Tay Đỏ Rượu",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách hiện đại, tối giản với tông nền kem dịu nhẹ, điểm xuyết chữ viết tay đỏ nổi bật và nhiều khung ảnh cưới tự nhiên, tạo cảm giác lãng mạn, t",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "LoiHenUoc",
+    "product": "wedding",
+    "name": "Lời Hẹn Ước",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Hàn Quốc, ảnh ngoài trời tươi mới tông xanh – trắng kem, chữ viết tay lãng mạn, gợi cảm giác ngọt ngào, tự nhiên.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Truyền thống",
+      "Lãng mạn",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "OliveRomance",
+    "product": "wedding",
+    "name": "Olive Romance",
+    "category": "modern",
+    "description": "Thiệp cưới Olive Romance mang phong cách tối giản, thanh lịch với sắc xanh olive dịu mắt, họa tiết lá tinh tế, tạo nên vẻ đẹp lãng mạn và sang trọng cho ngày trọng đại.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Lãng mạn",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "ThiepCuoi110Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Trắng Ngôi Sao",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc nhẹ nhàng với tông trắng kem chủ đạo, sử dụng hiệu ứng hình ảnh đặt trong bao thư và các ngôi sao trang trí tạo cảm giác lãng mạn, tin",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Phong bì",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepHong2",
+    "product": "wedding",
+    "name": "Thiệp Hồng",
+    "category": "traditional",
+    "description": "Thiệp cưới tông đỏ rượu trên nền kem, ảnh đen trắng kiểu Hàn cùng con dấu sáp và nơ đỏ mang vẻ lãng mạn, cổ điển đầy tinh tế.",
+    "tags": [
+      "Cổ điển",
+      "Truyền thống",
+      "Lãng mạn",
+      "Đỏ",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi23Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tối Giản Vòng Tròn Đen Trắng",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách tối giản hiện đại với tông trắng đen sang trọng, sử dụng nhiều ảnh cưới cá nhân và bố cục tạp chí tinh tế.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Hiện đại",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  {
+    "key": "SageGarden",
+    "product": "wedding",
+    "name": "Sage Garden",
+    "category": "modern",
+    "description": "Mẫu thiệp cưới online Sage Garden mang sắc xanh sage nhẹ nhàng kết hợp nền kem tinh tế, tạo nên phong cách thanh lịch, hiện đại và gần gũi thiên nhiên.",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn",
+      "Hiện đại",
+      "Xanh lá",
+      "Kem"
+    ]
+  },
+  {
+    "key": "OrchidKeepsake",
+    "product": "wedding",
+    "name": "Orchid Keepsake",
+    "category": "modern",
+    "description": "Lấy cảm hứng từ vẻ đẹp thanh khiết của hoa lan trắng, Orchid Keepsake mang đến thiết kế thiệp cưới nhẹ nhàng với phong bì giấy mỹ thuật màu kem, ảnh cưới phong cách Polaroid và dấu sáp xanh olive…",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì"
+    ]
+  },
+  {
+    "key": "ThiepCuoi222Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Ô Liu Sáp Vàng",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách hiện đại với tông xanh olive sang trọng, điểm xuyết hoa trắng tinh tế và khung ảnh cưới vui nhộn, tạo cảm giác vừa lãng mạn vừa trẻ trung.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi127Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Voan Bay Hoàng Hôn Đỏ Vang",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách lãng mạn, kết hợp ảnh cưới tone ấm và nền đỏ đô sang trọng, tạo cảm giác ngọt ngào và cổ điển.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng",
+      "Lãng mạn",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "BurgundyElegance",
+    "product": "wedding",
+    "name": "Burgundy Elegance",
+    "category": "modern",
+    "description": "Thiệp cưới mang sắc đỏ Burgundy trầm ấm, kết hợp hiệu ứng vân nổi tinh tế, tạo nên vẻ đẹp sang trọng và cổ điển.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Cổ điển",
+      "Sang trọng",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "ThiepCuoi57Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ban Công Đen Trắng",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách Hàn Quốc với ảnh đen trắng lãng mạn, bố cục tạp chí sang trọng và nhiều khoảnh khắc tình cảm.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  {
+    "key": "ThiepCuoi132Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tiệc Nến Sâm Panh",
+    "category": "elegant",
+    "description": "Thiệp cưới sang trọng với tông trắng kem và đỏ đô, kết hợp ảnh cưới phong cách hiện đại, tạo cảm giác tinh tế và lãng mạn.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi20Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Xanh Chạm Để Mở",
+    "category": "elegant",
+    "description": "Thiệp phong bì xanh rêu sang trọng kết hợp nền giấy kem và hoa lan nhẹ nhàng, tạo cảm giác hiện đại, tinh tế và lãng mạn.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi81Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tranh Vẽ Đỏ Đô",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa cô dâu chú rể ngộ nghĩnh trên nền đỏ truyền thống, tạo cảm giác vui tươi và ấm áp.",
+    "tags": [
+      "Truyền thống",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi60Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới We Get Married Vườn Xanh",
+    "category": "nature",
+    "description": "Thiệp phong cách Hàn Quốc lãng mạn với bộ ảnh cưới ngoài trời ngập tràn cây xanh, bố cục tạp chí hiện đại và những dòng chữ tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi42Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Máy Ảnh Phim Cổ Điển",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách điện ảnh cổ điển tông kem ấm, chữ viết tay mềm mại, điểm xuyết máy chiếu, cuộn phim, sáp đỏ cùng ảnh cưới bố cục như tạp chí.",
+    "tags": [
+      "Hàn Quốc",
+      "Cổ điển",
+      "Lãng mạn",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi121Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nhà Có Hỷ Đỏ Đô",
+    "category": "romantic",
+    "description": "Phong cách Hàn Quốc hiện đại với ảnh cưới tông trắng kem, điểm nhấn chữ đỏ và khối thông tin gọn gàng.",
+    "tags": [
+      "Hàn Quốc",
+      "Hiện đại",
+      "Đỏ",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi85Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Save The Date Chữ Đen Cá Tính",
+    "category": "elegant",
+    "description": "Phong cách vintage pha lẫn nét hiện đại, sử dụng ảnh cưới làm điểm nhấn, tạo cảm giác gần gũi và cá tính.",
+    "tags": [
+      "Cổ điển",
+      "Hiện đại",
+      "Đen"
+    ]
+  },
+  {
+    "key": "ThiepCuoi56Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chữ In Tối Giản Trắng",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách hiện đại tối giản, sang trọng với tông trắng kem chủ đạo, điểm xuyết ảnh cưới đen trắng và chi tiết chữ Hỷ đỏ.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi63Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phượng Hoàng Cắt Giấy Đỏ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông sang trọng với họa tiết phượng hoàng đỏ và chữ Hỷ, kết hợp album ảnh cưới lung linh.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi86Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Rừng Xanh Khăn Voan",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách Hàn Quốc lãng mạn với ảnh cưới ngoài trời dịu dàng, bố cục tối giản và tông màu trắng xanh tự nhiên.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Lãng mạn",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi97Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tạp Chí Đen Trắng",
+    "category": "modern",
+    "description": "Thiệp mang phong cách tạp chí Hàn Quốc hiện đại với tông màu be ấm áp, sử dụng ảnh cưới làm điểm nhấn sang trọng và bố cục tối giản.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Sang trọng",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi126Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Studio Trắng Save The Date",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách hiện đại với ảnh cưới làm điểm nhấn, tông trắng kem sang trọng kết hợp chi tiết đỏ burgundy tạo cảm giác lãng mạn.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi87Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nắng Vàng Voan Bay",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc lãng mạn với bộ ảnh cưới ngoài trời ngập nắng, bố cục tạp chí hiện đại và điểm nhấn chữ viết tay mềm mại.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepThuTinhDoiTa",
+    "product": "wedding",
+    "name": "Thiệp Thư Tình Đôi Ta",
+    "category": "cute",
+    "description": "Thiệp cưới nền kem ấm áp, nổi bật hình minh họa cô dâu chú rể rót rượu vui nhộn cùng chữ viết tay bay bướm, mang lại cảm giác dễ thương, ngọt ngào.",
+    "tags": [
+      "Dễ thương",
+      "Kem"
+    ]
+  },
+  {
+    "key": "VuiCuoi",
+    "product": "wedding",
+    "name": "Vui Cưới",
+    "category": "cute",
+    "description": "Thiệp cưới tông kem ấm áp kiểu Hàn, nổi bật với chữ viết tay vui nhộn và hình minh họa đôi lứa, kết hợp nhiều ảnh cưới ngoài trời tràn đầy năng lượng hạnh phúc.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Dễ thương",
+      "Kem"
+    ]
+  },
+  {
+    "key": "NetHoaMauNuoc",
+    "product": "wedding",
+    "name": "Nét Hoa Màu Nước",
+    "category": "modern",
+    "description": "Mẫu thiệp cưới thanh lịch với họa tiết hoa vẽ màu nước hồng nhạt, mang vẻ đẹp mềm mại, nhẹ nhàng và lãng mạn.",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn",
+      "Hoa",
+      "Màu nước",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi62Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chữ Hoạt Hình Vui Nhộn",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa hoạt hình ngộ nghĩnh, kết hợp ảnh cưới kiểu Hàn Quốc trên nền trắng kem thanh lịch.",
+    "tags": [
+      "Hàn Quốc",
+      "Dễ thương",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi95Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tranh Vẽ Hồ Xuân Vui Tươi",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách hoạt hình dễ thương với minh họa đôi bạn trẻ ngoài thiên nhiên, tông màu nhẹ nhàng và hoa lá tươi vui.",
+    "tags": [
+      "Hoa",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ThiepCuoi103Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Báo Hỷ Sen Hồng",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông với họa tiết sen và chữ Hỷ, tông xanh mint dịu dàng kết hợp nền trắng kem thanh lịch.",
+    "tags": [
+      "Truyền thống",
+      "Hồng",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi77Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nền Đỏ Love Song Hỷ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với tông đỏ son nổi bật, kết hợp ảnh cưới vui nhộn và họa tiết chữ Hỷ dễ thương.",
+    "tags": [
+      "Truyền thống",
+      "Hiện đại",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi2",
+    "product": "wedding",
+    "name": "Ngày Mình Cưới",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa cô dâu chú rể cầm chữ Hỷ đỏ nổi bật, kết hợp họa tiết hoa lá thiên nhiên và nhiều khung ảnh cưới lãng mạn.",
+    "tags": [
+      "Lãng mạn",
+      "Hoa",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi94Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Màu Nước Vườn Hoa Dạo Bước",
+    "category": "elegant",
+    "description": "Thiệp phong cách vườn cổ điển lãng mạn, hình minh họa đôi lứa giữa rừng hoa cùng các khung ảnh cưới tông xanh mát dịu dàng.",
+    "tags": [
+      "Cổ điển",
+      "Lãng mạn",
+      "Hoa",
+      "Màu nước"
+    ]
+  },
+  {
+    "key": "ThiepCuoi80Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoạt Hình Song Hỷ Cam",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa cô dâu chú rể ngộ nghĩnh trên nền chữ Hỷ đỏ truyền thống, kết hợp hoa lá và ảnh cưới thật tạo cảm giác ấm áp,",
+    "tags": [
+      "Truyền thống",
+      "Hoa",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "CrimsonElegance",
+    "product": "wedding",
+    "name": "Crimson Elegance",
+    "category": "elegant",
+    "description": "Thiệp cưới Crimson Elegance nổi bật với sắc đỏ rượu vang sang trọng, thiết kế tinh tế và thanh lịch, mang vẻ đẹp cổ điển, lãng mạn cho ngày trọng đại của đôi uyên ương.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng",
+      "Lãng mạn",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi128Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vườn Xanh Đỏ Rượu Vang",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách lãng mạn hiện đại, tông đỏ - trắng sang trọng, nhiều ảnh cưới ngoài trời tạo cảm giác ngọt ngào.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi119Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ngọc Trai Cá Tính",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách hiện đại sang trọng với ảnh cưới cá tính, điểm xuyết chi tiết ngọc trai và font chữ vàng đồng tinh tế.",
+    "tags": [
+      "Sang trọng",
+      "Hiện đại",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi21Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chữ Đỏ Viết Tay Polaroid",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách dễ thương với ảnh cưới kiểu Hàn Quốc, tông trắng kem chủ đạo và điểm nhấn chữ Hỷ đỏ, tạo cảm giác trẻ trung, ngọt ngào.",
+    "tags": [
+      "Hàn Quốc",
+      "Dễ thương",
+      "Đỏ",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi022025",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vườn Cẩm Tú Cầu Trắng",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc sang trọng với tông trắng kem dịu dàng, điểm xuyết hoa baby tinh tế và ảnh cưới lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi22Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Sweet Day Song Hỷ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới tự nhiên làm điểm nhấn, kết hợp chữ Hỷ đỏ truyền thống và tông màu trắng kem dịu dàng.",
+    "tags": [
+      "Hàn Quốc",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "SenNgayHy",
+    "product": "wedding",
+    "name": "Sen Ngày Hỷ",
+    "category": "traditional",
+    "description": "Mẫu thiệp cưới online Sen Ngày Hỷ với họa tiết hoa sen thanh nhã, mang vẻ đẹp truyền thống và tinh tế, phù hợp cho những cặp đôi yêu thích phong cách Á Đông.",
+    "tags": [
+      "Truyền thống",
+      "Hoa sen",
+      "Hoa"
+    ]
+  },
+  {
+    "key": "ThiepCuoi29Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chibi Cầu Hôn Album Ảnh",
+    "category": "cute",
+    "description": "Phong cách Hàn Quốc nhẹ nhàng với nhiều ảnh cưới đẹp, điểm xuyết hình minh họa dễ thương, tạo cảm giác lãng mạn và hiện đại.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "RubyElegance",
+    "product": "wedding",
+    "name": "Ruby Elegance",
+    "category": "elegant",
+    "description": "Thiệp cưới Ruby Elegance mang sắc đỏ rượu vang sang trọng, kết hợp phong cách thiết kế tinh tế và lãng mạn, tạo dấu ấn đẳng cấp cho ngày trọng đại của đôi uyên ương.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi47Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vòm Be Bốn Mùa",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc với tông màu be ấm áp, bố cục nhiều ảnh cưới ngọt ngào và chữ viết tay tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi14Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Biển Xanh We Got Married",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc với ảnh cưới ngoại cảnh biển xanh, bố cục hiện đại, nhẹ nhàng và lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi5",
+    "product": "wedding",
+    "name": "Thiệp Cưới Xanh Lục Hoa Hồng Trắng",
+    "category": "nature",
+    "description": "Thiệp cưới nền xanh rêu thanh lịch, ảnh cưới phong cách Hàn ngọt ngào, viền hoa hồng trắng tinh tế tạo cảm giác tươi mới và lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Hồng",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "VongLapLangMan",
+    "product": "wedding",
+    "name": "Vòng Lặp Lãng Mạn",
+    "category": "romantic",
+    "description": "Thiệp cưới nền trắng – hồng pastel trẻ trung, bố cục kiểu Hàn với nhiều khung ảnh cưới vui nhộn, chữ viết tay bay bướm và sticker ngôi sao tạo cảm giác ngọt ngà",
+    "tags": [
+      "Lãng mạn",
+      "Hồng",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi01",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Be Chữ Vàng",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc nhẹ nhàng với tông màu kem be ấm áp, điểm xuyết hoa lá tinh tế và nhiều khung ảnh cưới lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Kem"
+    ]
+  },
+  {
+    "key": "HenUoc",
+    "product": "wedding",
+    "name": "Hẹn Ước",
+    "category": "modern",
+    "description": "Mẫu thiệp cưới online thanh lịch, nhẹ nhàng với thiết kế tinh tế, phù hợp cho những cặp đôi yêu thích phong cách tối giản và lãng mạn.",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ThiepCuoi44Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Giới Thiệu Ông Xã Bà Xã",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông với tông đỏ son nổi bật, kết hợp chữ Hỷ truyền thống và hình ảnh cô dâu chú rể tươi tắn, đáng yêu.",
+    "tags": [
+      "Truyền thống",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi39Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoạ Tiết Góc Đỏ Chuyện Chúng Mình",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách hiện đại kết hợp chi tiết truyền thống Á Đông, nền trắng kem sang trọng, điểm nhấn chữ Hỷ đỏ và nhiều khung ảnh cưới lãng mạn.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "TemplateMintWhisper",
+    "product": "wedding",
+    "name": "Mint Whisper Tiny",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại với tông màu trắng kem dịu nhẹ, điểm xuyết họa tiết hoa lá xanh mint và nhiều khung ảnh cưới ngọt ngào.",
+    "tags": [
+      "Hàn Quốc",
+      "Hoa",
+      "Hiện đại",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi012025",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vườn Nắng Save The Date",
+    "category": "traditional",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới ngoài trời với tông màu trắng xanh tự nhiên, điểm xuyết chi tiết chữ Hỷ đỏ truyền thống.",
+    "tags": [
+      "Hàn Quốc",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "PhucHy",
+    "product": "wedding",
+    "name": "Phúc Hỷ",
+    "category": "traditional",
+    "description": "Sắc kem thanh lịch kết hợp đỏ rượu vang sang trọng, mang đậm nét truyền thống và gửi gắm lời chúc phúc, may mắn, hạnh phúc viên mãn lứa đôi.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "DaTiecHoangGia",
+    "product": "wedding",
+    "name": "Dạ Tiệc Hoàng Gia",
+    "category": "elegant",
+    "description": "Mẫu thiệp cưới online Dạ Tiệc Hoàng Gia nổi bật với gam màu đỏ rượu vang sang trọng, khung viền hoa văn vàng cổ điển cùng họa tiết hoa đỏ và trắng tinh tế.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi48Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Đồi Cỏ Mặt Trời Mặt Trăng",
+    "category": "nature",
+    "description": "Thiệp phong cách Hàn Quốc với bộ ảnh cưới ngoài trời lãng mạn, tông xanh lá và trắng kem nhẹ nhàng, tạo cảm giác tự nhiên và ngọt ngào.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Xanh lá",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi40Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Đỏ Thắm Khung Vòm Ánh Kim",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách truyền thống Á Đông với tông đỏ son nổi bật, điểm xuyết chi tiết chữ Hỷ và hoa văn vàng gold.",
+    "tags": [
+      "Truyền thống",
+      "Hoa",
+      "Hiện đại",
+      "Đỏ",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoiDo07Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Đỏ Kim Tuyến Về Chung Một Nhà",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông kết hợp hiện đại, nền đỏ son nổi bật cùng họa tiết chữ Hỷ và ảnh cưới đôi ngọt ngào.",
+    "tags": [
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoiDo08Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Đỏ Đô Chữ Vàng Thanh Lịch",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách truyền thống Á Đông với tông đỏ son nổi bật, kết hợp ảnh cưới studio và chữ viết tay lãng mạn.",
+    "tags": [
+      "Truyền thống",
+      "Lãng mạn",
+      "Đỏ",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoiXanhTrend19Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Xanh Ngọc Khung Vòm Lá",
+    "category": "traditional",
+    "description": "Thiệp cưới tông xanh mint dịu mát với họa tiết lá và lồng đèn, kết hợp hình minh họa dễ thương cùng ảnh cưới tạo cảm giác lãng mạn, nhẹ nhàng.",
+    "tags": [
+      "Lãng mạn",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ThiepCuoi032025",
+    "product": "wedding",
+    "name": "Thiệp Cưới Khung Vòm Nâu Xám",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, tông màu be ấm áp với bố cục nhiều ảnh cưới lãng mạn, tạo cảm giác tinh tế và sang trọng.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi042025",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ánh Sáng Mờ Ảo Be",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, tông màu kem sang trọng với những bức ảnh cưới tinh tế, tạo cảm giác nhẹ nhàng và lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi05Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Kem Nét Đỏ Vui Tươi",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại với tông màu kem dịu dàng, điểm xuyết chữ đỏ sang trọng và bộ ảnh cưới ngoài trời lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi06Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Núi Tuyết Đồng Cỏ",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc lãng mạn, sử dụng nhiều ảnh cưới ngoại cảnh thiên nhiên, tông màu trắng kem dịu dàng.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi09Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Dải Lụa Đỏ Đô",
+    "category": "modern",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, tối giản với tông trắng kem chủ đạo, điểm nhấn dải ruy băng đỏ nổi bật và bộ ảnh cưới studio.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi12Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tranh Vẽ Cam Gia Hỷ",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách hiện đại tối giản kết hợp nét dễ thương từ hình minh họa, sử dụng tông trắng kem chủ đạo tạo cảm giác thanh lịch, tinh tế và lãng mạn.",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn",
+      "Hiện đại",
+      "Dễ thương",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi15Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Bóng Bay 521 Gia Đình",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, tối giản với tông trắng kem dịu nhẹ, kết hợp ảnh cưới studio sang trọng và hình minh họa dễ thương, tạo cảm giác ngọt n",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Sang trọng",
+      "Hiện đại",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ThiepCuoi18Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới I Love You Đỏ Đô",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách hiện đại sang trọng với tông đỏ đô quyền lực kết hợp nền trắng tinh tế.",
+    "tags": [
+      "Sang trọng",
+      "Hiện đại",
+      "Đỏ",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi24Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Bán Nguyệt Cam Đất",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, tối giản với tông màu trắng kem ấm áp, điểm nhấn là những bức ảnh cưới tự nhiên, ngọt ngào.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Hiện đại",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi25Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Con Dấu Đỏ Đô",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với nền đỏ son nổi bật, kết hợp ảnh cưới studio sang trọng và họa tiết chữ Hỷ truyền thống.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi26Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Khung Vòm Xám Bạc",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc tinh tế với tông trắng kem dịu dàng, nổi bật qua những bức ảnh cưới ngọt ngào và bố cục hiện đại.",
+    "tags": [
+      "Hàn Quốc",
+      "Hiện đại",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi27Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ảnh Vàng Ấm Kèm Nhạc",
+    "category": "traditional",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, sử dụng tông màu kem ấm áp kết hợp ảnh cưới studio sang trọng và điểm nhấn chữ Hỷ đỏ truyền thống.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi28Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Song Hỷ Lớn Ảnh Cắt Viền",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với chữ Hỷ đỏ nổi bật, kết hợp nhiều ảnh cưới dễ thương và bố cục tối giản.",
+    "tags": [
+      "Tối giản",
+      "Truyền thống",
+      "Hiện đại",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi30Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Truyện Tranh Vàng Wedding Day",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Tom & Jerry dễ thương, kết hợp ảnh thật và họa tiết chữ Hỷ đỏ, tạo cảm giác vui nhộn nhưng vẫn giữ nét truyền thống.",
+    "tags": [
+      "Truyền thống",
+      "Dễ thương",
+      "Đỏ",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi31Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoàng Hôn Váy Đen",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới lãng mạn làm điểm nhấn, tông màu ấm áp và bố cục tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đen"
+    ]
+  },
+  {
+    "key": "ThiepCuoi32Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tay Trong Tay Công Viên",
+    "category": "nature",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới ngoài trời với tông màu xanh lá và trắng kem, tạo cảm giác nhẹ nhàng, tự nhiên.",
+    "tags": [
+      "Hàn Quốc",
+      "Hiện đại",
+      "Xanh lá",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi33Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Cổ Điển Groom Bride",
+    "category": "cute",
+    "description": "Thiệp phong cách Hàn Quốc nhẹ nhàng, sử dụng nhiều ảnh cưới tone màu ấm áp kết hợp hình minh họa dễ thương, tạo cảm giác lãng mạn và chân thực.",
+    "tags": [
+      "Hàn Quốc",
+      "Cổ điển",
+      "Lãng mạn",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ThiepCuoi34Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Long Time No See",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới chất lượng cao trên nền trắng tinh tế, kết hợp điểm nhấn chữ Hỷ đỏ truyền thống.",
+    "tags": [
+      "Hàn Quốc",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi36Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoạt Hình Mời Ăn Cỗ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa hoạt hình vui nhộn, kết hợp họa tiết chữ Hán đỏ truyền thống và nhiều ảnh cưới lãng mạn.",
+    "tags": [
+      "Truyền thống",
+      "Lãng mạn",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi37Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Poster Phim Nâu Trầm",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc với tông nâu ấm áp, nhiều ảnh cưới ngọt ngào và bố cục hiện đại, tạo cảm giác lãng mạn, gần gũi.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Nâu"
+    ]
+  },
+  {
+    "key": "ThiepCuoi38Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ngoài Trời Our Love",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc với ảnh cưới ngoài trời, tông màu trắng kem dịu dàng, tạo cảm giác lãng mạn và tự nhiên.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi41Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Paris Polaroid Đếm Ngược",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại với tông màu kem trang nhã, điểm xuyết họa tiết hoa lá nhẹ nhàng và layout ảnh cưới tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Hoa",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi43Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vượt Qua Các Vì Sao",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc với bộ ảnh cưới ngoài trời xanh mát, bố cục tạp chí hiện đại và những dòng chữ viết tay lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi45Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Trình Phát Nhạc Lucky",
+    "category": "romantic",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới tự nhiên, bố cục thoáng đãng với tông màu trắng kem dịu dàng.",
+    "tags": [
+      "Hàn Quốc",
+      "Hiện đại",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi46Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Better Man Chữ Đỏ",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách Hàn Quốc nhẹ nhàng với tông trắng kem sang trọng, kết hợp nhiều khung ảnh cưới lãng mạn và dòng chữ viết tay tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi49Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Song Hỷ Đỏ Trắng Hiện Đại",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại, nổi bật với chữ Hỷ đỏ truyền thống kết hợp ảnh cưới tone Hàn Quốc sang trọng, bố cục tối giản và nhiều khoảnh khắc lãng m",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Sang trọng",
+      "Truyền thống",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi50Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Thư Pháp Vàng Nền Đỏ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông truyền thống với tông đỏ son nổi bật, kết hợp ảnh cưới lãng mạn và họa tiết chữ Hỷ.",
+    "tags": [
+      "Truyền thống",
+      "Lãng mạn",
+      "Đỏ",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi51Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Giấy Xé Đỏ Cắt Dán",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách vintage với tông đỏ son và nền giấy cũ, kết hợp ảnh cưới cắt dán nghệ thuật cùng các dòng chữ viết tay lãng mạn.",
+    "tags": [
+      "Cổ điển",
+      "Lãng mạn",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi52Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chuyển Sắc Hồng Đỏ Vang",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với tông đỏ son nổi bật, kết hợp ảnh cưới studio sang trọng và họa tiết chữ Hỷ truyền thống.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi53Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoàng Hôn Trái Tim Đỏ",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại, sử dụng nhiều ảnh cưới ngoại cảnh lãng mạn làm điểm nhấn, bố cục tạp chí tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi55Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vòm Đỏ Welcome Song Hỷ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông sang trọng với tông đỏ son – nhũ vàng, điểm xuyết họa tiết hoa lá và chữ Hỷ truyền thống, kết hợp ảnh cưới lung linh tạo cảm giác ấ",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Hoa",
+      "Đỏ",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi61Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nắng Chiều Thư Pháp",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc với tông màu ấm áp, nhiều ảnh cưới lãng mạn, tạo cảm giác ngọt ngào và tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn"
+    ]
+  },
+  {
+    "key": "ThiepCuoi64Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Ren Trắng Mộng Mơ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, sử dụng ảnh cưới làm điểm nhấn kết hợp chi tiết chữ Hỷ đỏ truyền thống tạo cảm giác sang trọng, tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi68Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nhà Có Hỷ Phim Cổ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với tông đỏ son nổi bật, kết hợp họa tiết chữ Hỷ truyền thống và bộ ảnh cưới tone màu ấm áp.",
+    "tags": [
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi69Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nét Vẽ Tay Đồng Cỏ",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách vẽ minh họa dễ thương, tông trắng - xanh mint nhẹ nhàng, điểm xuyết hoa lá tạo cảm giác gần gũi, đáng yêu.",
+    "tags": [
+      "Hoa",
+      "Dễ thương",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi71Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Trình Phát Nhạc Ngọt Ngào",
+    "category": "modern",
+    "description": "Thiệp phong cách hiện đại tối giản với tông trắng kem chủ đạo, điểm xuyết chi tiết đỏ son nổi bật.",
+    "tags": [
+      "Tối giản",
+      "Hiện đại",
+      "Đỏ",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi72Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Lá Xanh Thẫm Chữ Ký",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách hiện đại tối giản, nền xanh lá đậm kết hợp chữ viết tay thanh lịch, tạo cảm giác gần gũi thiên nhiên.",
+    "tags": [
+      "Tối giản",
+      "Hiện đại",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "ThiepCuoi73Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Sticker Hồng Chúng Mình Cưới",
+    "category": "cute",
+    "description": "Thiệp phong cách Hàn Quốc dễ thương, sử dụng bộ ảnh cưới ngoài trời ngập tràn sắc xanh thiên nhiên cùng các sticker hoạt tiết vui mắt.",
+    "tags": [
+      "Hàn Quốc",
+      "Dễ thương",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi74Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Bóng Lá Xám Tro",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách Hàn Quốc với tông màu kem dịu dàng, sử dụng nhiều ảnh cưới lãng mạn và bố cục hiện đại, tạo cảm giác ngọt ngào và sang trọng.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi75Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Love Is Long Đồi Mây",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc với bộ ảnh cưới tông màu dịu nhẹ, bố cục tạp chí hiện đại, tạo cảm giác lãng mạn và tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi76Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nhật Ký Đồi Xanh",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại với tông màu kem dịu nhẹ, sử dụng nhiều ảnh cưới tự nhiên, bố cục tạp chí sang trọng và tình cảm.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi88Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tranh Vẽ Song Hỷ Đĩa Than",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách minh họa dễ thương kết hợp họa tiết chữ Hỷ đỏ truyền thống, tạo cảm giác vừa hiện đại vừa đậm nét Á Đông.",
+    "tags": [
+      "Truyền thống",
+      "Hiện đại",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi89Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Khung Đỏ Nét Doodle",
+    "category": "modern",
+    "description": "Thiệp phong cách hiện đại, tối giản với tông trắng kem chủ đạo, điểm xuyết khung viền đỏ và các bức ảnh cưới tự nhiên, tạo cảm giác lãng mạn, nhẹ nhàng.",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi90Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoa Hồng Lồng Kính",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách lãng mạn với hình ảnh hoa hồng trong lồng kính, tông màu trắng kem và đỏ nổi bật, kết hợp nhiều khung ảnh tạo cảm giác ngọt ngào, tinh tế.",
+    "tags": [
+      "Lãng mạn",
+      "Hoa",
+      "Đỏ",
+      "Hồng",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi91Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Mạng Xã Hội Marry You",
+    "category": "modern",
+    "description": "Thiệp phong cách tối giản hiện đại với nền trắng chủ đạo, sử dụng nhiều ảnh cưới ngoại cảnh lãng mạn và điểm nhấn chữ viết tay nghệ thuật.",
+    "tags": [
+      "Tối giản",
+      "Lãng mạn",
+      "Hiện đại",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi92Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoa Ngữ Doodle Đáng Yêu",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách hiện đại tối giản, sử dụng tông màu trắng kem sang trọng kết hợp ảnh cưới kiểu Hàn Quốc và các hình minh họa dễ thương.",
+    "tags": [
+      "Hàn Quốc",
+      "Tối giản",
+      "Sang trọng",
+      "Hoa",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi93Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Tranh Vẽ Khiêu Vũ Đỏ Gạch",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách retro với hình minh họa đôi nhảy múa, nền nâu trầm ấm cùng họa tiết chữ Hỷ Á Đông.",
+    "tags": [
+      "Truyền thống",
+      "Đỏ",
+      "Nâu"
+    ]
+  },
+  {
+    "key": "ThiepCuoi98Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Rừng Thu Vàng Be",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại, tông màu be ấm áp kết hợp ảnh cưới ngoại cảnh lãng mạn.",
+    "tags": [
+      "Truyền thống",
+      "Lãng mạn",
+      "Hiện đại",
+      "Kem",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi99Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Save The Date Chữ Vàng",
+    "category": "romantic",
+    "description": "Thiệp mang phong cách Hàn Quốc hiện đại với tông màu trắng kem và be ấm áp, sử dụng nhiều ảnh cưới chất lượng cao cùng font chữ viết tay mềm mại tạo cảm giác lã",
+    "tags": [
+      "Hàn Quốc",
+      "Hiện đại",
+      "Kem",
+      "Trắng",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi100Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Phong Bì Hồng Ngọt Ngào",
+    "category": "nature",
+    "description": "Thiệp cưới phong cách Hàn Quốc lãng mạn với tông hồng pastel ngọt ngào, điểm xuyết hoa hồng và ảnh cưới đôi tình tứ.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Phong bì",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi101Premium",
+    "product": "wedding",
+    "name": "Thiệp Cưới Lá Bạch Đàn Tối Giản",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách tối giản với họa tiết lá xanh nước dịu mát, kết hợp ảnh cưới ngoài trời tạo cảm giác nhẹ nhàng, tự nhiên.",
+    "tags": [
+      "Tối giản"
+    ]
+  },
+  {
+    "key": "ThiepCuoi105Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Xanh Sage Búp Bê 3D",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa hoạt hình, tông xanh mint dịu mát kết hợp hoa trắng và các chi tiết be.",
+    "tags": [
+      "Hoa",
+      "Dễ thương",
+      "Xanh lá",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi106Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoạt Hình Hoa Hồng Phấn",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách hoạt hình dễ thương với hình minh họa cô dâu chú rể ngộ nghĩnh, điểm xuyết hoa lá pastel nhẹ nhàng, tạo cảm giác vui tươi và lãng mạn.",
+    "tags": [
+      "Lãng mạn",
+      "Hoa",
+      "Dễ thương",
+      "Hồng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi107Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoạt Hình Lá Xanh",
+    "category": "cute",
+    "description": "Thiệp cưới phong cách minh họa dễ thương với hình vẽ cô dâu chú rể ngộ nghĩnh, điểm xuyết hoa lá xanh dịu mát, tạo cảm giác trẻ trung và lãng mạn.",
+    "tags": [
+      "Lãng mạn",
+      "Hoa",
+      "Dễ thương"
+    ]
+  },
+  {
+    "key": "ThiepCuoi109Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Khung Vòm Nâu Đất",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách Hàn Quốc hiện đại, tông màu be nâu sang trọng với bố cục tạp chí, làm nổi bật bộ ảnh cưới thanh lịch.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Hiện đại",
+      "Kem",
+      "Nâu"
+    ]
+  },
+  {
+    "key": "ThiepCuoi111Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hoa Hồng Đỏ Save The Date",
+    "category": "modern",
+    "description": "Thiết kế hiện đại tối giản với tông trắng kem làm chủ đạo, điểm xuyết hoa hồng đỏ nổi bật, tạo cảm giác sang trọng và lãng mạn.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Hiện đại"
+    ]
+  },
+  {
+    "key": "ThiepCuoi113Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Đỏ Son Welcome",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông hiện đại với tông đỏ son nổi bật, kết hợp ảnh cưới tone trắng sang trọng và họa tiết chữ Hỷ truyền thống.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi114Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Đồng Cỏ Love Xanh Cốm",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại với ảnh cưới ngoài trời lãng mạn, tông màu trắng xanh tươi mát, bố cục tạp chí tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoi115Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Nét Vẽ Tay Đỏ Tinh Nghịch",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách dễ thương với hình minh họa nét vẽ tay, kết hợp chữ Hỷ truyền thống và nhiều khung ảnh cưới sinh động.",
+    "tags": [
+      "Truyền thống",
+      "Dễ thương",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi117Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Vé Đỏ Wedding Day",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách hiện đại kết hợp nét truyền thống Á Đông với tông đỏ son nổi bật, sử dụng nhiều ảnh cưới cá tính cùng họa tiết chữ Hỷ.",
+    "tags": [
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi118Basic",
+    "product": "wedding",
+    "name": "Thiệp Cưới Kem Đỏ Trầm Tối Giản",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách hiện đại tối giản với tông trắng kem chủ đạo, điểm nhấn đỏ burgundy sang trọng.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Hiện đại",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi220Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Chim Công Xanh Lục Song Hỷ",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông sang trọng với họa tiết phượng hoàng và chữ Hỷ, nền kem dịu kết hợp xanh rêu, nhiều ảnh cưới lãng mạn.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Lãng mạn",
+      "Xanh lá",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi120Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Viền Đỏ Cổ Điển",
+    "category": "elegant",
+    "description": "Thiệp cưới phong cách hiện đại với ảnh cưới lãng mạn, tông màu trắng kem chủ đạo kết hợp điểm nhấn đỏ, tạo cảm giác nhẹ nhàng và sang trọng.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThiepCuoi122Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Studio Dải Hồng Phấn",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại với ảnh cưới làm điểm nhấn, tông trắng kem dịu dàng và chi tiết hồng pastel tạo cảm giác lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Hồng",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi123Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hôn Lễ Hoa Ngữ Vườn Trắng",
+    "category": "nature",
+    "description": "Thiệp phong cách Hàn Quốc với tông màu trắng kem dịu dàng, sử dụng nhiều ảnh cưới tự nhiên, mang lại cảm giác lãng mạn và hiện đại.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hoa",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi124Pre",
+    "product": "wedding",
+    "name": "Thiệp Cưới Hai Trái Tim Một Hành Trình",
+    "category": "elegant",
+    "description": "Thiệp phong cách Hàn Quốc sang trọng với tông màu be ấm áp, điểm xuyết ảnh cưới tình cảm và bố cục tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Sang trọng",
+      "Kem"
+    ]
+  },
+  {
+    "key": "SonDuyen",
+    "product": "wedding",
+    "name": "Son Duyên",
+    "category": "traditional",
+    "description": "Thiệp cưới online thanh lịch với sắc đỏ son trầm, kết hợp phong cách hiện đại và nét đẹp Á Đông.",
+    "tags": [
+      "Truyền thống",
+      "Hiện đại",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "ThanhLichLaOlive",
+    "product": "wedding",
+    "name": "Thanh Lịch Lá Olive",
+    "category": "modern",
+    "description": "Thiệp cưới phong cách tối giản, tinh tế với tông màu kem nhẹ nhàng, điểm xuyết lá olive và hoa khô tự nhiên, mang đến vẻ đẹp thanh lịch, lãng mạn và sang trọng cho ngày trọng đại của đôi uyên ương.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "XanhReuThanhLich",
+    "product": "wedding",
+    "name": "Xanh rêu thanh lịch",
+    "category": "elegant",
+    "description": "Mẫu thiệp cưới mang sắc xanh rêu trầm sang trọng, kết hợp nét đẹp tinh tế và phong cách cổ điển, tạo nên vẻ đẹp trang nhã, ấm áp cho ngày trọng đại của đôi uyên ương.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "MocUyen",
+    "product": "wedding",
+    "name": "Mộc Uyên",
+    "category": "modern",
+    "description": "Thiệp cưới online với gam xanh thiên nhiên trầm, mang phong cách tối giản và nét đẹp gần gũi, thanh lịch.",
+    "tags": [
+      "Tối giản"
+    ]
+  },
+  {
+    "key": "DauSon",
+    "product": "wedding",
+    "name": "Dấu Son",
+    "category": "elegant",
+    "description": "Mẫu thiệp cưới sắc đỏ rượu vang sang trọng hòa quyện cùng nét lãng mạn tinh tế, lưu giữ dấu ấn tình yêu và khoảnh khắc khởi đầu cho hành trình hạnh phúc trăm năm.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Đỏ"
+    ]
+  },
+  {
+    "key": "KyNiemAmAp",
+    "product": "wedding",
+    "name": "Kỷ Niệm Ấm Áp",
+    "category": "romantic",
+    "description": "Thiệp cưới tông kem trắng phong cách Hàn Quốc, ảnh cưới dịu dàng kết hợp chữ viết tay lãng mạn, tạo cảm giác ngọt ngào và tinh tế.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Kem",
+      "Trắng"
+    ]
+  },
+  {
+    "key": "ThiepCuoiDoBasic",
+    "product": "wedding",
+    "name": "Đỏ Basic",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông sang trọng với họa tiết rồng phượng đỏ son, nền kem dịu, kết hợp album ảnh cưới nổi bật.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Đỏ",
+      "Kem"
+    ]
+  },
+  {
+    "key": "TheWeddingEdit",
+    "product": "wedding",
+    "name": "The Wedding Edit",
+    "category": "modern",
+    "description": "Mẫu thiệp cưới online The Wedding Edit mang phong cách tạp chí hiện đại với tông kem thanh lịch, bố cục editorial thời thượng và kiểu chữ tinh tế.",
+    "tags": [
+      "Tối giản",
+      "Sang trọng",
+      "Hiện đại",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoiRongLam",
+    "product": "wedding",
+    "name": "Thiệp Cưới Rồng Lam",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông sang trọng với họa tiết rồng phượng xanh navy nhũ vàng, kết hợp album ảnh cưới rõ nét.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Lam",
+      "Vàng"
+    ]
+  },
+  {
+    "key": "ThiepCuoiRongXanh",
+    "product": "wedding",
+    "name": "Thiệp Cưới Rồng Xanh",
+    "category": "traditional",
+    "description": "Thiệp cưới phong cách Á Đông sang trọng với họa tiết rồng phượng trên nền xanh rêu, kết hợp ảnh cưới kiểu Hàn tinh tế.",
+    "tags": [
+      "Sang trọng",
+      "Truyền thống",
+      "Xanh lá"
+    ]
+  },
+  {
+    "key": "OurEternalChapter",
+    "product": "wedding",
+    "name": "Our Eternal Chapter",
+    "category": "romantic",
+    "description": "Thiệp phong cách Hàn Quốc hiện đại với tông trắng kem dịu dàng, điểm xuyết chữ viết tay hồng pastel lãng mạn.",
+    "tags": [
+      "Hàn Quốc",
+      "Lãng mạn",
+      "Hiện đại",
+      "Hồng",
+      "Kem"
+    ]
+  },
+  {
+    "key": "ThiepCuoi104Free",
+    "product": "wedding",
+    "name": "Thiệp Cưới 104 Free",
+    "category": "cute",
+    "description": "Thiệp cưới nền xanh navy sang trọng kết hợp hoa hồng pastel lãng mạn, điểm xuyết hình minh họa dễ thương và chữ viết tay bay bướm.",
+    "tags": [
+      "Sang trọng",
+      "Lãng mạn",
+      "Hoa",
+      "Dễ thương",
+      "Hồng"
+    ]
   }
 ]
