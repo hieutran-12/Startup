@@ -1,0 +1,222 @@
+{
+ "BohoFloralGreen": {
+  "id": "boho_floral_green",
+  "mod": "36217",
+  "cfg": {
+   "theme": {
+    "background": "linear-gradient(to bottom right, #1a3005, #0f2003, #081500)",
+    "cardBg": "rgba(255, 250, 247, 0.95)",
+    "textPrimary": "#30530F",
+    "textSecondary": "rgba(48, 83, 15, 0.7)",
+    "accent": "#6B8040",
+    "dividerFrom": "transparent",
+    "dividerTo": "rgba(48, 83, 15, 0.5)",
+    "buttonBg": "#30530F",
+    "buttonText": "#FFFAF7",
+    "guestBoxBg": "rgba(48, 83, 15, 0.1)",
+    "particleColors": [
+     "#8bc34a",
+     "#6B8040",
+     "#a5c862",
+     "#c8dfa0"
+    ],
+    "particleType": "leaves"
+   },
+   "fonts": {
+    "couple": "\"Playfair Display\", \"Baskerville\", \"Times New Roman\", ChungDoiIndic, serif"
+   },
+   "musicPlayerColor": "#6B8040",
+   "decorations": {
+    "sealType": "heart",
+    "cardImages": [
+     {
+      "src": "/images/themes/boho-floral-green/flower.webp",
+      "className": "w-[300px] md:w-[300px] -top-[40px] left-[-50%] md:-top-[50px] md:left-[-20%] opacity-40",
+      "flyOnOpen": true
+     },
+     {
+      "src": "/images/themes/boho-floral-green/flower.webp",
+      "className": "w-[300px] md:w-[300px] bottom-[-10%] right-[-50%] md:-bottom-[60px] md:-right-[20%] opacity-30 rotate-[160deg]",
+      "flyOnOpen": true
+     }
+    ],
+    "ogCardImages": [
+     {
+      "src": "/images/themes/boho-floral-green/flower.webp",
+      "className": "w-[600px] top-[-20%] left-[-20%] opacity-50"
+     },
+     {
+      "src": "/images/themes/boho-floral-green/flower.webp",
+      "className": "w-[600px] -bottom-[100px] right-[-20%] opacity-50 rotate-[160deg]"
+     }
+    ]
+   }
+  },
+  "sample": {
+   "groom": "Minh Quân",
+   "bride": "Thu Hà",
+   "date": "2027-01-24"
+  }
+ },
+ "DragonPhoenixV4Red": {
+  "id": "dragon_phoenix_v4_red",
+  "mod": "13082",
+  "cfg": {
+   "theme": {
+    "background": "linear-gradient(to bottom right, #A50000, #8C0000, #5A0000)",
+    "cardBg": "rgba(255, 211, 144, 0.1)",
+    "textPrimary": "#FFD390",
+    "textSecondary": "rgba(255, 232, 196, 0.85)",
+    "accent": "#FFD390",
+    "dividerFrom": "transparent",
+    "dividerTo": "rgba(255, 211, 144, 0.5)",
+    "buttonBg": "#FFD390",
+    "buttonText": "#8C0000",
+    "guestBoxBg": "rgba(255, 211, 144, 0.08)",
+    "guestBoxBorder": "rgba(255, 211, 144, 0.25)",
+    "particleColors": [
+     "#FFD390",
+     "#FFE8C4",
+     "#E23B2B",
+     "#8C0000"
+    ],
+    "particleType": "happiness",
+    "inviteMessageClassName": "max-w-[300px] lg:max-w-[380px] mx-auto mb-14 md:mb-0"
+   },
+   "fonts": {
+    "couple": "\"Carattere\", \"EB Garamond\", \"Times New Roman\", ChungDoiIndic, serif",
+    "ampersand": "\"Ms Madi\", \"Carattere\", ChungDoiIndic, cursive"
+   },
+   "musicPlayerColor": "#FFD390",
+   "decorations": {
+    "sealImage": "/images/themes/longphung-v4-red/double-happiness.webp",
+    "sealImageClassName": "w-[52px] h-[52px] object-contain",
+    "cardImages": [
+     {
+      "src": "/images/themes/longphung-v4-red/phoenix.webp",
+      "className": "h-[190px] md:h-[260px] w-auto max-w-none top-[-2%] left-[-59px] md:left-[-82px] opacity-100",
+      "flyOnOpen": true
+     },
+     {
+      "src": "/images/themes/longphung-v4-red/dragon.webp",
+      "className": "h-[175px] md:h-[225px] w-auto max-w-none bottom-[-4%] right-[-40px] md:right-[-44px] opacity-100",
+      "flyOnOpen": true
+     }
+    ],
+    "ogCardImages": [
+     {
+      "src": "/images/themes/longphung-v4-red/phoenix.webp",
+      "className": "h-[880px] w-auto max-w-none top-[-16%] left-[-300px] opacity-100"
+     },
+     {
+      "src": "/images/themes/longphung-v4-red/dragon.webp",
+      "className": "h-[650px] w-auto max-w-none bottom-[-4%] right-[-80px] opacity-100"
+     }
+    ]
+   }
+  },
+  "sample": {
+   "groom": "Quốc Bảo",
+   "bride": "Khánh Vy",
+   "date": "2027-01-23"
+  }
+ },
+ "DesertBloomBrown": {
+  "id": "desert_bloom_brown",
+  "mod": "52703",
+  "cfg": {
+   "theme": {
+    "background": "linear-gradient(to bottom right, #fdf5e8, #623A1F)",
+    "cardBg": "rgba(253, 247, 236, 0.97)",
+    "textPrimary": "#443e1d",
+    "textSecondary": "rgba(160, 88, 43, 0.9)",
+    "accent": "#a0582b",
+    "dividerFrom": "transparent",
+    "dividerTo": "rgba(68, 62, 29, 0.5)",
+    "buttonBg": "#443e1d",
+    "buttonText": "#ffffff",
+    "guestBoxBg": "rgba(68, 62, 29, 0.07)",
+    "particleColors": [
+     "#a0582b",
+     "#c08552",
+     "#7d8c5c",
+     "#443e1d",
+     "#e0b784"
+    ],
+    "particleType": "flowers",
+    "contentMaxWidthClassName": "max-w-[300px] md:max-w-[380px] lg:max-w-[440px] mx-auto"
+   },
+   "fonts": {
+    "couple": "\"Viaoda Libre\", ChungDoiIndic, serif"
+   },
+   "musicPlayerColor": "#443e1d",
+   "decorations": {
+    "sealType": "heart",
+    "cardImages": [
+     {
+      "src": "/images/themes/desert-bloom-brown/background-pattern.webp",
+      "className": "inset-0 h-full w-full object-cover opacity-60"
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/cord-decoration.webp",
+      "className": "h-25 md:h-35 lg:h-35 w-auto max-w-none top-[10%] md:top-[15%] right-[-62px] md:right-[-90px] scale-x-[-1] -translate-x-[6%] md:-translate-x-[11%] rotate-[35deg] opacity-10"
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/leaf2-decoration.webp",
+      "className": "w-[201px] md:w-[250px] lg:w-[250px] max-w-none bottom-[-6%] left-[-22px] md:left-[-26px] -translate-x-[6%] md:-translate-x-[11%]",
+      "innerClassName": "w-full h-auto scale-x-[-1] opacity-10",
+      "sway": {
+       "origin": "bottom left",
+       "amplitude": 5,
+       "duration": 5,
+       "delay": 0.6,
+       "tipAt": "top"
+      }
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/hat-decoration.webp",
+      "className": "h-36 md:h-50 lg:h-50 w-auto max-w-none top-[-6%] left-[-22px] md:left-[-26px] scale-x-[-1] -translate-x-[6%] md:-translate-x-[11%] "
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/vase-decoration.webp",
+      "className": "h-46 md:h-60 lg:h-60 w-auto max-w-none bottom-[-3%] right-[-44px] md:right-[-50px] translate-x-[6%] md:translate-x-[11%]"
+     }
+    ],
+    "ogCard": {
+     "widthPct": 100,
+     "guestWidthPct": 100,
+     "heightPct": 100,
+     "bg": "#fbe5c6",
+     "borderWidth": 0
+    },
+    "ogCardImages": [
+     {
+      "src": "/images/themes/desert-bloom-brown/background-pattern.webp",
+      "className": "inset-0 h-full w-full object-cover opacity-60"
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/cord-decoration.webp",
+      "className": "h-62 w-auto max-w-none top-[-3%] right-[-130px] scale-x-[-1] -translate-x-[11%] rotate-[35deg] opacity-10"
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/leaf2-decoration.webp",
+      "className": "w-[342px] max-w-none bottom-[-6%] left-[-22px] -translate-x-[11%] scale-x-[-1] opacity-10"
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/hat-decoration.webp",
+      "className": "h-90 w-auto max-w-none top-[-6%] left-[-52px] scale-x-[-1] -translate-x-[11%] opacity-90"
+     },
+     {
+      "src": "/images/themes/desert-bloom-brown/vase-decoration.webp",
+      "className": "h-110 w-auto max-w-none bottom-[-3%] right-[-72px] translate-x-[11%] opacity-90"
+     }
+    ]
+   }
+  },
+  "sample": {
+   "groom": "Đăng Khoa",
+   "bride": "Mỹ Duyên",
+   "date": "2027-01-21"
+  }
+ }
+}

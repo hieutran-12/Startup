@@ -1,0 +1,5387 @@
+[
+ {
+  "key": "AppliqueLaceWhite",
+  "name": "Ren Thêu - Trắng",
+  "group": "romantic",
+  "slug": "ren-theu-trang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "applique_lace_white",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "applique-lace-white"
+  ],
+  "demoTemplateId": "applique_lace_white",
+  "assets": [
+   "/images/themes/applique-lace-white/flower.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 11,
+  "paletteHitColors": [
+   "#8f7964",
+   "#ffffff",
+   "#000000"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BaroqueBlue",
+  "name": "Baroque - Lam",
+  "group": "romantic",
+  "slug": "baroque-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "baroque_blue",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "baroque-blue"
+  ],
+  "demoTemplateId": "baroque_blue",
+  "assets": [
+   "/images/themes/baroque-blue/bg-pattern.webp",
+   "/images/themes/baroque-blue/gold4-decoration.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#5e7e9b",
+   "#ffffff",
+   "#72614b",
+   "#f9f1e6"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BaroqueGold",
+  "name": "Baroque - Vàng",
+  "group": "romantic",
+  "slug": "hoang-gia-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "baroque_gold",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "baroque-gold"
+  ],
+  "demoTemplateId": "baroque_gold",
+  "assets": [
+   "/images/themes/baroque-gold/hoa.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#b97d3e",
+   "#8d8f58",
+   "#ffffff",
+   "#fbf8f1"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "6"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BaroqueV2DarkBlue",
+  "name": "Baroque V2 - Lam Đậm",
+  "group": "romantic",
+  "slug": "baroque-v2-lam-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "baroque_v2_darkblue",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "baroque-v2-dark-blue"
+  ],
+  "demoTemplateId": "baroque_v2_darkblue",
+  "assets": [
+   "/images/themes/baroque-v2-dark-blue/flower3-decoration.webp",
+   "/images/themes/baroque-v2-dark-blue/flower4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#ffdfaf",
+   "#001a3a",
+   "#ffefd6"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BaroqueV2DarkGreen",
+  "name": "Baroque V2 - Xanh Đậm",
+  "group": "romantic",
+  "slug": "baroque-v2-xanh-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "baroque_v2_darkgreen",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "baroque-v2-dark-green"
+  ],
+  "demoTemplateId": "baroque_v2_darkgreen",
+  "assets": [
+   "/images/themes/baroque-v2-dark-green/flower3-decoration.webp",
+   "/images/themes/baroque-v2-dark-green/flower4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#ffdfaf",
+   "#0a1a0b",
+   "#ffefd6"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BaroqueV2DarkRed",
+  "name": "Baroque V2 - Đỏ Đậm",
+  "group": "romantic",
+  "slug": "baroque-v2-do-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "baroque_v2_darkred",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "baroque-v2-dark-red"
+  ],
+  "demoTemplateId": "baroque_v2_darkred",
+  "assets": [
+   "/images/themes/baroque-v2-dark-red/flower3-decoration.webp",
+   "/images/themes/baroque-v2-dark-red/flower4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#ffdfaf",
+   "#2b0303",
+   "#ffefd6"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BohoFloralBrown",
+  "name": "Hoa Mộc - Nâu",
+  "group": "nature",
+  "slug": "hoa-moc-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "boho_floral_brown",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "boho-floral-brown"
+  ],
+  "demoTemplateId": "boho_floral_brown",
+  "assets": [
+   "/images/themes/boho-floral-brown/flower_top.webp",
+   "/images/themes/boho-floral-brown/flower_bottom.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#846758",
+   "#4a2816",
+   "#fffaf7"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "9"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BohoFloralGreen",
+  "name": "Hoa Mộc - Xanh",
+  "group": "nature",
+  "slug": "hoa-moc-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "boho_floral_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "boho-floral-green"
+  ],
+  "demoTemplateId": "boho_floral_green",
+  "assets": [
+   "/images/themes/boho-floral-green/flower.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#30530f",
+   "#fffaf7"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "11"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BohoFloralPink",
+  "name": "Hoa Mộc - Hồng",
+  "group": "nature",
+  "slug": "hoa-moc-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "boho_floral_pink",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "boho-floral-pink"
+  ],
+  "demoTemplateId": "boho_floral_pink",
+  "assets": [
+   "/images/themes/boho-floral-pink/asset_1.webp",
+   "/images/themes/boho-floral-pink/asset_3.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#9d6d63",
+   "#f5c6c9",
+   "#bab4c7",
+   "#fffaf7"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "petals",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "10"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "BrocadeFlowerRed",
+  "name": "Gấm Hoa - Đỏ",
+  "group": "traditional",
+  "slug": "gam-hoa-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "brocade_flower_red",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "brocade-flower-red"
+  ],
+  "demoTemplateId": "brocade_flower_red",
+  "assets": [
+   "/images/themes/brocade-flower-red/flower-corner.webp",
+   "/images/themes/brocade-flower-red/dai-hoa.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#6a2104",
+   "#3c4d20",
+   "#f8ecdb"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 3,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "CallaLilyWhite",
+  "name": "Hoa Rum - Trắng",
+  "group": "romantic",
+  "slug": "hoa-rum-trang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "calla_lily_white",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "calla-lily-white"
+  ],
+  "demoTemplateId": "calla_lily_white",
+  "assets": [
+   "/images/themes/calla-lily-white/template-background.webp",
+   "/images/themes/calla-lily-white/rum-background.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#a78555",
+   "#5c5f3e",
+   "#ffffff"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "9"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "ChateauBlue",
+  "name": "Lâu Đài - Lam",
+  "group": "romantic",
+  "slug": "lau-dai-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "chateau_blue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "chateau-blue"
+  ],
+  "demoTemplateId": "chateau_blue",
+  "assets": [
+   "/images/themes/chateau-blue/hoa.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#123467",
+   "#ffffff"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "6"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "ChateauGreen",
+  "name": "Lâu Đài - Xanh",
+  "group": "romantic",
+  "slug": "lau-dai-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "chateau_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "chateau-green"
+  ],
+  "demoTemplateId": "chateau_green",
+  "assets": [
+   "/images/themes/chateau-green/hoanho2-1.webp",
+   "/images/themes/chateau-green/hoanho3-1.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#3a5a2c",
+   "#ffffff"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "CherryBlossomPink",
+  "name": "Anh Đào - Hồng",
+  "group": "romantic",
+  "slug": "anh-dao-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "cherry_blossom_pink",
+  "map": "probable",
+  "variantGroup": "S0",
+  "verdict": "probable",
+  "themeFolders": [
+   "anhdao-pink"
+  ],
+  "demoTemplateId": "cherry_blossom_pink",
+  "assets": [
+   "/images/themes/anhdao-pink/2.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#ba4a59",
+   "#ae4c51",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "petals",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "ChibiRed",
+  "name": "Chibi - Đỏ",
+  "group": "cute",
+  "slug": "chibi-red",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "chibi_red",
+  "map": "confirmed",
+  "variantGroup": "B",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "chibi_red"
+  ],
+  "demoTemplateId": "chibi_red",
+  "assets": [
+   "/images/themes/chibi_red/cherry-blossom.webp",
+   "/images/themes/chibi_red/decorative-diamond.webp",
+   "/images/themes/chibi_red/decorative-flowers.webp",
+   "/images/themes/chibi_red/couple-main.webp",
+   "/images/themes/chibi_red/double-happiness.webp"
+  ],
+  "paletteHits": 1,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#fef0e0"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "confetti",
+   "seal": "image",
+   "images": 6,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "5"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "CoBaRed",
+  "name": "Cô Ba - Đỏ",
+  "group": "traditional",
+  "slug": "co-ba-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "co_ba_red",
+  "map": "confirmed",
+  "variantGroup": "B",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "chibi_red",
+   "coba-red",
+   "nhat-binh-red"
+  ],
+  "demoTemplateId": "co_ba_red",
+  "assets": [
+   "/images/themes/coba-red/cho-ben-thanh.webp",
+   "/images/themes/chibi_red/double-happiness.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 11,
+  "paletteHitColors": [
+   "#c32a29",
+   "#542e08",
+   "#f8f3e0"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "confetti",
+   "seal": "image",
+   "images": 1,
+   "fly": 1,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": true,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "1"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "CrystalFloralBlue",
+  "name": "Hoa Thuỷ Tinh - Lam",
+  "group": "romantic",
+  "slug": "hoa-thuy-tinh-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "crystal_floral_blue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "crystal-floral-blue"
+  ],
+  "demoTemplateId": "crystal_floral_blue",
+  "assets": [
+   "/images/themes/crystal-floral-blue/flower2.webp",
+   "/images/themes/crystal-floral-blue/flower3.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#215589",
+   "#fbf8f3",
+   "#ffffff"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "CrystalFloralGreen",
+  "name": "Hoa Thuỷ Tinh - Xanh",
+  "group": "romantic",
+  "slug": "hoa-thuy-tinh-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "crystal_floral_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "crystal-floral-green"
+  ],
+  "demoTemplateId": "crystal_floral_green",
+  "assets": [
+   "/images/themes/crystal-floral-green/flower2.webp",
+   "/images/themes/crystal-floral-green/flower3.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#2d5a13",
+   "#0b2e00",
+   "#fbf8f3",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "CrystalFloralRed",
+  "name": "Hoa Thuỷ Tinh - Đỏ",
+  "group": "romantic",
+  "slug": "hoa-thuy-tinh-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "crystal_floral_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "crystal-floral-red"
+  ],
+  "demoTemplateId": "crystal_floral_red",
+  "assets": [
+   "/images/themes/crystal-floral-red/flower2.webp",
+   "/images/themes/crystal-floral-red/flower3.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#9c1f2c",
+   "#560207",
+   "#fbf8f3",
+   "#ffffff"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DesertBloomBrown",
+  "name": "Hoa Sa Mạc - Nâu",
+  "group": "nature",
+  "slug": "hoa-sa-mac-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "desert_bloom_brown",
+  "map": "confirmed",
+  "variantGroup": "W",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "desert-bloom-brown"
+  ],
+  "demoTemplateId": "desert_bloom_brown",
+  "assets": [
+   "/images/themes/desert-bloom-brown/background-pattern.webp",
+   "/images/themes/desert-bloom-brown/cord-decoration.webp",
+   "/images/themes/desert-bloom-brown/leaf2-decoration.webp",
+   "/images/themes/desert-bloom-brown/hat-decoration.webp",
+   "/images/themes/desert-bloom-brown/vase-decoration.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#a0582b",
+   "#443e1d"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 5,
+   "fly": 0,
+   "sway": 1,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "9"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoubleCraneRed",
+  "name": "Song Hạc - Đỏ",
+  "group": "traditional",
+  "slug": "song-hac-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "song_hac_red",
+  "map": "confirmed",
+  "variantGroup": "W",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "song-hac-red"
+  ],
+  "demoTemplateId": "song_hac_red",
+  "assets": [
+   "/images/themes/song-hac-red/cloud-pattern.webp",
+   "/images/themes/song-hac-red/bird-decoration.webp",
+   "/images/themes/song-hac-red/cloud1-decoration.webp",
+   "/images/themes/song-hac-red/cloud2-decoration.webp",
+   "/images/themes/song-hac-red/double-happiness.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#ffe8a4",
+   "#f6efea",
+   "#920002"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "happiness",
+   "seal": "image",
+   "images": 5,
+   "fly": 2,
+   "sway": 4,
+   "float": 0,
+   "above": 2,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "14"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoubleDragonBlue",
+  "name": "Song Long - Lam",
+  "group": "traditional",
+  "slug": "song-long-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "confirmed (ảnh trùng băm) nhưng 0 màu trùng — dựa vào bằng chứng ảnh"
+  ],
+  "id": "double_dragon_blue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "songlong-red"
+  ],
+  "demoTemplateId": "double_dragon_blue",
+  "assets": [
+   "/images/themes/songlong-red/dragon_left.webp",
+   "/images/themes/songlong-red/dragon_right.webp",
+   "/images/themes/songlong-red/chinese_happiness.webp",
+   "/images/themes/songlong-red/cloud_small.webp",
+   "/images/themes/songlong-red/cloud_big.webp",
+   "/images/themes/songlong-red/wave.webp"
+  ],
+  "paletteHits": 0,
+  "paletteOf": 9,
+  "paletteHitColors": [],
+  "ownColors": 6,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 6,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoubleDragonGreen",
+  "name": "Song Long - Xanh",
+  "group": "traditional",
+  "slug": "song-long-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "confirmed (ảnh trùng băm) nhưng 0 màu trùng — dựa vào bằng chứng ảnh"
+  ],
+  "id": "double_dragon_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "songlong-red"
+  ],
+  "demoTemplateId": "double_dragon_green",
+  "assets": [
+   "/images/themes/songlong-red/dragon_left.webp",
+   "/images/themes/songlong-red/dragon_right.webp",
+   "/images/themes/songlong-red/chinese_happiness.webp",
+   "/images/themes/songlong-red/cloud_small.webp",
+   "/images/themes/songlong-red/cloud_big.webp",
+   "/images/themes/songlong-red/wave.webp"
+  ],
+  "paletteHits": 0,
+  "paletteOf": 9,
+  "paletteHitColors": [],
+  "ownColors": 6,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 6,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoubleDragonRed",
+  "name": "Song Long - Đỏ",
+  "group": "traditional",
+  "slug": "song-long-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "double_dragon_red",
+  "map": "probable",
+  "variantGroup": "S1",
+  "verdict": "probable",
+  "themeFolders": [
+   "songlong-red"
+  ],
+  "demoTemplateId": "double_dragon_red",
+  "assets": [
+   "/images/themes/songlong-red/dragon_left.webp",
+   "/images/themes/songlong-red/dragon_right.webp",
+   "/images/themes/songlong-red/cloud_small.webp",
+   "/images/themes/songlong-red/cloud_big.webp",
+   "/images/themes/songlong-red/wave.webp"
+  ],
+  "paletteHits": 0,
+  "paletteOf": 9,
+  "paletteHitColors": [],
+  "ownColors": 6,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 5,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoubleHappinessGreen",
+  "name": "Song Hỷ - Xanh",
+  "group": "traditional",
+  "slug": "song-hy-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "song_hy_green",
+  "map": "probable",
+  "variantGroup": "S1",
+  "verdict": "probable",
+  "themeFolders": [
+   "song-hy-red",
+   "songlong-red",
+   "song-hy-green"
+  ],
+  "demoTemplateId": "song_hy_green",
+  "assets": [
+   "/images/themes/song-hy-red/chu-hy.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#e8f0e4",
+   "#1f3a25"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoubleHappinessRed",
+  "name": "Song Hỷ - Đỏ",
+  "group": "traditional",
+  "slug": "song-hy-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "song_hy_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "song-hy-red",
+   "songlong-red"
+  ],
+  "demoTemplateId": "song_hy_red",
+  "assets": [
+   "/images/themes/song-hy-red/chu-hy.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#ffeed2",
+   "#800000"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoublePhoenixGreen",
+  "name": "Song Phụng - Xanh",
+  "group": "traditional",
+  "slug": "song-phung-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "double_phoenix_green",
+  "map": "probable",
+  "variantGroup": "S1",
+  "verdict": "probable",
+  "themeFolders": [
+   "songphung-green",
+   "songlong-red"
+  ],
+  "demoTemplateId": "double_phoenix_green",
+  "assets": [
+   "/images/themes/songphung-green/Phuong.webp",
+   "/images/themes/songphung-green/HOA.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#19472d",
+   "#fff0e7"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 4,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DoublePhoenixRed",
+  "name": "Song Phụng - Đỏ",
+  "group": "traditional",
+  "slug": "song-phung-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "double_phoenix_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "songphung-red",
+   "songlong-red"
+  ],
+  "demoTemplateId": "double_phoenix_red",
+  "assets": [
+   "/images/themes/songphung-red/Phuong.webp",
+   "/images/themes/songphung-red/HOA.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#710001",
+   "#fff0e7"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 4,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixBlack",
+  "name": "Long Phụng - Huyền",
+  "group": "traditional",
+  "slug": "long-phung-huyen",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "dragon_phoenix_black",
+  "map": "probable",
+  "variantGroup": "S1",
+  "verdict": "probable",
+  "themeFolders": [
+   "red-v1",
+   "songlong-red",
+   "black-v1"
+  ],
+  "demoTemplateId": "dragon_phoenix_black",
+  "assets": [
+   "/images/themes/red-v1/rong.webp",
+   "/images/themes/red-v1/phuong.webp",
+   "/images/themes/red-v1/bg-main.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#ffc662",
+   "#000000",
+   "#0a0a0a"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "3"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixBlue",
+  "name": "Long Phụng - Lam",
+  "group": "traditional",
+  "slug": "long-phung-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "dragon_phoenix_blue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "red-v1",
+   "songlong-red"
+  ],
+  "demoTemplateId": "dragon_phoenix_blue",
+  "assets": [
+   "/images/themes/red-v1/rong.webp",
+   "/images/themes/red-v1/phuong.webp",
+   "/images/themes/red-v1/bg-main.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#e9ce9e",
+   "#0a202f"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "3"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixGreen",
+  "name": "Long Phụng - Xanh",
+  "group": "traditional",
+  "slug": "long-phung-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "dragon_phoenix_green",
+  "map": "probable",
+  "variantGroup": "S1",
+  "verdict": "probable",
+  "themeFolders": [
+   "red-v1",
+   "songlong-red"
+  ],
+  "demoTemplateId": "dragon_phoenix_green",
+  "assets": [
+   "/images/themes/red-v1/rong.webp",
+   "/images/themes/red-v1/phuong.webp",
+   "/images/themes/red-v1/bg-main.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#e9ce9e",
+   "#162614"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "3"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixRed",
+  "name": "Long Phụng - Đỏ",
+  "group": "traditional",
+  "slug": "long-phung-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "dragon_phoenix_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "red-v1",
+   "songlong-red"
+  ],
+  "demoTemplateId": "dragon_phoenix_red",
+  "assets": [
+   "/images/themes/red-v1/rong.webp",
+   "/images/themes/red-v1/phuong.webp",
+   "/images/themes/red-v1/bg-main.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#e9ce9e",
+   "#680e0e"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "3"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixV2Red",
+  "name": "Long Phụng V2 - Đỏ",
+  "group": "traditional",
+  "slug": "long-phung-v2-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "confirmed (ảnh trùng băm) nhưng 0 màu trùng — dựa vào bằng chứng ảnh"
+  ],
+  "id": "dragon_phoenix_v2_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "longphung-v2-red",
+   "songlong-red"
+  ],
+  "demoTemplateId": "dragon_phoenix_v2_red",
+  "assets": [
+   "/images/themes/longphung-v2-red/phuong.webp",
+   "/images/themes/longphung-v2-red/rong.webp",
+   "/images/themes/longphung-v2-red/cloud.webp"
+  ],
+  "paletteHits": 0,
+  "paletteOf": 6,
+  "paletteHitColors": [],
+  "ownColors": 7,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "9"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixV3Red",
+  "name": "Long Phụng V3 - Đỏ",
+  "group": "traditional",
+  "slug": "long-phung-v3-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "dragon_phoenix_v3_red",
+  "map": "confirmed",
+  "variantGroup": "B",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "longphung-v3-red"
+  ],
+  "demoTemplateId": "dragon_phoenix_v3_red",
+  "assets": [
+   "/images/themes/longphung-v3-red/phung.webp",
+   "/images/themes/longphung-v3-red/rong.webp",
+   "/images/themes/longphung-v3-red/chu-hy.webp"
+  ],
+  "paletteHits": 1,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#ffbe89"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "happiness",
+   "seal": "image",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "1"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DragonPhoenixV4Red",
+  "name": "Long Phụng V4 - Đỏ",
+  "group": "traditional",
+  "slug": "long-phung-v4-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "dragon_phoenix_v4_red",
+  "map": "confirmed",
+  "variantGroup": "B",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "longphung-v4-red"
+  ],
+  "demoTemplateId": "dragon_phoenix_v4_red",
+  "assets": [
+   "/images/themes/longphung-v4-red/phoenix.webp",
+   "/images/themes/longphung-v4-red/dragon.webp",
+   "/images/themes/longphung-v4-red/double-happiness.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#ffd390",
+   "#8c0000",
+   "#ffe8c4"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "happiness",
+   "seal": "image",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "2"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "DriedFlowerV2Green",
+  "name": "Hoa Khô V2 - Xanh",
+  "group": "nature",
+  "slug": "hoa-kho-v2-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "dried_flower_v2_green",
+  "map": "confirmed",
+  "variantGroup": "W",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "dried-flower-v2-green"
+  ],
+  "demoTemplateId": "dried_flower_v2_green",
+  "assets": [
+   "/images/themes/dried-flower-v2-green/leaf.webp",
+   "/images/themes/dried-flower-v2-green/flower3.webp",
+   "/images/themes/dried-flower-v2-green/flower6.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 5,
+  "paletteHitColors": [
+   "#967928",
+   "#6c7e54",
+   "#fffaf2"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 2,
+   "sway": 2,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "ElegantLeafGreen",
+  "name": "Thanh Diệp - Xanh",
+  "group": "nature",
+  "slug": "thanh-diep-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "elegant_leaf_green",
+  "map": "probable",
+  "variantGroup": "W",
+  "verdict": "probable",
+  "themeFolders": [
+   "thanhdiep-green"
+  ],
+  "demoTemplateId": "elegant_leaf_green",
+  "assets": [
+   "/images/themes/thanhdiep-green/la2.webp",
+   "/images/themes/thanhdiep-green/la1.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#4e6439",
+   "#23381e",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 2,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "FloralFiestaYellow",
+  "name": "Lễ Hội Hoa - Vàng",
+  "group": "nature",
+  "slug": "floral-fiesta-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "floral_fiesta_yellow",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "floral-fiesta-yellow"
+  ],
+  "demoTemplateId": "floral_fiesta_yellow",
+  "assets": [
+   "/images/themes/floral-fiesta-yellow/cord-decoration.webp",
+   "/images/themes/floral-fiesta-yellow/pattern2-decoration.webp",
+   "/images/themes/floral-fiesta-yellow/ceramicvase-decoration.webp"
+  ],
+  "paletteHits": 11,
+  "paletteOf": 14,
+  "paletteHitColors": [
+   "#e4328e",
+   "#304d89",
+   "#ffdc9f",
+   "#e2342b",
+   "#f58220",
+   "#f7c518"
+  ],
+  "ownColors": 17,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "12"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "FlorenceBrown",
+  "name": "Florence - Nâu",
+  "group": "romantic",
+  "slug": "florence-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "florence_brown",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "florence-brown"
+  ],
+  "demoTemplateId": "florence_brown",
+  "assets": [
+   "/images/themes/florence-brown/cathedral-envelope.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#9c7355",
+   "#faf7f2",
+   "#ffffff",
+   "#000000"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "13"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "FolkFloralBlue",
+  "name": "Hoa Màu - Lam",
+  "group": "traditional",
+  "slug": "hoa-mau-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "folk_floral_blue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "folk-floral-blue"
+  ],
+  "demoTemplateId": "folk_floral_blue",
+  "assets": [
+   "/images/themes/folk-floral-blue/flower2-background.webp",
+   "/images/themes/folk-floral-blue/flower3-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 5,
+  "paletteHitColors": [
+   "#bc2123",
+   "#353786",
+   "#ffffff"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "GlassGardenBlue",
+  "name": "Vườn Kính - Lam",
+  "group": "romantic",
+  "slug": "vuonkinh-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "glass_garden_blue",
+  "map": "confirmed",
+  "variantGroup": "G",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "glass-garden-blue"
+  ],
+  "demoTemplateId": "glass_garden_blue",
+  "assets": [
+   "/images/themes/glass-garden-blue/flower2-decoration.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 5,
+  "paletteHitColors": [
+   "#ffffff",
+   "#3d6cae"
+  ],
+  "ownColors": 11,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": true,
+   "cardBackdrop": true,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "GlassGardenGreen",
+  "name": "Vườn Kính - Xanh",
+  "group": "romantic",
+  "slug": "vuonkinh-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "glass_garden_green",
+  "map": "confirmed",
+  "variantGroup": "G",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "glass-garden-green"
+  ],
+  "demoTemplateId": "glass_garden_green",
+  "assets": [
+   "/images/themes/glass-garden-green/flower2-decoration.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#47613e",
+   "#eef3e8",
+   "#ffffff",
+   "#35452f"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": true,
+   "cardBackdrop": true,
+   "blend": false,
+   "parallaxHook": "2"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "GlassGardenLightGreen",
+  "name": "Vườn Kính - Xanh Nhạt",
+  "group": "romantic",
+  "slug": "vuonkinh-xanh-nhat",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "glass_garden_light_green",
+  "map": "confirmed",
+  "variantGroup": "G",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "glass-garden-light-green"
+  ],
+  "demoTemplateId": "glass_garden_light_green",
+  "assets": [
+   "/images/themes/glass-garden-light-green/leaf4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#7a8635",
+   "#ffffff",
+   "#333c00"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": true,
+   "cardBackdrop": true,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "GlassGardenPink",
+  "name": "Vườn Kính - Hồng",
+  "group": "romantic",
+  "slug": "vuonkinh-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "glass_garden_pink",
+  "map": "confirmed",
+  "variantGroup": "G",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "glass-garden-pink"
+  ],
+  "demoTemplateId": "glass_garden_pink",
+  "assets": [
+   "/images/themes/glass-garden-pink/flower4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#cb5d6c",
+   "#ffffff",
+   "#933845"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": true,
+   "cardBackdrop": true,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "HighlandBrocadeRed",
+  "name": "Thổ Cẩm - Đỏ",
+  "group": "traditional",
+  "slug": "tho-cam-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "highland_brocade_red",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "highland-brocade-red"
+  ],
+  "demoTemplateId": "highland_brocade_red",
+  "assets": [
+   "/images/themes/highland-brocade-red/background-pattern.webp",
+   "/images/themes/highland-brocade-red/flower1-decoration.webp",
+   "/images/themes/highland-brocade-red/fabric1-decoration.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#374220",
+   "#7f1313"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "HoaKhoOrange",
+  "name": "Hoa Khô - Cam",
+  "group": "nature",
+  "slug": "hoa-kho-cam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "hoa_kho_orange",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "hoa-kho-orange"
+  ],
+  "demoTemplateId": "hoa_kho_orange",
+  "assets": [
+   "/images/themes/hoa-kho-orange/flower2.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#f26100",
+   "#4c611b",
+   "#fdf7ed"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "HoaKhoV2Blue",
+  "name": "Hoa Khô V2 - Lam",
+  "group": "nature",
+  "slug": "hoa-kho-v2-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "hoa_kho_v2_blue",
+  "map": "confirmed",
+  "variantGroup": "L",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "hoa-kho-v2-blue"
+  ],
+  "demoTemplateId": "hoa_kho_v2_blue",
+  "assets": [
+   "/images/themes/hoa-kho-v2-blue/flower7.webp",
+   "/images/themes/hoa-kho-v2-blue/butterfly.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 5,
+  "paletteHitColors": [
+   "#8f7148",
+   "#556183",
+   "#fffaf2"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 2,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "ImpastoYellow",
+  "name": "Impasto - Vàng",
+  "group": "nature",
+  "slug": "impasto-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "impasto_yellow",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "impasto-yellow"
+  ],
+  "demoTemplateId": "impasto_yellow",
+  "assets": [
+   "/images/themes/impasto-yellow/paper-texture.webp",
+   "/images/themes/impasto-yellow/stains-background.webp",
+   "/images/themes/impasto-yellow/leaf-decoration.webp",
+   "/images/themes/impasto-yellow/flower2-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#ba8f55",
+   "#616e23",
+   "#fdf0e2"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 4,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "JasmineGreen",
+  "name": "Mai Lan - Xanh",
+  "group": "romantic",
+  "slug": "mai-lan-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "jasmine_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "jasmine-green"
+  ],
+  "demoTemplateId": "jasmine_green",
+  "assets": [
+   "/images/themes/jasmine-green/flower-decoration.webp",
+   "/images/themes/jasmine-green/flower2.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#a9874e",
+   "#2e4733",
+   "#f5f4f2",
+   "#ffffff"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "JasmineRed",
+  "name": "Mai Lan - Đỏ",
+  "group": "romantic",
+  "slug": "mai-lan-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "jasmine_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "jasmine-red"
+  ],
+  "demoTemplateId": "jasmine_red",
+  "assets": [
+   "/images/themes/jasmine-red/flower1-decoration.webp",
+   "/images/themes/jasmine-red/flower2-decoration.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#55070d",
+   "#a46f44"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "JasmineWhite",
+  "name": "Mai Lan - Trắng",
+  "group": "romantic",
+  "slug": "mai-lan-trang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "jasmine_white",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "moclan-white"
+  ],
+  "demoTemplateId": "jasmine_white",
+  "assets": [
+   "/images/themes/moclan-white/hoa.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#404a1d",
+   "#ffffff",
+   "#fffaf7"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "petals",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "LienHoaPink",
+  "name": "Liên Hoa - Hồng",
+  "group": "romantic",
+  "slug": "lien-hoa-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "lien_hoa_pink",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "lien-hoa-pink"
+  ],
+  "demoTemplateId": "lien_hoa_pink",
+  "assets": [
+   "/images/themes/lien-hoa-pink/flower4.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#c9768e",
+   "#ffffff",
+   "#fefefe"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "petals",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "LotusV2Green",
+  "name": "Liên Hoa V2 - Xanh",
+  "group": "romantic",
+  "slug": "lien-hoa-v2-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "lien_hoa_v2_green",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "lien-hoa-v2-green"
+  ],
+  "demoTemplateId": "lien_hoa_v2_green",
+  "assets": [
+   "/images/themes/lien-hoa-v2-green/flower6.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#5e813c",
+   "#124d00",
+   "#fffbed"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": true,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "LotusV3Green",
+  "name": "Liên Hoa V3 - Xanh",
+  "group": "romantic",
+  "slug": "lien-hoa-v3-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "lotus_v3_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "lotus-v3-green"
+  ],
+  "demoTemplateId": "lotus_v3_green",
+  "assets": [
+   "/images/themes/lotus-v3-green/lotus4-decoration.webp",
+   "/images/themes/lotus-v3-green/lotus9-decoration.webp",
+   "/images/themes/lotus-v3-green/lotus8-decoration.webp"
+  ],
+  "paletteHits": 6,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#f7789a",
+   "#607f21",
+   "#a1c058",
+   "#95b64c",
+   "#fcebe4",
+   "#ffffff"
+  ],
+  "ownColors": 13,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "6"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "LoveArtRed",
+  "name": "Hoạ Tình - Đỏ",
+  "group": "modern",
+  "slug": "hoa-tinh-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "hoa_tinh_red",
+  "map": "confirmed",
+  "variantGroup": "B",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "love-art"
+  ],
+  "demoTemplateId": "hoa_tinh_red",
+  "assets": [
+   "/images/themes/love-art/hoa tim.webp",
+   "/images/themes/love-art/tim.webp",
+   "/images/themes/love-art/hy.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#d70c1b",
+   "#ffffff"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "happiness",
+   "seal": "image",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": true,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "2"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MahalGold",
+  "name": "Mahal - Vàng",
+  "group": "romantic",
+  "slug": "mahal-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "mahal_gold",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "mahal-gold"
+  ],
+  "demoTemplateId": "mahal_gold",
+  "assets": [
+   "/images/themes/mahal-gold/flower1.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#ab7a45",
+   "#640e1b",
+   "#f7e3cd"
+  ],
+  "ownColors": 5,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MahalPink",
+  "name": "Mahal - Hồng",
+  "group": "romantic",
+  "slug": "mahal-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "mahal_pink",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "mahal-pink"
+  ],
+  "demoTemplateId": "mahal_pink",
+  "assets": [
+   "/images/themes/mahal-pink/envelope-bg.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#667049",
+   "#7d2732",
+   "#fcf1e0"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "11"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MandapDarkred",
+  "name": "Mandap - Đỏ đậm",
+  "group": "traditional",
+  "slug": "mandap-do-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "mandap_darkred",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "mandap-darkred"
+  ],
+  "demoTemplateId": "mandap_darkred",
+  "assets": [
+   "/images/themes/mandap-darkred/column-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#f2c06e",
+   "#ffdfaf",
+   "#6b0508"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MandapV2Brown",
+  "name": "Mandap V2 - Nâu",
+  "group": "traditional",
+  "slug": "mandap-v2-nau",
+  "evidence": "slug-override (gallery text khác tên catalog)",
+  "status": "OK",
+  "notes": [],
+  "id": "mandap_v2_brown",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "mandap-v2-brown"
+  ],
+  "demoTemplateId": "mandap_v2_brown",
+  "assets": [
+   "/images/themes/mandap-v2-brown/pattern2-background.webp",
+   "/images/themes/mandap-v2-brown/bell-decoration.webp",
+   "/images/themes/mandap-v2-brown/pillar-decoration.webp",
+   "/images/themes/mandap-v2-brown/column-decoration.webp",
+   "/images/themes/mandap-v2-brown/pattern1-background.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#522d0e",
+   "#9c7355",
+   "#feedda"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 5,
+   "fly": 5,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MandapYellow",
+  "name": "Mandap - Vàng",
+  "group": "traditional",
+  "slug": "mandap-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "mandap_yellow",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "mandap-yellow"
+  ],
+  "demoTemplateId": "mandap_yellow",
+  "assets": [
+   "/images/themes/mandap-yellow/flower-garland.webp",
+   "/images/themes/mandap-yellow/kalash3-decoration.webp",
+   "/images/themes/mandap-yellow/kalash4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#3b5600",
+   "#810000",
+   "#fdf0cd"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MarbleLightGreen",
+  "name": "Cẩm Thạch - Xanh Nhạt",
+  "group": "elegant",
+  "slug": "cam-thach-xanh-nhat",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "marble_light_green",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "marble-light-green"
+  ],
+  "demoTemplateId": "marble_light_green",
+  "assets": [
+   "/images/themes/marble-light-green/stone-texture.webp",
+   "/images/themes/marble-light-green/stone3-decoration.webp",
+   "/images/themes/marble-light-green/stone2-decoration.webp",
+   "/images/themes/marble-light-green/agate-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#a88855",
+   "#7d7e44",
+   "#f4f3ea"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 4,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MarbleYellow",
+  "name": "Cẩm Thạch - Vàng",
+  "group": "romantic",
+  "slug": "cam-thach-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "marble_yellow",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "marble-yellow"
+  ],
+  "demoTemplateId": "marble_yellow",
+  "assets": [
+   "/images/themes/marble-yellow/marble.webp",
+   "/images/themes/marble-yellow/leaf-1.webp",
+   "/images/themes/marble-yellow/leaf-2.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#a78555",
+   "#fffdf8",
+   "#ffffff",
+   "#1e1e1e"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismBrown",
+  "name": "Minimalism - Nâu",
+  "group": "traditional",
+  "slug": "minimalism-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_brown",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-brown"
+  ],
+  "demoTemplateId": "minimalism_brown",
+  "assets": [
+   "/images/themes/minimalism-brown/flower2-decoration.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#7c6a60",
+   "#918077"
+  ],
+  "ownColors": 13,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismDarkBlue",
+  "name": "Minimalism - Lam Đậm",
+  "group": "traditional",
+  "slug": "minimalism-lam-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_darkblue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-dark-blue"
+  ],
+  "demoTemplateId": "minimalism_darkblue",
+  "assets": [
+   "/images/themes/minimalism-dark-blue/flower2-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#00224c",
+   "#ece4d8",
+   "#f7f5ee"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismDarkBrown",
+  "name": "Minimalism - Nâu Đậm",
+  "group": "traditional",
+  "slug": "minimalism-nau-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_darkbrown",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-dark-brown"
+  ],
+  "demoTemplateId": "minimalism_darkbrown",
+  "assets": [
+   "/images/themes/minimalism-dark-brown/flower2-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#593d2c",
+   "#ece4d8",
+   "#f7f5ee"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismDarkRed",
+  "name": "Minimalism - Đỏ Đậm",
+  "group": "traditional",
+  "slug": "minimalism-do-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_darkred",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-dark-red"
+  ],
+  "demoTemplateId": "minimalism_darkred",
+  "assets": [
+   "/images/themes/minimalism-dark-red/flower2-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#511419",
+   "#c9a24a",
+   "#ece4d8"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "hearts",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismGreen",
+  "name": "Minimalism - Xanh",
+  "group": "traditional",
+  "slug": "minimalism-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-green"
+  ],
+  "demoTemplateId": "minimalism_green",
+  "assets": [
+   "/images/themes/minimalism-green/flower-background.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#6b7b4f",
+   "#e9efe1",
+   "#cdd9bd",
+   "#87a172",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "3"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismPurple",
+  "name": "Minimalism - Tím",
+  "group": "traditional",
+  "slug": "minimalism-tim",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_purple",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-purple"
+  ],
+  "demoTemplateId": "minimalism_purple",
+  "assets": [
+   "/images/themes/minimalism-purple/flower4-decoration.webp"
+  ],
+  "paletteHits": 1,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#7869a0"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "MinimalismRed",
+  "name": "Minimalism - Đỏ",
+  "group": "traditional",
+  "slug": "minimalism-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "minimalism_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "minimalism-red",
+   "songlong-red"
+  ],
+  "demoTemplateId": "minimalism_red",
+  "assets": [
+   "/images/themes/minimalism-red/header-bottom-01.png"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#7c151a",
+   "#ffffff"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "hearts",
+   "seal": "mask",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "NhatBinhRed",
+  "name": "Nhật Bình - Đỏ",
+  "group": "traditional",
+  "slug": "nhat-binh-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "nhat_binh_red",
+  "map": "confirmed",
+  "variantGroup": "F",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "nhat-binh-red",
+   "songlong-red"
+  ],
+  "demoTemplateId": "nhat_binh_red",
+  "assets": [
+   "/images/themes/nhat-binh-red/hoa.webp",
+   "/images/themes/nhat-binh-red/long-den.webp",
+   "/images/themes/nhat-binh-red/quat.webp",
+   "/images/themes/nhat-binh-red/may.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#c32a29",
+   "#542e08",
+   "#f8f3e0"
+  ],
+  "ownColors": 11,
+  "features": {
+   "particle": "happiness",
+   "seal": "mask",
+   "images": 4,
+   "fly": 4,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": true,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "7"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "NomadBrown",
+  "name": "Du Mục - Nâu",
+  "group": "nature",
+  "slug": "du-muc-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "nomad_brown",
+  "map": "confirmed",
+  "variantGroup": "A",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "nomad-brown"
+  ],
+  "demoTemplateId": "nomad_brown",
+  "assets": [
+   "/images/themes/nomad-brown/mountain-decoration.webp",
+   "/images/themes/nomad-brown/kazakh-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#7d583e",
+   "#546f7f",
+   "#fffdfa"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": true,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PapelPicadoOrange",
+  "name": "Papel Picado - Cam",
+  "group": "nature",
+  "slug": "papel-picado-cam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "papel_picado_orange",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "papel-picado-orange"
+  ],
+  "demoTemplateId": "papel_picado_orange",
+  "assets": [
+   "/images/themes/papel-picado-orange/background-pattern.webp",
+   "/images/themes/papel-picado-orange/star-decoration.webp",
+   "/images/themes/papel-picado-orange/cactus-decoration.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#3d685f",
+   "#c34934",
+   "#c95435",
+   "#ffedd6"
+  ],
+  "ownColors": 15,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PorcelainBlue",
+  "name": "Bạch Sứ - Lam",
+  "group": "elegant",
+  "slug": "bach-su-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "porcelain_blue",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "porcelain-blue"
+  ],
+  "demoTemplateId": "porcelain_blue",
+  "assets": [],
+  "paletteHits": 3,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#08315a",
+   "#082f55",
+   "#f6f3e7"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 0,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PorcelainBrown",
+  "name": "Bạch Sứ - Nâu",
+  "group": "elegant",
+  "slug": "bach-su-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "porcelain_brown",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "porcelain-brown"
+  ],
+  "demoTemplateId": "porcelain_brown",
+  "assets": [],
+  "paletteHits": 3,
+  "paletteOf": 5,
+  "paletteHitColors": [
+   "#8d6f32",
+   "#fcfbf8",
+   "#c0a45c"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 0,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PorcelainRed",
+  "name": "Bạch Sứ - Đỏ",
+  "group": "elegant",
+  "slug": "bach-su-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "porcelain_red",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "porcelain-red"
+  ],
+  "demoTemplateId": "porcelain_red",
+  "assets": [],
+  "paletteHits": 3,
+  "paletteOf": 5,
+  "paletteHitColors": [
+   "#b03235",
+   "#af3e42",
+   "#f6f3e7"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 0,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PorcelainV2Green",
+  "name": "Bạch Sứ V2 - Xanh",
+  "group": "traditional",
+  "slug": "bach-su-v2-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "porcelain_v2_green",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "porcelain-v2-green"
+  ],
+  "demoTemplateId": "porcelain_v2_green",
+  "assets": [
+   "/images/themes/porcelain-v2-green/flower.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#bc9b63",
+   "#464f1e",
+   "#fdf9f0",
+   "#fff7eb",
+   "#fefaf0"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PorcelainV2Pink",
+  "name": "Bạch Sứ V2 - Hồng",
+  "group": "romantic",
+  "slug": "bach-su-v2-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "porcelain_v2_pink",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "porcelain-v2-pink"
+  ],
+  "demoTemplateId": "porcelain_v2_pink",
+  "assets": [
+   "/images/themes/porcelain-v2-pink/flower.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#776e38",
+   "#dc8599",
+   "#fdf9f0",
+   "#fff7eb",
+   "#fefaf0"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "PorcelainV2Red",
+  "name": "Bạch Sứ II - Đỏ",
+  "group": "traditional",
+  "slug": "bach-su-v2-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "porcelain_v2_red",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "porcelain-v2-red"
+  ],
+  "demoTemplateId": "porcelain_v2_red",
+  "assets": [
+   "/images/themes/porcelain-v2-red/flower.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#654e2f",
+   "#8f262d",
+   "#fefaf0",
+   "#fdf9f3"
+  ],
+  "ownColors": 11,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "QasrBlue",
+  "name": "Thanh Cung - Lam",
+  "group": "romantic",
+  "slug": "thanhcung-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "qasr_blue",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "qasr-blue"
+  ],
+  "demoTemplateId": "qasr_blue",
+  "assets": [
+   "/images/themes/qasr-blue/house2-decoration.webp",
+   "/images/themes/qasr-blue/archframe1-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#5e7e9b",
+   "#72614b",
+   "#f8f3e7"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "2"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "QasrGold",
+  "name": "Thanh Cung - Vàng",
+  "group": "romantic",
+  "slug": "thanhcung-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "qasr_gold",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "qasr-gold"
+  ],
+  "demoTemplateId": "qasr_gold",
+  "assets": [
+   "/images/themes/qasr-gold/bush2.webp",
+   "/images/themes/qasr-gold/bush1.webp",
+   "/images/themes/qasr-gold/bush5.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#544e27",
+   "#f9f1e6"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "QasrGreen",
+  "name": "Thanh Cung - Xanh",
+  "group": "romantic",
+  "slug": "thanhcung-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "qasr_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "qasr-green"
+  ],
+  "demoTemplateId": "qasr_green",
+  "assets": [
+   "/images/themes/qasr-green/flower-top.webp",
+   "/images/themes/qasr-green/flower-bottom.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#708465",
+   "#fbf8f3"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "QasrPink",
+  "name": "Thanh Cung - Hồng",
+  "group": "romantic",
+  "slug": "thanhcung-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "qasr_pink",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "qasr-pink"
+  ],
+  "demoTemplateId": "qasr_pink",
+  "assets": [
+   "/images/themes/qasr-pink/envelope-background.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#4b7aa0",
+   "#c88254",
+   "#fdf9f0"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RivieraBlue",
+  "name": "Riviera - Lam",
+  "group": "romantic",
+  "slug": "riviera-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "riviera_blue",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "riviera-blue"
+  ],
+  "demoTemplateId": "riviera_blue",
+  "assets": [
+   "/images/themes/riviera-blue/envelope-scene.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 11,
+  "paletteHitColors": [
+   "#005885",
+   "#fdfbf5",
+   "#ffffff",
+   "#000000"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "16"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RoyalBlue",
+  "name": "Hoàng Kim - Lam",
+  "group": "traditional",
+  "slug": "hoang-kim-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "royal_blue",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "royal-blue"
+  ],
+  "demoTemplateId": "royal_blue",
+  "assets": [
+   "/images/themes/royal-blue/flower.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#e1bc7c",
+   "#00112e",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "sparkles",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RoyalGreen",
+  "name": "Hoàng Kim - Xanh",
+  "group": "traditional",
+  "slug": "hoang-kim-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "royal_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "royal-green"
+  ],
+  "demoTemplateId": "royal_green",
+  "assets": [
+   "/images/themes/royal-green/flower.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#e1bc7c",
+   "#001a08",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "sparkles",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RoyalRed",
+  "name": "Hoàng Kim - Đỏ",
+  "group": "traditional",
+  "slug": "hoang-kim-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "royal_red",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "royal-red"
+  ],
+  "demoTemplateId": "royal_red",
+  "assets": [
+   "/images/themes/royal-red/flower.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#e1bc7c",
+   "#3e0001",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "sparkles",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RoyalV2Green",
+  "name": "Hoàng Kim II - Xanh",
+  "group": "traditional",
+  "slug": "hoang-kim-ii-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "royal_v2_green",
+  "map": "confirmed",
+  "variantGroup": "U",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "royal-v2-green"
+  ],
+  "demoTemplateId": "royal_v2_green",
+  "assets": [
+   "/images/themes/royal-v2-green/flower1-decoration.webp",
+   "/images/themes/royal-v2-green/flower2-decoration.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#874f22",
+   "#e5e4d0",
+   "#10261c",
+   "#ffffff"
+  ],
+  "ownColors": 13,
+  "features": {
+   "particle": "sparkles",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 2,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "6"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RoyalV2Purple",
+  "name": "Hoàng Kim II - Tím",
+  "group": "traditional",
+  "slug": "hoang-kim-ii-tim",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "royal_v2_purple",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "royal-v2-purple"
+  ],
+  "demoTemplateId": "royal_v2_purple",
+  "assets": [
+   "/images/themes/royal-v2-purple/flower-decoration.webp",
+   "/images/themes/royal-v2-purple/flower2-decoration.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#874f22",
+   "#b1804c",
+   "#ffffff",
+   "#190c1f"
+  ],
+  "ownColors": 10,
+  "features": {
+   "particle": "sparkles",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "9"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "RoyalV2Red",
+  "name": "Hoàng Kim II - Đỏ",
+  "group": "traditional",
+  "slug": "hoang-kim-ii-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "royal_v2_red",
+  "map": "confirmed",
+  "variantGroup": "U",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "royal-v2-red"
+  ],
+  "demoTemplateId": "royal_v2_red",
+  "assets": [
+   "/images/themes/royal-v2-red/flower1-decoration.webp",
+   "/images/themes/royal-v2-red/flower2-decoration.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#874f22",
+   "#e5e4d0",
+   "#3e0001",
+   "#ffffff"
+  ],
+  "ownColors": 13,
+  "features": {
+   "particle": "sparkles",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 2,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "6"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SanMiguelYellow",
+  "name": "San Miguel - Vàng",
+  "group": "romantic",
+  "slug": "san-miguel-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "san_miguel_yellow",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "san-miguel-yellow"
+  ],
+  "demoTemplateId": "san_miguel_yellow",
+  "assets": [
+   "/images/themes/san-miguel-yellow/city-envelope.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#426f38",
+   "#174a27",
+   "#fefbf4",
+   "#ffffff",
+   "#000d29"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "14"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SantoriniBlue",
+  "name": "Santorini - Lam",
+  "group": "romantic",
+  "slug": "santorini-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "santorini_blue",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "santorini-blue"
+  ],
+  "demoTemplateId": "santorini_blue",
+  "assets": [
+   "/images/themes/santorini-blue/cover-scene.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 11,
+  "paletteHitColors": [
+   "#2d588c",
+   "#fefbf4",
+   "#ffffff",
+   "#000000"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "13"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SarayaGold",
+  "name": "Kim Điện - Vàng",
+  "group": "romantic",
+  "slug": "kim-dien-vang",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "saraya_gold",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "saraya-gold"
+  ],
+  "demoTemplateId": "saraya_gold",
+  "assets": [
+   "/images/themes/saraya-gold/flower2-top.webp",
+   "/images/themes/saraya-gold/flower-bottom.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#9e753c",
+   "#f9f1e6",
+   "#6d512a"
+  ],
+  "ownColors": 6,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 3,
+   "fly": 3,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "8"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SavannaOrange",
+  "name": "Thảo Nguyên - Cam",
+  "group": "nature",
+  "slug": "thao-nguyen-cam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "savanna_orange",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "savanna-orange"
+  ],
+  "demoTemplateId": "savanna_orange",
+  "assets": [
+   "/images/themes/savanna-orange/savanna-texture.webp",
+   "/images/themes/savanna-orange/pattern2-decoration.webp",
+   "/images/themes/savanna-orange/tree4-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#822911",
+   "#1e1e1e",
+   "#f9e8d2"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 3,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "6"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SilkFloraBrown",
+  "name": "Hoa Lụa - Nâu",
+  "group": "romantic",
+  "slug": "hoa-lua-nau",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "silk_flora_brown",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "silkflora-brown"
+  ],
+  "demoTemplateId": "silk_flora_brown",
+  "assets": [
+   "/images/themes/silkflora-brown/top-flower.webp",
+   "/images/themes/silkflora-brown/bottom.webp"
+  ],
+  "paletteHits": 2,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#996247",
+   "#faf3e8"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "petals",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "—"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SilkRibbonDarkRed",
+  "name": "Tơ Duyên - Đỏ Đậm",
+  "group": "romantic",
+  "slug": "to-duyen-do-dam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "silk_ribbon_darkred",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "silk-ribbon-darkred"
+  ],
+  "demoTemplateId": "silk_ribbon_darkred",
+  "assets": [
+   "/images/themes/silk-ribbon-darkred/flower-decoration.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#931434",
+   "#ffffff",
+   "#913b51",
+   "#f3dfc3",
+   "#460011"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "13"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SilkRibbonGreen",
+  "name": "Tơ Duyên - Xanh",
+  "group": "romantic",
+  "slug": "to-duyen-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "silk_ribbon_green",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "silk-ribbon-green"
+  ],
+  "demoTemplateId": "silk_ribbon_green",
+  "assets": [
+   "/images/themes/silk-ribbon-green/flower-decoration.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#5e813c",
+   "#ffffff",
+   "#d1db9c",
+   "#f3dfc3",
+   "#1a3500"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "13"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SilkRibbonPink",
+  "name": "Tơ Duyên - Hồng",
+  "group": "romantic",
+  "slug": "to-duyen-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "silk_ribbon_pink",
+  "map": "confirmed",
+  "variantGroup": "S1",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "silk-ribbon-pink"
+  ],
+  "demoTemplateId": "silk_ribbon_pink",
+  "assets": [
+   "/images/themes/silk-ribbon-pink/flower-decoration.webp"
+  ],
+  "paletteHits": 5,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#e66474",
+   "#ffffff",
+   "#dda9b8",
+   "#f3dfc3",
+   "#842e35"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "13"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SongHyV2Red",
+  "name": "Song Hỷ V2 - Đỏ",
+  "group": "traditional",
+  "slug": "song-hy-v2-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "song_hy_v2_red",
+  "map": "confirmed",
+  "variantGroup": "B",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "song-hy-v2-red"
+  ],
+  "demoTemplateId": "song_hy_v2_red",
+  "assets": [
+   "/images/themes/song-hy-v2-red/double-happiness-light.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 6,
+  "paletteHitColors": [
+   "#fdcb9c",
+   "#ffe8a4",
+   "#8c0000",
+   "#fff9e6"
+  ],
+  "ownColors": 12,
+  "features": {
+   "particle": "happiness",
+   "seal": "image",
+   "images": 2,
+   "fly": 2,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "2"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "dragon-fly-forward",
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-flower-bloom",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SpringGardenBlue",
+  "name": "Vườn Xuân - Lam",
+  "group": "nature",
+  "slug": "vuon-xuan-lam",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "spring_garden_blue",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "vuon%20xuan%20blue"
+  ],
+  "demoTemplateId": "spring_garden_blue",
+  "assets": [
+   "/images/themes/vuon%20xuan%20blue/button.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#3a5666",
+   "#486c7d",
+   "#a4c4d4",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 1,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "1"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SpringGardenGreen",
+  "name": "Vườn Xuân - Xanh",
+  "group": "nature",
+  "slug": "vuon-xuan-xanh",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [],
+  "id": "spring_garden_green",
+  "map": "confirmed",
+  "variantGroup": "S0",
+  "verdict": "confirmed",
+  "themeFolders": [
+   "nature"
+  ],
+  "demoTemplateId": "spring_garden_green",
+  "assets": [
+   "/images/themes/nature/flower_top.webp",
+   "/images/themes/nature/flower_paralax.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 8,
+  "paletteHitColors": [
+   "#697a62",
+   "#5d6a57",
+   "#bdcdc1",
+   "#ffffff"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "1"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SpringGardenRed",
+  "name": "Vườn Xuân - Đỏ",
+  "group": "nature",
+  "slug": "vuon-xuan-do",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "spring_garden_red",
+  "map": "probable",
+  "variantGroup": "S0",
+  "verdict": "probable",
+  "themeFolders": [
+   "vuon%20xuan%20red"
+  ],
+  "demoTemplateId": "spring_garden_red",
+  "assets": [
+   "/images/themes/vuon%20xuan%20red/top%20right.webp",
+   "/images/themes/vuon%20xuan%20red/button%20left.webp"
+  ],
+  "paletteHits": 4,
+  "paletteOf": 10,
+  "paletteHitColors": [
+   "#b54b51",
+   "#d25f65",
+   "#f5c4c8",
+   "#ffffff"
+  ],
+  "ownColors": 9,
+  "features": {
+   "particle": "leaves",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 0,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "4"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "SunflowerYellow",
+  "name": "Hoa Hướng Dương",
+  "group": "nature",
+  "slug": "hoa-huong-duong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "sunflower_yellow",
+  "map": "probable",
+  "variantGroup": "W",
+  "verdict": "probable",
+  "themeFolders": [
+   "sunflower"
+  ],
+  "demoTemplateId": "sunflower_yellow",
+  "assets": [
+   "/images/themes/sunflower/flower5.webp"
+  ],
+  "paletteHits": 6,
+  "paletteOf": 7,
+  "paletteHitColors": [
+   "#dc8203",
+   "#71702a",
+   "#e3a81c",
+   "#f5e3a8",
+   "#7c8b5e",
+   "#fefbf4"
+  ],
+  "ownColors": 8,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 2,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "0"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "fade-in",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ },
+ {
+  "key": "WildflowerPink",
+  "name": "Hoa Dại - Hồng",
+  "group": "romantic",
+  "slug": "hoa-dai-hong",
+  "evidence": "gallery-name-match",
+  "status": "OK",
+  "notes": [
+   "mapping probable ở Giai đoạn 2, nay xác minh bằng templateId do trang demo khai"
+  ],
+  "id": "hoa_dai_pink",
+  "map": "probable",
+  "variantGroup": "W",
+  "verdict": "probable",
+  "themeFolders": [
+   "hoa-dai-pink"
+  ],
+  "demoTemplateId": "hoa_dai_pink",
+  "assets": [
+   "/images/themes/hoa-dai-pink/flower3-decoration.webp"
+  ],
+  "paletteHits": 3,
+  "paletteOf": 9,
+  "paletteHitColors": [
+   "#b75873",
+   "#567c22",
+   "#ffffff"
+  ],
+  "ownColors": 7,
+  "features": {
+   "particle": "flowers",
+   "seal": "heart",
+   "images": 2,
+   "fly": 0,
+   "sway": 2,
+   "float": 0,
+   "above": 0,
+   "autoFit": false,
+   "nameFill": false,
+   "glass": false,
+   "cardBackdrop": false,
+   "blend": false,
+   "parallaxHook": "27"
+  },
+  "demo": "ok-opened",
+  "coreAnimations": [
+   "envelope-away",
+   "particle-burst",
+   "seal-break",
+   "seal-ring"
+  ]
+ }
+]

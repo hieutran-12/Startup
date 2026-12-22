@@ -5,17 +5,22 @@ import { loadSheet, retheme } from '../cards/theme';
 import { type TemplateData, useX } from './Fill';
 import { TemplateFrame } from './TemplateFrame';
 import { MotionLayer } from './Motion';
+import { OpeningLayer } from '../opening/OpeningLayer';
+import { hasOpening, openings } from '../opening/Registry';
+import type { OpeningConfig } from '../opening/types';
 import type { CardData } from '../cards/kit';
 import { useEffect, useState } from 'react';
 type Loaded = { key: string; kind: 'wedding'; mod: DesignModule } | { key: string; kind: 'card'; mod: CardModule };
 type DesignTexts = { texts: Record<string, string>; labels: Record<string, string> };
-function Render({ mod, data, motion }: { mod: DesignModule; data: TemplateData | null; motion: boolean }) {
+function Render({ mod, data, motion, opening }: { mod: DesignModule; data: TemplateData | null; motion: boolean; opening: OpeningConfig | null }) {
   const x = useX(data, mod.meta);
   const Design = mod.default;
   return (
     <>
       <Design x={x} />
-      {motion && mod.motion && !data?.edit && <MotionLayer motion={mod.motion} data={data} />}
+      {/* Mẫu đã có Opening Engine (bìa ChungDoi nguyên bản) thì bỏ `intro` cũ (SealIntro, bản gần đúng viết tay) để không bị hai màn bìa; `reveal` giữ nguyên. Mã cũ không bị xoá: bỏ mẫu khỏi opening/Registry.ts là quay lại intro cũ. */}
+      {motion && mod.motion && !data?.edit && <MotionLayer motion={opening ? { ...mod.motion, intro: undefined } : mod.motion} data={data} />}
+      {motion && opening && !data?.edit && <OpeningLayer config={opening} data={data} />}
     </>
   );
 }
@@ -78,7 +83,20 @@ export function TemplateView({
       alive = false;
     };
   }, [templateKey]);
-  const current = loaded && loaded.key === templateKey ? loaded : null;
+  const [opening, setOpening] = useState<{ key: string; config: OpeningConfig | null } | null>(null);
+  const wantOpening = motion && hasOpening(templateKey);
+  useEffect(() => {
+    if (!wantOpening) return;
+    let alive = true;
+    openings[templateKey]()
+      .then((m) => alive && setOpening({ key: templateKey, config: m.default }))
+      .catch(() => alive && setOpening({ key: templateKey, config: null }));
+    return () => {
+      alive = false;
+    };
+  }, [templateKey, wantOpening]);
+  const cover = wantOpening && opening?.key === templateKey ? opening.config : null;
+  const current = loaded && loaded.key === templateKey && (!wantOpening || opening?.key === templateKey) ? loaded : null;
   const hue = current?.kind === 'card' && data && 'product' in data ? data.hue : null;
   const theme = useTheme(current?.kind === 'card' ? current.mod.meta.css : null, hue);
   if (!current) return null;
@@ -88,7 +106,7 @@ export function TemplateView({
     const Design = current.mod.default;
     content = <Design data={data && 'product' in data ? data : null} />;
   } else {
-    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} motion={motion} />;
+    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} motion={motion} opening={cover} />;
   }
   return (
     <TemplateFrame key={templateKey} css={css} bodyClass={bodyClass} title={title} onReady={onReady} themeCSS={theme.css} ready={theme.ready}>

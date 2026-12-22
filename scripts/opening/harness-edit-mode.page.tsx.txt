@@ -1,0 +1,29 @@
+'use client';
+// TẠM THỜI — chỉ để kiểm thử edit mode của Opening Engine; sẽ bị xoá sau kiểm thử, không commit.
+import { InvitationRender, type PublicInvitationDTO } from '@/app/invitation/InvitationView';
+import { TemplateView } from '@/app/templates/kit/TemplateView';
+import type { TemplateData } from '@/app/templates/kit/Fill';
+import { useEffect, useState } from 'react';
+const dto = (key: string): PublicInvitationDTO => ({
+  product: 'wedding', slug: 't-' + key, templateKey: key, side: null,
+  content: { couple: { groom: { fullName: 'Hoàng Nam', displayName: 'Hoàng Nam' }, bride: { fullName: 'Thảo Vy', displayName: 'Thảo Vy' } }, celebrant: {}, card: {}, style: { hue: null }, schedule: [], dressColors: [], texts: {}, showCountdown: false },
+  events: [{ ID: 'e1', eventType: 'reception', hostSide: 'groom', eventName: 'Tiệc cưới', eventDate: '2027-03-14', startTime: '18:00:00', venueName: 'Nhà hàng Hoa Sen', address: 'Hà Nội', mapsURL: null, displayName: 'Tiệc cưới', lunarDate: null }],
+  coverMediaID: null, groomPhotoMediaID: null, bridePhotoMediaID: null, musicMediaID: null, gallery: [], mediaByID: {}, publishedAt: null, watermark: false,
+});
+const person = { full: 'Hoàng Nam', short: 'Hoàng Nam', father: '', mother: '', fatherDeceased: false, motherDeceased: false, home: '', order: null };
+const ev = { name: 'Tiệc cưới', date: '2027-03-14', time: '18:00', venue: '', address: '', mapsURL: '', lunar: null };
+const data = (edit: boolean): TemplateData => ({ groom: person, bride: { ...person, full: 'Thảo Vy', short: 'Thảo Vy' }, ceremonies: [], banquet: ev, cover: '', groomPhoto: '', bridePhoto: '', photos: [], schedule: [], dressColors: [], texts: {}, countdown: false, edit });
+export default function Harness() {
+  const [q, setQ] = useState<URLSearchParams | null>(null);
+  useEffect(() => setQ(new URLSearchParams(window.location.search)), []);
+  if (!q) return null;
+  const key = q.get('key') ?? 'BohoFloralGreen';
+  const mode = q.get('mode');
+  // edit: đúng cấu hình màn chỉnh sửa thật (InvitationRender + onPick + contained, không truyền motion)
+  if (mode === 'edit') return <div style={{ position: 'fixed', inset: 0 }}><InvitationRender inv={dto(key)} watermark={false} contained onPick={(t) => ((window as unknown as { __picked: string[] }).__picked = [...((window as unknown as { __picked?: string[] }).__picked ?? []), t])} /></div>;
+  // editflag: ép motion=true NHƯNG data.edit=true để kiểm lớp chặn thứ hai/ba
+  if (mode === 'editflag') return <div style={{ position: 'fixed', inset: 0 }}><TemplateView templateKey={key} data={data(true)} title="t" motion /></div>;
+  // contained: khung xem trước thu nhỏ (không motion)
+  if (mode === 'contained') return <div style={{ position: 'fixed', inset: 0 }}><InvitationRender inv={dto(key)} watermark={false} contained /></div>;
+  return null;
+}
