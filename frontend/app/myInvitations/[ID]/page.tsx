@@ -515,7 +515,7 @@ function CardSection({ invitation, ETag, onChanged, report, product }: SectionPr
         <TextInput data-field="card:recipient" label={product.recipientLabel} description={locked ? lockedNote : 'Bắt Buộc Khi Đăng Thiệp'} placeholder={product.recipientPlaceholder} disabled={locked} maxLength={100} value={value.recipient ?? ''} error={errors.recipient} onChange={(e) => set({ recipient: e.currentTarget.value })} />
       </SimpleGrid>
       {product.couple && (
-        <DateInput data-field="card:togetherSince" label="Ngày Bắt Đầu Bên Nhau" description="Thiệp Sẽ Đếm Số Ngày Hai Bạn Đã Bên Nhau" locale="vi" valueFormat="DD/MM/YYYY" placeholder="Chọn Ngày" clearable maxDate={new Date()} value={ISOToDate(value.togetherSince ?? '')} onChange={(d) => set({ togetherSince: d ? dayjs(d).format('YYYY-MM-DD') : null })} />
+        <DateInput data-field="card:togetherSince" label="Ngày Bắt Đầu Bên Nhau" description="Thiệp Sẽ Đếm Số Ngày Hai Bạn Đã Bên Nhau" locale="vi" valueFormat="DD/MM/YYYY" dateParser={parseDay} placeholder="Chọn Ngày" clearable maxDate={new Date()} value={ISOToDate(value.togetherSince ?? '')} onChange={(d) => set({ togetherSince: d ? dayjs(d).format('YYYY-MM-DD') : null })} />
       )}
       <Textarea data-field="card:message" label="Lời Nhắn" description="Bắt Buộc Khi Đăng Thiệp · Để Trống 1 Dòng Để Tách Đoạn" placeholder={product.messagePlaceholder} autosize minRows={6} maxLength={3000} value={value.message ?? ''} error={errors.message} onChange={(e) => set({ message: e.currentTarget.value })} />
       <SaveBar state={saver} dirty={JSON.stringify(current) !== JSON.stringify(normalizeCard(saved))} valid={noErrors(...Object.values(errors))} label="Lưu Lời Nhắn" onSave={() => void saver.save({ content: { card: current } })} />
@@ -608,6 +608,13 @@ const eventTypeLabel = Object.fromEntries(eventTypeOptions.map((o) => [o.value, 
 const hostSideLabel = Object.fromEntries(hostSideOptions.map((o) => [o.value, o.label])) as Record<HostSide, string>;
 const formatDate = (ISO: string | null) => (ISO ? ISO.split('-').reverse().join('/') : null);
 const orNull = (value: string) => value.trim() || null;
+const parseDay = (text: string): string | null => {
+  const [, d, m, y] = /^(\d{1,2})[/.\-\s]+(\d{1,2})[/.\-\s]+(\d{4})$/.exec(text.trim()) ?? /^(\d{2})(\d{2})(\d{4})$/.exec(text.trim()) ?? [];
+  if (!y) return null;
+  const ISO = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  const date = dayjs(ISO);
+  return date.isValid() && date.format('YYYY-MM-DD') === ISO ? ISO : null;
+};
 const ISOToDate = (ISO: string): Date | null => {
   if (!ISO) return null;
   const [y = 0, m = 1, d = 1] = ISO.split('-').map(Number);
@@ -806,7 +813,7 @@ function EventForm({ invitationID, ETag, product, initial, onCancel, onSaved }: 
             />
           </Stack>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
-            <DateInput data-field="event:date" label="Ngày" description="Bắt Buộc Khi Đăng Thiệp" locale="vi" valueFormat="DD/MM/YYYY" placeholder="Chọn Ngày" clearable minDate={dayjs().startOf('day').toDate()} value={ISOToDate(eventDate)} error={errors.eventDate} onChange={(d) => setEventDate(d ? dayjs(d).format('YYYY-MM-DD') : '')} />
+            <DateInput data-field="event:date" label="Ngày" description="Bắt Buộc Khi Đăng Thiệp" locale="vi" valueFormat="DD/MM/YYYY" dateParser={parseDay} placeholder="Chọn Ngày" clearable minDate={dayjs().startOf('day').toDate()} value={ISOToDate(eventDate)} error={errors.eventDate} onChange={(d) => setEventDate(d ? dayjs(d).format('YYYY-MM-DD') : '')} />
             <TimePicker data-field="event:time" label="Giờ Bắt Đầu" description="Bắt Buộc Khi Đăng Thiệp" format="24h" withDropdown clearable minutesStep={5} value={startTime} error={errors.startTime} onChange={setStartTime} />
           </SimpleGrid>
           <Stack gap="md" data-field="event:address">
@@ -1202,7 +1209,7 @@ function LivePreview({ invitationID, version, draft, onPick, active, missing }: 
 }
 type Kind = 'couple' | 'celebrant' | 'card' | 'events' | 'media' | 'schedule' | 'dress' | 'texts';
 type Spot = { kind: Kind; target: string; nonce: number };
-type Missing = { target: string; label: string };
+type Required = { target: string; label: string; filled: boolean };
 function kindOf(target: string): Kind {
   const head = target.split(':')[0];
   if (head === 'person') return 'couple';
@@ -1230,11 +1237,11 @@ function titleOf(target: string, product: Product, events: EventDTO[]) {
   if (head === 'countdown') return 'Đếm Ngược';
   return 'Lời Trên Thiệp';
 }
-function missingOf(product: Product, invitation: InvitationDTO, events: EventDTO[]): Missing[] {
+function requiredOf(product: Product, invitation: InvitationDTO, events: EventDTO[]): Required[] {
   const { couple, celebrant, card } = invitation.content;
-  const list: Missing[] = [];
+  const list: Required[] = [];
   const need = (value: string | null | undefined, target: string, label: string) => {
-    if (!value?.trim()) list.push({ target, label });
+    list.push({ target, label, filled: !!value?.trim() });
   };
   if (product.key === 'wedding') {
     need(couple.groom.fullName, 'person:groom:fullName', 'Họ Tên Chú Rể');
@@ -1246,7 +1253,7 @@ function missingOf(product: Product, invitation: InvitationDTO, events: EventDTO
     need(card.recipient, 'card:recipient', product.recipientLabel);
     need(card.message, 'card:message', 'Lời Nhắn');
   }
-  if (product.audience === 'guests' && !events.length) list.push({ target: 'event:new:date', label: product.key === 'wedding' ? 'Ít Nhất Một Sự Kiện' : 'Ít Nhất Một Bữa Tiệc' });
+  if (product.audience === 'guests' && !events.length) list.push({ target: 'event:new:date', label: product.key === 'wedding' ? 'Ít Nhất Một Sự Kiện' : 'Ít Nhất Một Bữa Tiệc', filled: false });
   for (const ev of events) {
     need(ev.eventDate, `event:${ev.ID}:date`, `${ev.displayName}: Ngày`);
     need(ev.startTime, `event:${ev.ID}:time`, `${ev.displayName}: Giờ Bắt Đầu`);
@@ -1294,28 +1301,42 @@ function InfoCard({ icon, color, title, children }: { icon: ReactNode; color: st
     </Card>
   );
 }
-function Checklist({ missing }: { missing: Missing[] }) {
+function Checklist({ required, onPick }: { required: Required[]; onPick: (target: string) => void }) {
+  const missing = required.filter((item) => !item.filled);
+  const filled = required.filter((item) => item.filled);
+  const buttons = (items: Required[], variant: 'light' | 'outline') => (
+    <Group gap={6} mt={4}>
+      {items.map((item) => (
+        <Button key={item.target} size="xs" variant={variant} color="red" radius="xl" onClick={() => onPick(item.target)}>
+          {item.label}
+        </Button>
+      ))}
+    </Group>
+  );
   if (!missing.length) {
     return (
       <InfoCard icon={<IconCheck size={20} />} color="green" title="Đã Đủ Thông Tin Để Đăng">
         <Text fz="sm" c="dimmed">
-          Bạn Vẫn Có Thể Chạm Vào Thiệp Để Chỉnh Thêm Bất Cứ Lúc Nào
+          Bạn Vẫn Có Thể Chạm Vào Thiệp Hoặc Bấm Vào Từng Mục Dưới Đây Để Sửa Lại
         </Text>
+        {buttons(filled, 'outline')}
       </InfoCard>
     );
   }
   return (
     <InfoCard icon={<IconAlertTriangle size={20} />} color="red" title={`Còn Thiếu ${missing.length} Mục Trước Khi Đăng`}>
       <Text fz="sm" c="dimmed">
-        Chạm Vào Các Chỗ Viền Đỏ Trên Thiệp Để Điền
+        Bấm Vào Từng Mục Dưới Đây Để Điền
       </Text>
-      <Group gap={6} mt={4}>
-        {missing.map((item) => (
-          <Badge key={item.target} size="lg" variant="light" color="red" radius="xl">
-            {item.label}
-          </Badge>
-        ))}
-      </Group>
+      {buttons(missing, 'light')}
+      {filled.length > 0 && (
+        <>
+          <Text fz="sm" c="dimmed" mt="xs">
+            Đã Điền, Bấm Để Sửa Lại
+          </Text>
+          {buttons(filled, 'outline')}
+        </>
+      )}
     </InfoCard>
   );
 }
@@ -1389,7 +1410,8 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
       setBusy(false);
     }
   };
-  const missing = eventsCall.data ? missingOf(product, invitation, eventsCall.data) : null;
+  const required = eventsCall.data ? requiredOf(product, invitation, eventsCall.data) : null;
+  const missing = required?.filter((item) => !item.filled) ?? null;
   const events = eventsCall.data ?? [];
   const mainEvent = [...events].reverse().find((ev) => ev.eventType === 'reception') ?? events[events.length - 1];
   const dateSpot = eventsCall.data ? `event:${mainEvent?.ID ?? 'new'}:date` : null;
@@ -1417,7 +1439,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
       return;
     }
     if (missing?.length) {
-      await confirm({ title: 'Thiệp Còn Thiếu Thông Tin', message: `Còn ${missing.length} Chỗ Bắt Buộc Chưa Điền. Hãy Chạm Vào Các Chỗ Viền Đỏ Trên Thiệp Để Điền Rồi Đăng Lại Nhé`, confirmLabel: 'Đã Hiểu', notice: true });
+      await confirm({ title: 'Thiệp Còn Thiếu Thông Tin', message: `Còn ${missing.length} Chỗ Bắt Buộc Chưa Điền. Hãy Bấm Vào Từng Mục Trong Danh Sách Còn Thiếu Để Điền Rồi Đăng Lại Nhé`, confirmLabel: 'Đã Hiểu', notice: true });
       return;
     }
     if (!unlocked && !(await confirm({ title: `Đăng Thiệp Với ${cost} V?`, message: `Đăng Thiệp Này Sẽ Dùng ${cost} V, Chỉ Trừ Một Lần. Gỡ Đăng & Đăng Lại Sau Này Không Tốn Thêm\n\nSau Khi Đăng, ${lockText} Sẽ Được Khóa, Không Đổi Được Nữa. Hãy Kiểm Tra Kỹ Trước Khi Tiếp Tục\n\n${retentionNote}`, confirmLabel: `Đăng Thiệp · ${cost} V` }))) return;
@@ -1507,7 +1529,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
                 ))}
               </Group>
             </InfoCard>
-            {missing && <Checklist missing={missing} />}
+            {required && <Checklist required={required} onPick={(target) => void openSpot(target)} />}
             {published && <SharePanel slug={invitation.slug} product={product} />}
             {unlocked && <ViewsPanel invitationID={invitation.ID} single={product.audience === 'single'} />}
             <GeneralSection {...shared} product={product} />
