@@ -135,6 +135,24 @@
   --cdSurfaceSolid: #fdf5f0;
   --cdTintRGB: 255, 251, 249;
 }
+:root[data-product="birthdayWish"] {
+  --cdBackdrop: url("/media/backgroundBirthdayWish.webp") right top / cover no-repeat;
+  --cdBlush: #fbe9ed;
+  --cdBlushRGB: 251, 233, 237;
+  --cdInk: #43203a;
+  --cdInkRGB: 67, 32, 58;
+  --cdInkSoft: #623b57;
+  --cdMuted: #6b4560;
+  --cdRose: #b03f66;
+  --cdRoseRGB: 176, 63, 102;
+  --cdWine: #7a2f58;
+  --cdWineRGB: 122, 47, 88;
+  --cdOnWine: #ffe6ef;
+  --cdHeroFallback: #b03f66;
+  --cdSurfaceRGB: 253, 244, 245;
+  --cdSurfaceSolid: #fcf1f3;
+  --cdTintRGB: 255, 251, 251;
+}
 :root[data-product="teachersDay"] {
   --cdBackdrop: url("/media/backgroundTeachersDay.webp") right top / cover no-repeat;
   --cdBlush: #dfe8f6;

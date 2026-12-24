@@ -64,6 +64,7 @@ class InvitationContent(StrictModel):
   dressColors: list[HexColor] = Field(default_factory=list, max_length=5)
   texts: dict[TextKey, RequiredMultiLine(1000)] = Field(default_factory=dict, max_length=120)
   showCountdown: bool = True
+  photoCaptions: dict[UUID, RequiredSingleLine(120)] = Field(default_factory=dict, max_length=60)
 class InvitationCreate(StrictModel):
   product: Choice(ProductKey)
   templateKey: TemplateKey

@@ -8166,5 +8166,55 @@
       "Dễ thương",
       "Hồng"
     ]
+  },
+  {
+    "key": "BirthdayLove",
+    "product": "birthdayWish",
+    "name": "Birthday Love - Hồng Phấn",
+    "category": "romantic",
+    "description": "Món quà tương tác dành riêng cho người yêu: phong bì dấu sáp giữa hoa hồng cổ điển, câu hỏi tình yêu, trò gom trái tim, album Polaroid, bánh nến, hộp quà & lá thư tình.",
+    "tags": [
+      "Tương tác",
+      "Người yêu",
+      "Hoa hồng",
+      "Hồng phấn",
+      "Tím nhạt"
+    ]
+  },
+  {
+    "key": "BirthdayStarlight",
+    "product": "birthdayWish",
+    "name": "Đêm Sao - Xanh Dạ Quang",
+    "category": "romantic",
+    "description": "Hành trình dưới bầu trời đêm tặng người yêu: chạm mặt trăng, nối chòm sao mang tên người ấy, năm hành tinh giữ năm điều thương, album, mưa sao băng cho điều ước & lá thư.",
+    "tags": [
+      "Tương tác",
+      "Người yêu",
+      "Bầu trời sao"
+    ]
+  },
+  {
+    "key": "BirthdayMother",
+    "product": "birthdayWish",
+    "name": "Vườn Của Mẹ - Xanh Lá Non",
+    "category": "romantic",
+    "description": "Khu vườn nhỏ tặng mẹ với tranh hoa cổ điển: mở bó hồng, tưới năm mầm cây nở thành lời cảm ơn, album gia đình, bánh nến, ba phiếu yêu thương & lá thư của con.",
+    "tags": [
+      "Tương tác",
+      "Tặng mẹ",
+      "Hoa cổ điển"
+    ]
+  },
+  {
+    "key": "BirthdayBestie",
+    "product": "birthdayWish",
+    "name": "Mixtape Tuổi Mới - Đỏ Cà Chua",
+    "category": "modern",
+    "description": "Cuộn băng cũ tặng bạn thân: bấm phát cassette, trả lời bài kiểm tra tình bạn, cào vé trúng thưởng, xem cuộn phim kỷ niệm, giật pháo giấy & đọc lời ghi trong vỏ băng.",
+    "tags": [
+      "Tương tác",
+      "Bạn thân",
+      "Retro"
+    ]
   }
 ]

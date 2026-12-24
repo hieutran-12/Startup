@@ -1,6 +1,8 @@
 import type { ProductKey } from '@/app/products';
 import type { Event, Item } from '../kit/Fill';
 type Celebrant = { full: string; short: string; age: number | null; host: string };
+// Ảnh trong album kèm ID để giữ đúng chú thích khi đổi thứ tự
+export type Shot = { ID: string; src: string; caption: string };
 export type CardData = {
   product: ProductKey;
   celebrant: Celebrant;
@@ -11,6 +13,7 @@ export type CardData = {
   events: Event[];
   cover: string;
   photos: string[];
+  shots: Shot[];
   schedule: Item[];
   dressColors: string[];
   texts: Record<string, string>;
@@ -78,6 +81,7 @@ export function sampleCard(product: ProductKey, patch: Partial<CardData>): CardD
     events: [],
     cover: '',
     photos: [],
+    shots: [],
     schedule: [],
     dressColors: [],
     texts: {},

@@ -76,7 +76,7 @@ export const womanBirthday = (): CardData =>
     dressColors: ['#F2C6C2', '#FFFFFF', '#C9A44C'],
     texts: { DressNote: 'Tông hồng phấn, trắng hoặc ánh vàng nhẹ nhàng' },
   });
-type CardSample = { sender: string; recipient: string; message: string; togetherSince?: string; meetup?: { name?: string; month: number; day: number; time: string; venue: string; address: string } };
+type CardSample = { shots?: string[]; sender: string; recipient: string; message: string; togetherSince?: string; meetup?: { name?: string; month: number; day: number; time: string; venue: string; address: string } };
 const samples: Record<Exclude<ProductKey, 'wedding' | 'birthday'>, CardSample> = {
   christmas: {
     sender: 'Anh Minh',
@@ -110,6 +110,12 @@ const samples: Record<Exclude<ProductKey, 'wedding' | 'birthday'>, CardSample> =
     togetherSince: '2021-02-14',
     meetup: { month: 2, day: 14, time: '19:30', venue: 'La Rose Bistro', address: '5 Lý Tự Trọng, Quận 1, TP. Hồ Chí Minh' },
   },
+  birthdayWish: {
+    sender: 'Anh Minh',
+    recipient: 'Em Linh',
+    message: 'Hôm nay là ngày của em, nên anh muốn viết cho em vài dòng thật chậm.\n\nCảm ơn em vì những bữa cơm muộn, những lần cùng nhau lạc đường & cả những hôm chẳng làm gì mà vẫn vui. Có em, ngày bình thường nào cũng đáng nhớ.\n\nMong tuổi mới này em cứ là em: cười thật nhiều, bớt lo một chút, & nhớ rằng luôn có anh đứng về phía em.',
+    shots: ['Ngày đầu mình gặp nhau', 'Chuyến đi xa đầu tiên', 'Một chiều chẳng cần đi đâu'],
+  },
   teachersDay: {
     sender: 'Tập Thể Lớp 12A1',
     recipient: 'Cô Thu Hà',
@@ -125,6 +131,7 @@ export function sampleFor(product: Exclude<ProductKey, 'wedding' | 'birthday'>):
     recipient: sample.recipient,
     message: sample.message,
     togetherSince: sample.togetherSince ?? null,
+    shots: (sample.shots ?? []).map((caption) => ({ ID: '', src: '', caption })),
     events: meetup ? [sampleEvent({ name: meetup.name ?? 'Lời Hẹn', date: nextDate(meetup.month, meetup.day), time: meetup.time, venue: meetup.venue, address: meetup.address })] : [],
   });
 }

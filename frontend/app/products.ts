@@ -1,4 +1,4 @@
-export type ProductKey = 'wedding' | 'birthday' | 'christmas' | 'lunarNewYear' | 'womensDay' | 'vietnameseWomensDay' | 'valentine' | 'teachersDay';
+export type ProductKey = 'wedding' | 'birthday' | 'christmas' | 'lunarNewYear' | 'womensDay' | 'vietnameseWomensDay' | 'valentine' | 'teachersDay' | 'birthdayWish';
 type Audience = 'guests' | 'single';
 type Step = { title: string; text: string };
 export type Product = {
@@ -22,6 +22,8 @@ export type Product = {
   recipientPlaceholder: string;
   messagePlaceholder: string;
   shareImage: string;
+  messageLabel?: string;
+  photoCaptions?: boolean;
 };
 const cardSteps = (recipient: string): Step[] => [
   { title: 'Chọn Mẫu & Viết Lời Nhắn', text: `Chọn Một Mẫu Ưng Ý, Điền Tên Người Gửi, ${recipient} & Viết Những Điều Muốn Nói` },
@@ -192,6 +194,27 @@ export const products: Product[] = [
     senderPlaceholder: 'Tập Thể Lớp 12A1',
     recipientPlaceholder: 'Cô Thu Hà',
     messagePlaceholder: 'Chúng Em Cảm Ơn Cô Vì Những Năm Tháng Tận Tâm...',
+  },
+  {
+    ...single,
+    key: 'birthdayWish',
+    name: 'Thiệp Chúc Sinh Nhật',
+    short: 'Chúc Sinh Nhật',
+    path: '/birthdayWish',
+    shareImage: '/media/shareBirthdayWish.jpg',
+    couple: false,
+    occasion: 'Sinh Nhật Người Thương',
+    forWhom: 'Tặng Riêng Một Người',
+    title: 'Thiệp Chúc Sinh Nhật',
+    emphasis: 'Như Một Món Quà',
+    lead: 'Mỗi Tấm Thiệp Là Một Hành Trình Nhỏ Để Chạm, Chơi, Xem Lại Kỷ Niệm & Đọc Lá Thư Bạn Viết Cho Người Yêu, Cho Mẹ Hay Cho Bạn Thân',
+    steps: cardSteps('Người Nhận'),
+    points: ['Sáu Đến Bảy Màn Tương Tác Trên Điện Thoại', 'Album Có Chú Thích Từng Ảnh', 'Lá Thư Riêng & Nhạc Nền', 'Câu Hỏi Bí Mật Trước Khi Mở Thiệp'],
+    senderPlaceholder: 'Anh Minh',
+    recipientPlaceholder: 'Em Linh',
+    messagePlaceholder: 'Cảm Ơn Em Đã Đến & Làm Cho Những Ngày Bình Thường Trở Nên Đáng Nhớ...',
+    messageLabel: 'Lá Thư',
+    photoCaptions: true,
   },
 ];
 export const productStorageKey = 'activeProduct';

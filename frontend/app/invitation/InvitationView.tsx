@@ -31,6 +31,7 @@ export type InvitationContentDTO = {
   dressColors: string[];
   texts: Record<string, string>;
   showCountdown: boolean;
+  photoCaptions?: Record<string, string | null>;
 };
 type LunarDTO = { day: number; month: number; year: number; isLeapMonth: boolean; yearName: string };
 type PublicEventDTO = {
@@ -121,6 +122,8 @@ function toCardData(inv: PublicInvitationDTO): CardData {
   const mediaURL = (ID: string | null) => (ID ? (inv.mediaByID[ID]?.URL ?? '') : '');
   const { celebrant, card } = inv.content;
   const full = trim(celebrant.fullName) || trim(celebrant.displayName);
+  // Ảnh bìa đứng đầu album của mẫu có chú thích từng ảnh
+  const shotIDs = inv.coverMediaID ? [inv.coverMediaID, ...inv.gallery] : inv.gallery;
   return {
     product: inv.product,
     celebrant: { full, short: trim(celebrant.displayName) || full, age: celebrant.age ?? null, host: trim(celebrant.hostName) },
@@ -131,6 +134,7 @@ function toCardData(inv: PublicInvitationDTO): CardData {
     events: inv.events.map(toEvent),
     cover: mediaURL(inv.coverMediaID),
     photos: inv.gallery.map(mediaURL).filter(Boolean),
+    shots: shotIDs.map((ID) => ({ ID, src: mediaURL(ID), caption: trim(inv.content.photoCaptions?.[ID]) })).filter((shot) => shot.src),
     schedule: inv.content.schedule,
     dressColors: inv.content.dressColors,
     texts: inv.content.texts,

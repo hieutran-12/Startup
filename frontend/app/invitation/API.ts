@@ -31,6 +31,7 @@ export type ContentPatch = {
   dressColors?: string[];
   texts?: Record<string, string | null>;
   showCountdown?: boolean;
+  photoCaptions?: Record<string, string | null>;
 };
 export type InvitationCreateBody = { product: ProductKey; templateKey: string; title?: string; content?: ContentPatch };
 export type InvitationUpdateBody = {

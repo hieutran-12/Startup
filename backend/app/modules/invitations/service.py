@@ -75,9 +75,9 @@ def defaultTitle(product: Product, content: InvitationContent) -> str:
   groom, bride = personName(content, "groom"), personName(content, "bride")
   return f"{groom} & {bride}"[:120].rstrip() if groom and bride else "Thiệp Cưới Của Tôi"
 def parseContent(product: Product, data: Mapping[str, Any]) -> tuple[InvitationContent | None, list[ErrorDetail]]:
-  texts = data.get("texts")
-  if isinstance(texts, dict):
-    data = {**data, "texts": {k: v for k, v in texts.items() if v is not None}}
+  for name in ("texts", "photoCaptions"):
+    if isinstance(entries := data.get(name), dict):
+      data = {**data, name: {k: v for k, v in entries.items() if v is not None}}
   try:
     content = InvitationContent.model_validate(data)
   except ValidationError as exc:

@@ -517,7 +517,7 @@ function CardSection({ invitation, ETag, onChanged, report, product }: SectionPr
       {product.couple && (
         <DateInput data-field="card:togetherSince" label="Ngày Bắt Đầu Bên Nhau" description="Thiệp Sẽ Đếm Số Ngày Hai Bạn Đã Bên Nhau" locale="vi" valueFormat="DD/MM/YYYY" dateParser={parseDay} placeholder="Chọn Ngày" clearable maxDate={new Date()} value={ISOToDate(value.togetherSince ?? '')} onChange={(d) => set({ togetherSince: d ? dayjs(d).format('YYYY-MM-DD') : null })} />
       )}
-      <Textarea data-field="card:message" label="Lời Nhắn" description="Bắt Buộc Khi Đăng Thiệp · Để Trống 1 Dòng Để Tách Đoạn" placeholder={product.messagePlaceholder} autosize minRows={6} maxLength={3000} value={value.message ?? ''} error={errors.message} onChange={(e) => set({ message: e.currentTarget.value })} />
+      <Textarea data-field="card:message" label={product.messageLabel ?? 'Lời Nhắn'} description="Bắt Buộc Khi Đăng Thiệp · Để Trống 1 Dòng Để Tách Đoạn" placeholder={product.messagePlaceholder} autosize minRows={6} maxLength={3000} value={value.message ?? ''} error={errors.message} onChange={(e) => set({ message: e.currentTarget.value })} />
       <SaveBar state={saver} dirty={JSON.stringify(current) !== JSON.stringify(normalizeCard(saved))} valid={noErrors(...Object.values(errors))} label="Lưu Lời Nhắn" onSave={() => void saver.save({ content: { card: current } })} />
     </Section>
   );
@@ -1091,7 +1091,7 @@ function SortableImage({ media, disabled, onRemove }: { media: MediaDTO; disable
     </div>
   );
 }
-function GallerySection({ invitation, onChanged, media, reloadMedia }: { invitation: InvitationDTO; onChanged: () => Promise<unknown>; media: MediaDTO[]; reloadMedia: () => Promise<unknown> }) {
+function GallerySection({ invitation, onChanged, media, reloadMedia, children }: { invitation: InvitationDTO; onChanged: () => Promise<unknown>; media: MediaDTO[]; reloadMedia: () => Promise<unknown>; children?: ReactNode }) {
   const confirm = useConfirm();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -1150,6 +1150,49 @@ function GallerySection({ invitation, onChanged, media, reloadMedia }: { invitat
           </SimpleGrid>
         </SortableContext>
       </DndContext>
+      {children}
+    </Section>
+  );
+}
+const toCaptionPatch = (photoCaptions: Record<string, string | null>): Draft => ({ photoCaptions });
+function CaptionSection({ invitation, ETag, onChanged, report, media }: SectionProps & { media: MediaDTO[] }) {
+  const saved = invitation.content.photoCaptions ?? {};
+  const [values, setValues] = useState<Record<string, string>>({});
+  const saver = useSaver(invitation, ETag, onChanged);
+  const cover = media.filter((m) => m.ID === invitation.coverMediaID);
+  const photos = [...cover, ...media.filter((m) => m.kind === 'image' && m.ID !== invitation.coverMediaID)];
+  const shown = new Set(photos.map((m) => m.ID));
+  const valueOf = (ID: string) => values[ID] ?? saved[ID] ?? '';
+  // Gửi null để gỡ chú thích trống & chú thích của ảnh đã xóa
+  const current = Object.fromEntries([...photos.map((m) => [m.ID, clean(valueOf(m.ID))] as const), ...Object.keys(saved).filter((ID) => !shown.has(ID)).map((ID) => [ID, null] as const)]);
+  useReport(current, report, toCaptionPatch);
+  const errors = Object.fromEntries(photos.map((m) => [m.ID, lineError(valueOf(m.ID), 120)]));
+  const dirty = photos.some((m) => current[m.ID] !== (saved[m.ID] ?? null));
+  return (
+    <Section title="Chú Thích Ảnh">
+      {photos.length === 0 && (
+        <Text fz="sm" c="dimmed">
+          Tải Ảnh Lên Trước, Rồi Viết Chú Thích Cho Từng Ảnh Ở Đây
+        </Text>
+      )}
+      {photos.map((m, i) => (
+        <Group key={m.ID} data-field={`caption:${m.ID}`} wrap="nowrap" align="flex-end" gap="sm">
+          <img src={m.URL} alt="" style={{ width: 60, height: 60, objectFit: 'cover', borderRadius: 8, flex: 'none' }} />
+          <TextInput
+            style={{ flex: 1 }}
+            label={m.ID === invitation.coverMediaID ? 'Chú Thích Ảnh Bìa' : `Chú Thích Ảnh ${i + 1}`}
+            placeholder="Ví Dụ: Chuyến Đi Xa Đầu Tiên"
+            maxLength={120}
+            value={valueOf(m.ID)}
+            error={errors[m.ID]}
+            onChange={(e) => {
+              const v = e.currentTarget.value;
+              setValues((xs) => ({ ...xs, [m.ID]: v }));
+            }}
+          />
+        </Group>
+      ))}
+      {photos.length > 0 && <SaveBar state={saver} dirty={dirty} valid={noErrors(...Object.values(errors))} label="Lưu Chú Thích" onSave={() => void saver.save({ content: { photoCaptions: current } })} />}
     </Section>
   );
 }
@@ -1207,7 +1250,7 @@ function LivePreview({ invitationID, version, draft, onPick, active, missing }: 
     </Card>
   );
 }
-type Kind = 'couple' | 'celebrant' | 'card' | 'events' | 'media' | 'schedule' | 'dress' | 'texts';
+type Kind = 'couple' | 'celebrant' | 'card' | 'events' | 'media' | 'captions' | 'schedule' | 'dress' | 'texts';
 type Spot = { kind: Kind; target: string; nonce: number };
 type Required = { target: string; label: string; filled: boolean };
 function kindOf(target: string): Kind {
@@ -1215,15 +1258,16 @@ function kindOf(target: string): Kind {
   if (head === 'person') return 'couple';
   if (head === 'celebrant' || head === 'card' || head === 'media' || head === 'schedule' || head === 'dress') return head;
   if (head === 'event') return 'events';
+  if (head === 'caption') return 'captions';
   if (target === 'text:DressNote') return 'dress';
   return 'texts';
 }
-const draftKeys: Record<Kind, (keyof Draft)[]> = { couple: ['couple'], celebrant: ['celebrant'], card: ['card'], events: [], media: [], schedule: ['schedule'], dress: ['dressColors', 'texts'], texts: ['texts', 'showCountdown'] };
+const draftKeys: Record<Kind, (keyof Draft)[]> = { couple: ['couple'], celebrant: ['celebrant'], card: ['card'], events: [], media: ['photoCaptions'], captions: ['photoCaptions'], schedule: ['schedule'], dress: ['dressColors', 'texts'], texts: ['texts', 'showCountdown'] };
 const mediaSlots: Record<string, SlotField> = { Cover: 'coverMediaID', GroomPhoto: 'groomPhotoMediaID', BridePhoto: 'bridePhotoMediaID', Music: 'musicMediaID' };
 const mediaTitles: Record<string, string> = { Cover: 'Ảnh Bìa', GroomPhoto: 'Ảnh Chú Rể', BridePhoto: 'Ảnh Cô Dâu', Music: 'Nhạc Nền' };
 function extrasOf(product: Product): { target: string; label: string }[] {
   const guests = product.audience === 'guests' ? [{ target: 'schedule', label: 'Lịch Trình' }, { target: 'dress:colors', label: 'Màu Trang Phục' }] : [];
-  return [{ target: 'media:Music', label: 'Nhạc Nền' }, { target: 'media', label: 'Album Ảnh' }, ...guests, { target: 'countdown', label: 'Đếm Ngược' }];
+  return [{ target: 'media:Music', label: 'Nhạc Nền' }, { target: 'media', label: 'Album Ảnh' }, ...guests, product.photoCaptions ? { target: 'caption', label: 'Chú Thích Ảnh' } : { target: 'countdown', label: 'Đếm Ngược' }];
 }
 function titleOf(target: string, product: Product, events: EventDTO[]) {
   const [head, part] = target.split(':');
@@ -1232,6 +1276,7 @@ function titleOf(target: string, product: Product, events: EventDTO[]) {
   if (head === 'card') return 'Người Gửi & Lời Nhắn';
   if (head === 'event') return events.find((ev) => ev.ID === part)?.displayName ?? eventCopy(product).add;
   if (head === 'media') return mediaTitles[part] ?? 'Album Ảnh';
+  if (head === 'caption') return 'Chú Thích Ảnh';
   if (head === 'schedule') return 'Lịch Trình';
   if (head === 'dress' || target === 'text:DressNote') return 'Trang Phục';
   if (head === 'countdown') return 'Đếm Ngược';
@@ -1251,7 +1296,7 @@ function requiredOf(product: Product, invitation: InvitationDTO, events: EventDT
   } else {
     need(card.sender, 'card:sender', product.senderLabel);
     need(card.recipient, 'card:recipient', product.recipientLabel);
-    need(card.message, 'card:message', 'Lời Nhắn');
+    need(card.message, 'card:message', product.messageLabel ?? 'Lời Nhắn');
   }
   if (product.audience === 'guests' && !events.length) list.push({ target: 'event:new:date', label: product.key === 'wedding' ? 'Ít Nhất Một Sự Kiện' : 'Ít Nhất Một Bữa Tiệc', filled: false });
   for (const ev of events) {
@@ -1264,7 +1309,7 @@ function requiredOf(product: Product, invitation: InvitationDTO, events: EventDT
 function soloKey(target: string) {
   const [head, part, name] = target.split(':');
   const key = head === 'event' ? `event:${name ?? 'date'}` : head === 'media' ? `media:${mediaSlots[part] ?? 'gallery'}` : target === 'dress' ? 'text:DressNote' : target;
-  return /^[\w:]+$/.test(key) ? key : null;
+  return /^[\w:-]+$/.test(key) ? key : null;
 }
 function soloCSS(key: string) {
   const field = `[data-field="${key}"]`;
@@ -1580,9 +1625,12 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
                 <Stack gap="xl">
                   <MediaSection invitation={invitation} ETag={ETag} onChanged={onChanged} media={media} reloadMedia={mediaCall.reload} />
                   <Divider />
-                  <GallerySection invitation={invitation} onChanged={onChanged} media={media} reloadMedia={mediaCall.reload} />
+                  <GallerySection invitation={invitation} onChanged={onChanged} media={media} reloadMedia={mediaCall.reload}>
+                    {product.photoCaptions && <CaptionSection {...shared} media={media} />}
+                  </GallerySection>
                 </Stack>
               )}
+              {spot.kind === 'captions' && <CaptionSection {...shared} media={media} />}
               {spot.kind === 'schedule' && <ScheduleSection {...shared} product={product} />}
               {spot.kind === 'dress' && <DressCodeSection {...shared} placeholder={meta?.texts.DressNote ?? 'Ví Dụ: Tông Pastel'} />}
               {spot.kind === 'texts' && (meta ? <WordingSection key={invitation.templateKey} {...shared} defaults={meta.texts} labels={meta.labels} linked={meta.linked} onEditDate={dateSpot ? () => void openSpot(dateSpot) : undefined} /> : <Skeleton h={56} radius="md" data-keep />)}

@@ -10,6 +10,7 @@ class ProductKey(StrEnum):
   vietnameseWomensDay = "vietnameseWomensDay"
   valentine = "valentine"
   teachersDay = "teachersDay"
+  birthdayWish = "birthdayWish"
 class Audience(StrEnum):
   guests = "guests"
   single = "single"
@@ -35,8 +36,8 @@ sharedFields = frozenset({"texts", "showCountdown"})
 weddingEvents = frozenset({EventType.engagement, EventType.familyCeremony, EventType.religiousCeremony, EventType.reception, EventType.other})
 cardRequired: tuple[tuple[Path, str], ...] = ((("card", "sender"), "Cần Nhập Tên Người Gửi"), (("card", "recipient"), "Cần Nhập Tên Người Nhận"), (("card", "message"), "Cần Viết Lời Nhắn"))
 cardLocked: tuple[Path, ...] = (("card", "sender"), ("card", "recipient"))
-def card(key: ProductKey, name: str) -> Product:
-  return Product(key=key, name=name, credits=6, audience=Audience.single, fields=sharedFields | {"card", "style"}, required=cardRequired, locked=cardLocked, lockedMessage="Tên Người Gửi & Người Nhận Đã Được Khóa Từ Lần Đăng Thiệp Đầu Tiên", eventTypes=frozenset({EventType.meetup}), needsEvent=False, maxEvents=1, photoSlots=frozenset({"coverMediaID"}))
+def card(key: ProductKey, name: str, extraFields: frozenset[str] = frozenset()) -> Product:
+  return Product(key=key, name=name, credits=6, audience=Audience.single, fields=sharedFields | {"card", "style"} | extraFields, required=cardRequired, locked=cardLocked, lockedMessage="Tên Người Gửi & Người Nhận Đã Được Khóa Từ Lần Đăng Thiệp Đầu Tiên", eventTypes=frozenset({EventType.meetup}), needsEvent=False, maxEvents=1, photoSlots=frozenset({"coverMediaID"}))
 products: dict[ProductKey, Product] = {
   ProductKey.wedding: Product(
     key=ProductKey.wedding,
@@ -72,6 +73,7 @@ products: dict[ProductKey, Product] = {
   ProductKey.vietnameseWomensDay: card(ProductKey.vietnameseWomensDay, "Thiệp 20/10"),
   ProductKey.valentine: card(ProductKey.valentine, "Thiệp Valentine"),
   ProductKey.teachersDay: card(ProductKey.teachersDay, "Thiệp 20/11"),
+  ProductKey.birthdayWish: card(ProductKey.birthdayWish, "Thiệp Chúc Sinh Nhật", frozenset({"photoCaptions"})),
 }
 def productOf(key: str) -> Product:
   return products[ProductKey(key)]
