@@ -746,7 +746,8 @@ function TemplatesTab() {
   const needle = query.trim().toLowerCase();
   const hot = Object.entries(uses).filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1]).map(([key]) => key);
   const all = templatesOf(product);
-  const ordered = orderBy === 'uses' ? [...all].sort((a, b) => (uses[b.key] ?? 0) - (uses[a.key] ?? 0)) : withFeatured(all, { keys: current, hot, hidden: [] });
+  // Xếp theo danh sách đã lưu: bấm ghim không làm mẫu nhảy chỗ, bấm Lưu mới xếp lại
+  const ordered = orderBy === 'uses' ? [...all].sort((a, b) => (uses[b.key] ?? 0) - (uses[a.key] ?? 0)) : withFeatured(all, { keys: loaded.data?.keys ?? [], hot, hidden: [] });
   const entries = ordered.filter((entry) => (orderBy !== 'hidden' || hidden.includes(entry.key)) && (!needle || entry.name.toLowerCase().includes(needle) || entry.key.toLowerCase().includes(needle)));
   const picked = current.filter((key) => templateByKey.get(key)?.product === product);
   const hiddenHere = hidden.filter((key) => templateByKey.get(key)?.product === product).length;

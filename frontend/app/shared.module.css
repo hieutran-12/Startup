@@ -170,7 +170,7 @@
 }
 .card {
   width: 100%; max-width: 520px; text-align: center;
-  padding: 56px 40px 44px; border-radius: 240px 240px 28px 28px;
+  padding: 56px 40px 44px; border-radius: 28px;
   background: linear-gradient(125deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.035) 55%, rgba(255,255,255,.07) 100%);
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(255,255,255,.15);
@@ -202,8 +202,8 @@
 .gateLink { padding: 0; border: 0; background: none; cursor: pointer; text-decoration-line: underline; font-family: var(--cdFontBody); }
 .gateMedia { position: relative; justify-self: center; width: min(100%, 440px); aspect-ratio: 4 / 5; }
 .gateArch, .gateArchSmall { position: absolute; display: block; object-fit: cover; box-shadow: 0 40px 80px -44px rgba(var(--cdInkRGB),.7); }
-.gateArch { inset: 0 0 0 18%; width: 82%; height: 100%; border-radius: 999px 999px 18px 18px / 46% 46% 18px 18px; object-position: 50% 60%; }
-.gateArchSmall { left: 0; bottom: -6%; width: 40%; height: 48%; border-radius: 999px 999px 16px 16px / 46% 46% 16px 16px; object-position: 30% 40%; border: 6px solid var(--cdBlush); }
+.gateArch { inset: 0 0 0 18%; width: 82%; height: 100%; border-radius: 28px; object-position: 50% 60%; }
+.gateArchSmall { left: 0; bottom: -6%; width: 40%; height: 48%; border-radius: 24px; object-position: 30% 40%; border: 6px solid var(--cdBlush); }
 @media (max-width: 960px) {
   .gate { gap: 48px; padding: 72px var(--cdGutter) 96px; }
 }

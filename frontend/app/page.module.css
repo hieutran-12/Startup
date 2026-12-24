@@ -110,7 +110,7 @@
 .stepsMedia { flex: 0 1 420px; min-width: 0; display: flex; justify-content: center; }
 .stepsContent { flex: 1 1 480px; min-width: 0; }
 .stepsContent .sectionTitle { margin-bottom: 28px; }
-.archGate { width: 100%; max-width: 420px; height: 560px; object-position: 50% 30%; border-radius: 210px 210px 18px 18px; }
+.archGate { width: 100%; max-width: 420px; height: 560px; object-position: 50% 30%; border-radius: 28px; }
 .stepList { list-style: none; margin: 0; padding: 0; }
 .step { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 26px 0; border-top: 1px solid var(--cdLine); }
 .step:last-child { border-bottom: 1px solid var(--cdLine); }
@@ -132,11 +132,11 @@
 .featuresMedia { flex: 0 1 440px; min-width: 0; position: relative; height: 600px; }
 .archRoses {
   position: absolute; right: 0; top: 0; width: 76%; height: 480px; object-position: 86% 35%;
-  border-radius: 170px 170px 18px 18px;
+  border-radius: 28px;
 }
 .archLight {
   position: absolute; left: 0; bottom: 0; width: 52%; height: 310px; object-position: 16% 40%;
-  border-radius: 115px 115px 14px 14px; border: 6px solid rgba(255,255,255,.138);
+  border-radius: 24px; border: 6px solid rgba(255,255,255,.138);
   box-shadow: 0 40px 70px -40px rgba(var(--cdInkRGB),.55);
 }
 .secsCTA { position: relative; overflow: hidden; padding: 200px var(--cdGutter); }

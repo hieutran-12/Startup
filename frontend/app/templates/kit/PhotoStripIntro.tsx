@@ -1,6 +1,6 @@
 'use client';
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { TemplateData } from './Fill';
+import { type TemplateData, photoOf } from './Fill';
 
 export type PhotoStrip = { frame: 'gold' | 'silver' | 'wood'; background: string; text: string; names: string; photos: [string, string, string] };
 
@@ -103,8 +103,8 @@ export function PhotoStripIntro({ strip, data, doc }: { strip: PhotoStrip; data:
   const done = phase === 'done';
   const couple = data && [data.groom.short || data.groom.full, data.bride.short || data.bride.full].filter(Boolean).join(' & ');
   const names = couple || strip.names;
-  // Bản demo dùng ảnh gốc; thiệp thật dùng 3 ảnh đầu của cô dâu chú rể, thiếu thì dùng ảnh bìa.
-  const photos = data ? [0, 1, 2].map((i) => data.photos[i] || data.cover) : strip.photos;
+  // Bản demo dùng ảnh gốc; thiệp thật dùng 3 ảnh đầu của cô dâu chú rể, thiếu thì dùng ảnh bìa, chưa có ảnh nào thì dùng ảnh hoa.
+  const photos = data ? [0, 1, 2].map((i) => data.photos[i] || data.cover || photoOf(data, i)) : strip.photos;
   const headline = useFit('OUR WEDDING DAY');
   const namesRef = useFit(names);
   const footer = useFit('Save the date');

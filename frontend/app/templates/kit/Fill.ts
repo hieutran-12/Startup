@@ -1,5 +1,5 @@
 'use client';
-import { type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, createElement, useEffect, useMemo, useRef, useState } from 'react';
+import { type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, Fragment, createElement, useEffect, useMemo, useRef, useState } from 'react';
 type Order = 'eldest' | 'middle' | 'youngest';
 type Lunar = { day: number; month: number; leap: boolean; yearName: string };
 export type Person = { full: string; short: string; father: string; mother: string; fatherDeceased: boolean; motherDeceased: boolean; home: string; order: Order | null };
@@ -65,6 +65,7 @@ function subDate(text: string, sampleISO: string, ISO: string) {
       if (num === undefined || weekday(at ?? 0)) return m;
       const v = Number(num);
       if (num.length === 4) return v === s.y ? String(n.y) : num;
+      if (text.trim() === num && v === s.y % 100 && v !== s.d && v !== s.m) return pad(n.y % 100, num);
       if (v === s.d && !dayDone) {
         dayDone = true;
         return pad(n.d, num);
@@ -171,10 +172,17 @@ function isLight(color: string) {
   const b = v & 255;
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 215;
 }
+// Thiệp chưa có ảnh: khách thấy ảnh của chính cặp đôi (nếu có) hoặc ảnh hoa của Vows, không thấy ảnh người mẫu của mẫu thiệp
+const flowers = ['/media/heroRoseEnd.jpg', '/media/heroRoseStart.jpg'];
+export function photoOf(data: TemplateData, i: number) {
+  const own = data.photos.length ? data.photos : [data.cover, data.groomPhoto, data.bridePhoto].filter(Boolean);
+  const list = own.length ? own : flowers;
+  return list[((i % list.length) + list.length) % list.length];
+}
 export type MarkState = 'missing' | 'empty';
 export const mark = (target: string, children: ReactNode, state?: MarkState) => createElement('span', { 'data-edit': target, 'data-missing': state === 'missing' ? '' : undefined, 'data-empty': state === 'empty' ? '' : undefined }, children);
 const personParts: Record<string, string> = { Full: 'fullName', Short: 'displayName', Father: 'father', Mother: 'mother', Home: 'familyAddress', Order: 'birthOrder' };
-const eventParts: Record<string, string> = { Head: 'name', Time: 'time', Start: 'time', Reception: 'time', Date: 'date', Lunar: 'date', Place: 'address', Address: 'address', Venue: 'address', LunarYear: 'date', Before: 'date', After: 'date' };
+const eventParts: Record<string, string> = { Head: 'name', Time: 'time', Start: 'time', Reception: 'time', Date: 'date', Lunar: 'date', LunarDay: 'date', LunarMonth: 'date', LunarShort: 'date', Place: 'address', Address: 'address', Venue: 'address', LunarYear: 'date', Before: 'date', After: 'date' };
 const requiredParts = new Set(['fullName', 'date', 'time', 'address']);
 export type X = ReturnType<typeof useX>;
 export function useX(data: TemplateData | null, meta: Meta) {
@@ -213,7 +221,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
       return [father && `Ông. ${father}`, mother && `Bà. ${mother}`, p.home].filter(Boolean).join('\n');
     }
     if (key === 'CalendarTitle') return data.banquet.date && sample ? subDate(orig, sample, data.banquet.date) : '';
-    const ev = /^(Banquet|Ceremony\d)(Head|Time|Date|LunarYear|Lunar|Place|Address|Venue|Reception|Start|Before|After)$/.exec(key);
+    const ev = /^(Banquet|Ceremony\d)(Head|Time|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Reception|Start|Before|After)$/.exec(key);
     const e = ev ? events[ev[1]] : undefined;
     if (!ev || !e) return '';
     switch (ev[2]) {
@@ -231,6 +239,12 @@ export function useX(data: TemplateData | null, meta: Meta) {
         return e.date && sample ? subDate(orig, nextISO(sample, ev[2] === 'After' ? 1 : -1), nextISO(e.date, ev[2] === 'After' ? 1 : -1)) : '';
       case 'Lunar':
         return e.lunar ? `${lunarText(e.lunar)}${e.time && /\d\s*(?::|h:?)\s*\d{2}/i.test(orig) ? ` · ${e.time}` : ''}` : '';
+      case 'LunarDay':
+        return e.lunar ? orig.replace(/\d+/, String(e.lunar.day)) : '';
+      case 'LunarMonth':
+        return e.lunar ? orig.replace(/\d+/, String(e.lunar.month)) : '';
+      case 'LunarShort':
+        return e.lunar ? orig.replace(/\d+\/\d+/, `${e.lunar.day}/${e.lunar.month}`) : '';
       case 'LunarYear':
         return e.lunar ? styleLike(orig, `Năm ${e.lunar.yearName}`) : '';
       case 'Venue':
@@ -249,7 +263,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
     const parents = /^(Groom|Bride)Parents$/.exec(key);
     if (parents) return `person:${parents[1].toLowerCase()}:father`;
     if (key === 'CalendarTitle') return `event:${data?.banquet.ID || 'new'}:date`;
-    const ev = /^(Banquet|Ceremony\d)(Head|Time|Start|Reception|Date|LunarYear|Lunar|Place|Address|Venue|Before|After)$/.exec(key);
+    const ev = /^(Banquet|Ceremony\d)(Head|Time|Start|Reception|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Before|After)$/.exec(key);
     return ev ? `event:${events[ev[1]]?.ID || 'new'}:${eventParts[ev[2]]}` : '';
   };
   const marked = (target: string, value: string, orig: string) => mark(target, value || orig, value ? undefined : requiredParts.has(target.split(':')[2]) ? 'missing' : 'empty');
@@ -270,6 +284,14 @@ export function useX(data: TemplateData | null, meta: Meta) {
       return mark(key.endsWith('Order') ? targetOf(key) : `text:${key}`, v || orig, v ? undefined : 'empty');
     },
     s: (key: string, orig: string): ReactNode => {
+      const v = data?.texts[key] ?? orig;
+      return edit ? mark(`text:${key}`, v) : v;
+    },
+    // Nhãn đứng trước tên (Ông, Bà): chưa điền tên thì ẩn luôn nhãn
+    tag: (label: string, name: ReactNode): ReactNode => (name ? createElement(Fragment, null, label, name) : null),
+    parents: (key: string, orig: string, side: 'Groom' | 'Bride'): ReactNode => {
+      const p = data && (side === 'Groom' ? data.groom : data.bride);
+      if (p && !edit && !p.father && !p.mother) return null;
       const v = data?.texts[key] ?? orig;
       return edit ? mark(`text:${key}`, v) : v;
     },
@@ -302,11 +324,11 @@ export function useX(data: TemplateData | null, meta: Meta) {
     },
     img: (key: string, orig: string) => {
       if (!data) return orig;
-      const fallback = (i: number) => data.photos[i % Math.max(n, 1)] || data.cover;
-      const src = key === 'Cover' ? data.cover || data.photos[0] || orig : key === 'GroomPhoto' ? data.groomPhoto || fallback(1) || orig : key === 'BridePhoto' ? data.bridePhoto || fallback(2) || orig : orig;
+      const fallback = (i: number) => (edit ? data.photos[i % Math.max(n, 1)] || data.cover || orig : photoOf(data, i));
+      const src = key === 'Cover' ? data.cover || fallback(0) : key === 'GroomPhoto' ? data.groomPhoto || fallback(1) : key === 'BridePhoto' ? data.bridePhoto || fallback(2) : orig;
       return edit ? `${src}#vows${key}` : src;
     },
-    slot: (k: number) => (n ? photos[wrap(k + offset)] : ''),
+    slot: (k: number) => (n ? photos[wrap(k + offset)] : data ? photoOf(data, k) : ''),
     prev: () => setOffset((o) => wrap(o - 1)),
     next: () => setOffset((o) => wrap(o + 1)),
     go: (i: number) => setOffset(wrap(i)),

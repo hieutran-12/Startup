@@ -1,6 +1,6 @@
 'use client';
 import { type CSSProperties, type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { TemplateData } from './Fill';
+import { type TemplateData, photoOf } from './Fill';
 
 // Phong bì kiểu cũ của ZenLove (`animated-envelope-component`). Số đo, màu, thời gian lấy từ mã gốc đã thu thập.
 export type OldEnvelope = {
@@ -119,7 +119,7 @@ function Modal({ modal, data, doc }: { modal: NonNullable<OldEnvelope['modal']>;
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<'shown' | 'fading' | 'done'>('shown');
   const done = phase === 'done';
-  const letter = modal.letter && ((data && (data.cover || data.photos[0])) || modal.letter);
+  const letter = modal.letter && (data ? data.cover || photoOf(data, 0) : modal.letter);
 
   useEffect(() => {
     if (done) return;
