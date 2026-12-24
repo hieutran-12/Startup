@@ -1,6 +1,6 @@
 from app.modules.invitations.schemas import InvitationCreate, InvitationResponse, InvitationUpdate, PublicInvitationResponse, RecipientSide, SecretAnswer, SecretUpdate, ViewsResponse
+from app.core.rateLimit import countView, countVisit, limitCreateUser, limitSecretAnswer
 from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
-from app.core.rateLimit import countView, limitCreateUser, limitSecretAnswer
 from app.modules.invitations.models import Invitation
 from app.core.storage import Storage, getStorage
 from app.core.deps import CurrentUser, ViewerID
@@ -29,8 +29,8 @@ def getInvitation(invitationID: uuid.UUID, user: CurrentUser, response: Response
 def updateInvitation(invitationID: uuid.UUID, data: InvitationUpdate, user: CurrentUser, ifMatch: IfMatch, response: Response) -> InvitationResponse:
   return respond(response, service.update(user, str(invitationID), data, ifMatch))
 @router.post("/{invitationID}/publish", response_model=InvitationResponse)
-def publishInvitation(invitationID: uuid.UUID, user: CurrentUser, response: Response) -> InvitationResponse:
-  return respond(response, service.publish(user, str(invitationID)))
+def publishInvitation(invitationID: uuid.UUID, user: CurrentUser, response: Response, cost: Annotated[int | None, Query(ge=1)] = None) -> InvitationResponse:
+  return respond(response, service.publish(user, str(invitationID), cost))
 @router.post("/{invitationID}/unpublish", response_model=InvitationResponse)
 def unpublishInvitation(invitationID: uuid.UUID, user: CurrentUser, response: Response) -> InvitationResponse:
   return respond(response, service.unpublish(user, str(invitationID)))
@@ -60,6 +60,9 @@ def openInvitation(slug: Annotated[str, Path(max_length=60)], data: SecretAnswer
   limitSecretAnswer(request, slug)
   response.headers["Cache-Control"] = "no-store"
   return service.openSecret(slug, data.answer, storage)
+@publicRouter.post("/visit", status_code=status.HTTP_204_NO_CONTENT)
+def markVisit(request: Request) -> None:
+  countVisit(request)
 @publicRouter.post("/invitations/{slug}/seen", status_code=status.HTTP_204_NO_CONTENT)
 def markSeen(slug: Annotated[str, Path(max_length=60)], request: Request, viewerID: ViewerID) -> None:
   invitation = service.viewTarget(slug, viewerID)

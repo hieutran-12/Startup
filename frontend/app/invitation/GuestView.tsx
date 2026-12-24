@@ -1,11 +1,11 @@
 'use client';
 import { InvitationRender, type PublicInvitationDTO, type RecipientSide, publicService } from './InvitationView';
-import { APIError, NotFoundPage, getErrorMessage, useAuth, useCallAPI } from '@/app/shared';
+import { APIError, NotFoundPage, getErrorMessage, useAuth, useCallAPI } from '@/app/_components/shared';
 import { Alert, Container, Skeleton, TextInput } from '@mantine/core';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import UI from '@/app/_components/shared.module.css';
 import styles from './SecretGate.module.css';
-import { type Gate, isGate } from './share';
-import UI from '@/app/shared.module.css';
+import { type Gate, isGate } from './gate';
 const answerKey = (slug: string) => `cardAnswer:${slug}`;
 const fetchGuest = (signal: AbortSignal, slug: string, side: RecipientSide | undefined) => publicService.get(slug, side, signal).then((r) => r.data);
 const openCard = (signal: AbortSignal, slug: string, answer: string) => publicService.open(slug, answer, signal).then((r) => r.data);
@@ -68,7 +68,7 @@ export function GuestView({ slug, side, initial }: { slug: string; side: Recipie
     if (!initial) void run(slug, side);
   }, [slug, side, initial, run]);
   useSeen(slug, !!opened || !!(initial && !isGate(initial)) || !!call.data);
-  if (opened) return <InvitationRender inv={opened} watermark={false} />;
+  if (opened) return <InvitationRender inv={opened} watermark={false} motion />;
   if (initial && isGate(initial)) return <SecretGate slug={slug} question={initial.question} onOpen={setOpened} />;
   if (call.error instanceof APIError && call.error.code === 'secretRequired') return <SecretGate slug={slug} question={call.error.message} onOpen={setOpened} />;
   const data = initial ?? call.data;
@@ -89,5 +89,5 @@ export function GuestView({ slug, side, initial }: { slug: string; side: Recipie
       </Container>
     );
   }
-  return <InvitationRender inv={data} watermark={false} />;
+  return <InvitationRender inv={data} watermark={false} motion />;
 }

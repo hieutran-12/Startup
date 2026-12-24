@@ -1,21 +1,17 @@
 'use client';
+import { ActiveProduct, getErrorMessage, routes, usePrices, useTemplateOrder } from '@/app/_components/shared';
 import { demoPath, templateByKey, templatesOf, withFeatured } from '@/app/templates/catalog';
-import { type ProductKey, isProductKey, productByKey, products } from '@/app/products';
-import { ActiveProduct, getErrorMessage, request, routes } from '@/app/shared';
+import { type ProductKey, isProductKey, productByKey, products } from '@/app/_lib/products';
 import { TemplatePicker } from '@/app/templates/gallery';
 import { invitationService } from '@/app/invitation/API';
 import styles from '@/app/templates/page.module.css';
+import UI from '@/app/_components/shared.module.css';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import UI from '@/app/shared.module.css';
 export default function CreateInvitationPage() {
   const router = useRouter();
-  const [featured, setFeatured] = useState<string[]>([]);
-  useEffect(() => {
-    void request<{ keys: string[] }>('/templates/featured', { auth: false })
-      .then((r) => setFeatured(r.data.keys))
-      .catch(() => undefined);
-  }, []);
+  const order = useTemplateOrder();
+  const { costs } = usePrices().value;
   const [productKey, setProductKey] = useState<ProductKey>('wedding');
   const [selected, setSelected] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
@@ -30,7 +26,7 @@ export default function CreateInvitationPage() {
     window.requestAnimationFrame(() => document.getElementById(`pick${wanted.key}`)?.scrollIntoView({ block: 'center' }));
   }, []);
   const product = productByKey[productKey];
-  const chosen = selected ? templateByKey.get(selected) : undefined;
+  const chosen = selected && !order.hidden.includes(selected) ? templateByKey.get(selected) : undefined;
   const chooseProduct = (key: ProductKey) => {
     setProductKey(key);
     setSelected(null);
@@ -67,7 +63,7 @@ export default function CreateInvitationPage() {
         ))}
       </nav>
       <TemplatePicker
-        entries={withFeatured(templatesOf(productKey), featured)}
+        entries={withFeatured(templatesOf(productKey), order)}
         selected={selected}
         onSelect={(key) => {
           setSelected(key);
@@ -77,7 +73,7 @@ export default function CreateInvitationPage() {
       <div className={styles.pickBar}>
         <div className={styles.pickText}>
           <span className={styles.pickName}>{chosen ? chosen.name : 'Chọn Một Mẫu Để Bắt Đầu'}</span>
-          {error ? <span className={styles.pickError}>{error}</span> : <span className={styles.pickNote}>Tạo & Sửa Miễn Phí · Chỉ Trừ {product.credits} V Khi Đăng Thiệp</span>}
+          {error ? <span className={styles.pickError}>{error}</span> : <span className={styles.pickNote}>Tạo & Sửa Miễn Phí · Chỉ Trừ {costs[productKey]} V Khi Đăng Thiệp</span>}
         </div>
         <div className={styles.pickActions}>
           {chosen && (

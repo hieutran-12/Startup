@@ -2,14 +2,15 @@ from app.modules.invitations.schemas import InvitationContent, InvitationCreate,
 from app.core.db import ConditionFailed, claimOp, deleteOp, dynamo, epoch, invitationKey, newID, putOp, releaseOp, UTCNow
 from app.core.errors import AppError, ErrorDetail, badRequest, conflict, errorDetails, notFound, validationError
 from app.modules.invitations.models import Invitation, expiryIndex, expiryKey, mediaColumns, ownerIndex
+from app.core.stats import countTraffic, publishedDeltas, statsOp, templateUseOp
+from app.modules.templates.service import isHidden, lockTemplates, templateFits
+from app.modules.luckyMoney.store import deletePoolOp, isReady as luckyReady
 from app.modules.products.registry import Path, Product, productOf, products
 from app.modules.media.models import Media, MediaKind, MediaStatus
 from app.modules.events.models import Event, HostSide, sortEvents
 from app.core.revision import checkRevision, revisionConflict
 from app.core.security import hashPassword, verifyPassword
 from app.modules.events.schemas import PublicEventResponse
-from app.modules.templates.service import templateFits
-from app.core.stats import publishedDeltas, statsOp
 from app.modules.invitations.slugs import newSlug
 from app.modules.billing.service import unlockOps
 from collections.abc import Mapping, Sequence
@@ -75,9 +76,9 @@ def defaultTitle(product: Product, content: InvitationContent) -> str:
   groom, bride = personName(content, "groom"), personName(content, "bride")
   return f"{groom} & {bride}"[:120].rstrip() if groom and bride else "Thiệp Cưới Của Tôi"
 def parseContent(product: Product, data: Mapping[str, Any]) -> tuple[InvitationContent | None, list[ErrorDetail]]:
-  texts = data.get("texts")
-  if isinstance(texts, dict):
-    data = {**data, "texts": {k: v for k, v in texts.items() if v is not None}}
+  for name in ("texts", "photoCaptions"):
+    if isinstance(entries := data.get(name), dict):
+      data = {**data, name: {k: v for k, v in entries.items() if v is not None}}
   try:
     content = InvitationContent.model_validate(data)
   except ValidationError as exc:
@@ -91,7 +92,9 @@ def valueAt(content: InvitationContent, path: Path) -> Any:
     value = getattr(value, name)
   return value
 def templateError(product: Product, templateKey: str) -> list[ErrorDetail]:
-  return [] if templateFits(templateKey, product.key) else [{"field": "templateKey", "code": "invalidChoice", "message": "Mẫu Này Không Dành Cho Loại Thiệp Này"}]
+  if not templateFits(templateKey, product.key):
+    return [{"field": "templateKey", "code": "invalidChoice", "message": "Mẫu Này Không Dành Cho Loại Thiệp Này"}]
+  return [{"field": "templateKey", "code": "invalidChoice", "message": "Mẫu Này Đang Tạm Ẩn, Hãy Chọn Mẫu Khác"}] if isHidden(templateKey) else []
 def mediaReferenceErrors(media: Sequence[Media], references: Sequence[tuple[str, str]]) -> list[ErrorDetail]:
   found = {item.ID: item for item in media}
   errors: list[ErrorDetail] = []
@@ -184,11 +187,15 @@ def update(owner: User, invitationID: str, data: InvitationUpdate, ifMatch: str)
   except ConditionFailed as exc:
     raise revisionConflict() from exc
   return invitation
-def publish(owner: User, invitationID: str) -> Invitation:
+def publish(owner: User, invitationID: str, expectedCost: int | None = None) -> Invitation:
   for _ in range(maxAttempts):
     bundle = getOwnedBundle(owner, invitationID)
     invitation = bundle.invitation
-    if errors := publishErrors(productOf(invitation.product), InvitationContent.model_validate(invitation.content), bundle.events):
+    product = productOf(invitation.product)
+    errors = publishErrors(product, InvitationContent.model_validate(invitation.content), bundle.events)
+    if product.luckyMoney and not luckyReady(invitation.ID):
+      errors.append({"field": "luckyMoney", "code": "required", "message": "Cần Chuẩn Bị Phong Bao & Người Nhận Lì Xì"})
+    if errors:
       raise badRequest("notReadyToPublish", "Thiệp Chưa Đủ Thông Tin Để Đăng", details=errors)
     if invitation.isPublished:
       return invitation
@@ -197,7 +204,7 @@ def publish(owner: User, invitationID: str) -> Invitation:
     operations: list[dict[str, Any]] = []
     if not invitation.isUnlocked:
       invitation.unlockedAt = now
-      operations = [*unlockOps(owner.ID, invitation), expiryOp(invitation)]
+      operations = [*unlockOps(owner.ID, invitation, expectedCost), expiryOp(invitation), templateUseOp(invitation.templateKey)]
     invitation.publishedAt = now
     invitation.revision += 1
     try:
@@ -227,6 +234,8 @@ def removeBundle(bundle: Bundle, storage: Storage) -> None:
   operations = [deleteOp(invitationKey(invitation.ID), "meta", "#revision = :revision", {":revision": invitation.revision}), releaseOp("slug", invitation.slug, invitation.ID), deleteOp(invitationKey(invitation.ID), viewsKey)]
   operations += [deleteOp(invitationKey(invitation.ID), f"event#{event.ID}") for event in bundle.events]
   operations += [deleteOp(invitationKey(invitation.ID), f"media#{media.ID}") for media in bundle.media]
+  if productOf(invitation.product).luckyMoney:
+    operations.append(deletePoolOp(invitation.ID))
   if invitation.expiresAt:
     operations.append(deleteOp(expiryIndex, expiryKey(invitation.expiresAt, invitation.ID)))
   dynamo.transact(operations + statsOp({"invitations": -1, **(publishedDeltas(invitation.product, -1) if invitation.isPublished else {})}))
@@ -265,8 +274,14 @@ def publishedBundle(slug: str) -> Bundle:
 def getPublic(slug: str, side: RecipientSide | None, storage: Storage) -> PublicInvitationResponse:
   bundle = publishedBundle(slug)
   if bundle.invitation.secretAnswerHash:
+    if bundle.invitation.templateKey in lockTemplates:
+      return lockedResponse(publicResponse(bundle, side, storage))
     raise AppError(status.HTTP_403_FORBIDDEN, "secretRequired", bundle.invitation.secretQuestion or "")
   return publicResponse(bundle, side, storage)
+def lockedResponse(full: PublicInvitationResponse) -> PublicInvitationResponse:
+  content = full.content.model_copy(update={"card": full.content.card.model_copy(update={"message": None})})
+  music = {ID: media for ID, media in full.mediaByID.items() if ID == full.musicMediaID}
+  return full.model_copy(update={"content": content, "coverMediaID": None, "gallery": [], "mediaByID": music, "isLocked": True})
 def openSecret(slug: str, answer: str, storage: Storage) -> PublicInvitationResponse:
   bundle = publishedBundle(slug)
   hashed = bundle.invitation.secretAnswerHash
@@ -282,6 +297,7 @@ def viewTarget(slug: str, viewerID: str | None) -> Invitation | None:
   return invitation
 def recordView(invitation: Invitation) -> None:
   dynamo.update(invitationKey(invitation.ID), viewsKey, "ADD #openCount :one SET #lastOpenedAt = :now, #firstOpenedAt = if_not_exists(#firstOpenedAt, :now), #TTL = :TTL", {":one": 1, ":now": UTCNow(), ":TTL": epoch(invitation.expiresAt + timedelta(days=1))})
+  countTraffic("cardViews")
 def getViews(owner: User, invitationID: str) -> ViewsResponse:
   getOwned(owner, invitationID)
   item = dynamo.get(invitationKey(invitationID), viewsKey) or {}
@@ -307,4 +323,5 @@ def publicResponse(bundle: Bundle, side: RecipientSide | None, storage: Storage)
     mediaByID={media.ID: PublicMediaResponse(kind=media.kind, URL=storage.publicURL(media.storageKey)) for media in files},
     publishedAt=invitation.publishedAt,
     watermark=not invitation.isUnlocked,
+    secretQuestion=invitation.secretQuestion if invitation.templateKey in lockTemplates else None,
   )

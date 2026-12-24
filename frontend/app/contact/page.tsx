@@ -1,10 +1,9 @@
-import { contactPhone, pageMeta, phoneText } from '@/app/seo';
-import UI from '@/app/shared.module.css';
+import { contactEmail, contactPhone, pageMeta, phoneText } from '@/app/_lib/seo';
+import UI from '@/app/_components/shared.module.css';
 import styles from './page.module.css';
 import type { Metadata } from 'next';
 export const metadata: Metadata = pageMeta('/contact', 'Liên Hệ', 'Liên Hệ Đội Ngũ Vows Để Được Hỗ Trợ Về Thiệp, Gói Dịch Vụ Hoặc Góp Ý');
 const topics = ['Thiết Kế Mẫu Thiệp Riêng', 'Hỗ Trợ Tạo Thiệp', 'Bảng Giá & Thanh Toán', 'Hợp Tác', 'Góp Ý', 'Khác'];
-const contactEmail = 'admin@ketduyen.me';
 const channels = [
   { label: 'Điện Thoại & Zalo', value: phoneText, note: 'Đặt Thiết Kế Mẫu Thiệp Riêng Theo Yêu Cầu', href: `tel:${contactPhone}` },
   { label: 'Email', value: contactEmail, note: 'Phản Hồi Trong Giờ Làm Việc', href: `mailto:${contactEmail}` },

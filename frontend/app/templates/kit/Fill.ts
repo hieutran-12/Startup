@@ -1,5 +1,5 @@
 'use client';
-import { type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, createElement, useEffect, useMemo, useRef, useState } from 'react';
+import { type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, Fragment, createElement, useEffect, useMemo, useRef, useState } from 'react';
 type Order = 'eldest' | 'middle' | 'youngest';
 type Lunar = { day: number; month: number; leap: boolean; yearName: string };
 export type Person = { full: string; short: string; father: string; mother: string; fatherDeceased: boolean; motherDeceased: boolean; home: string; order: Order | null };
@@ -20,12 +20,12 @@ export type TemplateData = {
   countdown: boolean;
   edit?: boolean;
 };
-export type Meta = { css: string; bodyClass: string; photos: string[]; schedule: Item[]; colors: string[]; texts: Record<string, string> };
+export type Meta = { css: string; bodyClass: string; photos: string[]; schedule: Item[]; colors: string[]; texts: Record<string, string>; linked?: string[] };
 const viDays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const enDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const zhDays = ['日', '一', '二', '三', '四', '五', '六'];
 const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const viDayRe = /thứ\s+(hai|ba|tư|năm|sáu|bảy)|chủ\s+nhật/giu;
+const viDayRe = /thứ\s+(hai|ba|tư|năm|sáu|bảy|[2-7](?!\d))|chủ\s+nhật/giu;
 const enDayRe = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/gi;
 const enMonthRe = /\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/gi;
 const orderTitle: Record<Order, [string, string]> = { eldest: ['Trưởng Nam', 'Trưởng Nữ'], middle: ['Thứ Nam', 'Thứ Nữ'], youngest: ['Út Nam', 'Út Nữ'] };
@@ -44,11 +44,14 @@ function parseISO(ISO: string) {
   const [y, m, d] = ISO.split('-').map(Number);
   return { y, m, d, wd: new Date(Date.UTC(y, m - 1, d)).getUTCDay() };
 }
+const subDay = (text: string, wd: number) =>
+  text.replace(viDayRe, (w) => styleLike(w, /\d/.test(w) && wd ? `Thứ ${wd + 1}` : viDays[wd])).replace(enDayRe, (w) => styleLike(w, enDays[wd]));
 function subDate(text: string, sampleISO: string, ISO: string) {
   const s = parseISO(sampleISO);
   const n = parseISO(ISO);
   const pad = (v: number, like: string) => String(v).padStart(like.length, '0');
   const month = (num: string) => (Number(num) === s.m ? pad(n.m, num) : num);
+  const weekday = (at: number) => /thứ\s+$/iu.test(text.slice(0, at));
   const blocked = (at: number) => at > 0 && /[\d:]/.test(text[at - 1]);
   const named = /(tháng\s*)(\d{1,2})(?!\d)/iu.test(text) || [...text.matchAll(/(\d{1,2})(\s*[月월])/giu)].some((hit) => !blocked(hit.index ?? 0));
   let dayDone = false;
@@ -59,9 +62,10 @@ function subDate(text: string, sampleISO: string, ISO: string) {
       if (pre !== undefined && a !== undefined) return pre + month(a);
       if (blocked(at ?? 0)) return m;
       if (b !== undefined && post !== undefined) return month(b) + post;
-      if (num === undefined) return m;
+      if (num === undefined || weekday(at ?? 0)) return m;
       const v = Number(num);
       if (num.length === 4) return v === s.y ? String(n.y) : num;
+      if (text.trim() === num && v === s.y % 100 && v !== s.d && v !== s.m) return pad(n.y % 100, num);
       if (v === s.d && !dayDone) {
         dayDone = true;
         return pad(n.d, num);
@@ -73,12 +77,11 @@ function subDate(text: string, sampleISO: string, ISO: string) {
       return num;
     },
   );
-  return out
-    .replace(viDayRe, (w) => styleLike(w, viDays[n.wd]))
-    .replace(enDayRe, (w) => styleLike(w, enDays[n.wd]))
+  return subDay(out, n.wd)
     .replace(/星期[一二三四五六日天]/g, `星期${zhDays[n.wd]}`)
     .replace(enMonthRe, (w) => styleLike(w, enMonths[n.m - 1]));
 }
+const nextISO = (ISO: string, days: number) => new Date(Date.parse(`${ISO.slice(0, 10)}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
 const subTime = (text: string, time: string) => text.replace(/\d{1,2}:\d{2}/, time);
 function shiftTime(time: string, minutes: number) {
   const [h, m] = time.split(':').map(Number);
@@ -149,6 +152,16 @@ function personValue(p: Person, part: string, female: boolean, orig: string) {
       return '';
   }
 }
+export type Pick = 'first' | 'middle' | 'last' | 'lead' | 'initial' | 'none';
+function pickWords(v: string, part: Pick) {
+  const words = v.trim().split(/\s+/).filter(Boolean);
+  if (part === 'none' || !words.length) return '';
+  if (part === 'first') return words.length > 1 ? words[0] : '';
+  if (part === 'middle') return words.slice(1, -1).join(' ');
+  if (part === 'lead') return words.slice(0, -1).join(' ');
+  const last = words[words.length - 1];
+  return part === 'initial' ? [...last][0].toUpperCase() : last;
+}
 function isLight(color: string) {
   const m = /^#?([0-9a-f]{6})/i.exec(color.trim());
   if (!m) return false;
@@ -158,10 +171,16 @@ function isLight(color: string) {
   const b = v & 255;
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 215;
 }
+const flowers = ['/media/heroRoseEnd.jpg', '/media/heroRoseStart.jpg'];
+export function photoOf(data: TemplateData, i: number) {
+  const own = data.photos.length ? data.photos : [data.cover, data.groomPhoto, data.bridePhoto].filter(Boolean);
+  const list = own.length ? own : flowers;
+  return list[((i % list.length) + list.length) % list.length];
+}
 export type MarkState = 'missing' | 'empty';
 export const mark = (target: string, children: ReactNode, state?: MarkState) => createElement('span', { 'data-edit': target, 'data-missing': state === 'missing' ? '' : undefined, 'data-empty': state === 'empty' ? '' : undefined }, children);
 const personParts: Record<string, string> = { Full: 'fullName', Short: 'displayName', Father: 'father', Mother: 'mother', Home: 'familyAddress', Order: 'birthOrder' };
-const eventParts: Record<string, string> = { Head: 'name', Time: 'time', Start: 'time', Reception: 'time', Date: 'date', Lunar: 'date', Place: 'address', Address: 'address' };
+const eventParts: Record<string, string> = { Head: 'name', Time: 'time', Start: 'time', Reception: 'time', Date: 'date', Lunar: 'date', LunarDay: 'date', LunarMonth: 'date', LunarShort: 'date', Place: 'address', Address: 'address', Venue: 'address', LunarYear: 'date', Before: 'date', After: 'date' };
 const requiredParts = new Set(['fullName', 'date', 'time', 'address']);
 export type X = ReturnType<typeof useX>;
 export function useX(data: TemplateData | null, meta: Meta) {
@@ -192,8 +211,15 @@ export function useX(data: TemplateData | null, meta: Meta) {
       const v = personValue(person[1] === 'Groom' ? data.groom : data.bride, person[2], person[1] === 'Bride', orig);
       return person[2] === 'Order' ? v : v && styleLike(orig, v);
     }
+    const parents = /^(Groom|Bride)Parents$/.exec(key);
+    if (parents) {
+      const p = parents[1] === 'Groom' ? data.groom : data.bride;
+      const father = personValue(p, 'Father', false, orig);
+      const mother = personValue(p, 'Mother', false, orig);
+      return [father && `Ông. ${father}`, mother && `Bà. ${mother}`, p.home].filter(Boolean).join('\n');
+    }
     if (key === 'CalendarTitle') return data.banquet.date && sample ? subDate(orig, sample, data.banquet.date) : '';
-    const ev = /^(Banquet|Ceremony\d)(Head|Time|Date|Lunar|Place|Address|Reception|Start)$/.exec(key);
+    const ev = /^(Banquet|Ceremony\d)(Head|Time|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Reception|Start|Before|After)$/.exec(key);
     const e = ev ? events[ev[1]] : undefined;
     if (!ev || !e) return '';
     switch (ev[2]) {
@@ -201,13 +227,26 @@ export function useX(data: TemplateData | null, meta: Meta) {
         return headText(orig, e);
       case 'Time':
       case 'Start':
-        return e.time ? subTime(orig, e.time) : '';
+        return e.time ? subTime(e.date ? subDay(orig, parseISO(e.date).wd) : orig, e.time) : '';
       case 'Reception':
         return e.time ? subTime(orig, shiftTime(e.time, -60)) : '';
       case 'Date':
         return e.date && sample ? subDate(orig, sample, e.date) : '';
+      case 'Before':
+      case 'After':
+        return e.date && sample ? subDate(orig, nextISO(sample, ev[2] === 'After' ? 1 : -1), nextISO(e.date, ev[2] === 'After' ? 1 : -1)) : '';
       case 'Lunar':
-        return e.lunar ? lunarText(e.lunar) : '';
+        return e.lunar ? `${lunarText(e.lunar)}${e.time && /\d\s*(?::|h:?)\s*\d{2}/i.test(orig) ? ` · ${e.time}` : ''}` : '';
+      case 'LunarDay':
+        return e.lunar ? orig.replace(/\d+/, String(e.lunar.day)) : '';
+      case 'LunarMonth':
+        return e.lunar ? orig.replace(/\d+/, String(e.lunar.month)) : '';
+      case 'LunarShort':
+        return e.lunar ? orig.replace(/\d+\/\d+/, `${e.lunar.day}/${e.lunar.month}`) : '';
+      case 'LunarYear':
+        return e.lunar ? styleLike(orig, `Năm ${e.lunar.yearName}`) : '';
+      case 'Venue':
+        return e.venue && styleLike(orig, e.venue);
       case 'Place':
         return place(e) && styleLike(orig, place(e));
       case 'Address':
@@ -219,8 +258,10 @@ export function useX(data: TemplateData | null, meta: Meta) {
   const targetOf = (key: string) => {
     const person = /^(Groom|Bride)(Full|Short|Father|Mother|Home|Order)$/.exec(key);
     if (person) return `person:${person[1].toLowerCase()}:${personParts[person[2]]}`;
+    const parents = /^(Groom|Bride)Parents$/.exec(key);
+    if (parents) return `person:${parents[1].toLowerCase()}:father`;
     if (key === 'CalendarTitle') return `event:${data?.banquet.ID || 'new'}:date`;
-    const ev = /^(Banquet|Ceremony\d)(Head|Time|Start|Reception|Date|Lunar|Place|Address)$/.exec(key);
+    const ev = /^(Banquet|Ceremony\d)(Head|Time|Start|Reception|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Before|After)$/.exec(key);
     return ev ? `event:${events[ev[1]]?.ID || 'new'}:${eventParts[ev[2]]}` : '';
   };
   const marked = (target: string, value: string, orig: string) => mark(target, value || orig, value ? undefined : requiredParts.has(target.split(':')[2]) ? 'missing' : 'empty');
@@ -244,6 +285,28 @@ export function useX(data: TemplateData | null, meta: Meta) {
       const v = data?.texts[key] ?? orig;
       return edit ? mark(`text:${key}`, v) : v;
     },
+    tag: (label: string, name: ReactNode): ReactNode => (name ? createElement(Fragment, null, label, name) : null),
+    parents: (key: string, orig: string, side: 'Groom' | 'Bride'): ReactNode => {
+      const p = data && (side === 'Groom' ? data.groom : data.bride);
+      if (p && !edit && !p.father && !p.mother) return null;
+      const v = data?.texts[key] ?? orig;
+      return edit ? mark(`text:${key}`, v) : v;
+    },
+    lit: (key: string, orig: string): ReactNode => (edit ? mark(`text:${key}`, orig) : orig),
+    own: (key: string): ReactNode | undefined => {
+      const v = data?.texts[key];
+      return v === undefined ? undefined : edit ? mark(`text:${key}`, v) : v;
+    },
+    n: (key: string, from: string, orig: string, part?: Pick, sample = ''): ReactNode => {
+      if (!data) return orig;
+      const own = data.texts[key];
+      if (own !== undefined) return edit ? mark(`text:${key}`, own) : own;
+      const v = value(from, orig, sample);
+      const shown = part ? styleLike(orig, pickWords(v, part)) : v;
+      if (!edit) return shown;
+      if (v && !shown) return '';
+      return marked(targetOf(from), shown, part === 'none' ? '' : orig);
+    },
     sec: (name: string) => {
       if (!data) return true;
       if (edit && ['Gallery', 'Timeline', 'DressCode', 'Map', 'Countdown'].includes(name)) return true;
@@ -257,11 +320,11 @@ export function useX(data: TemplateData | null, meta: Meta) {
     },
     img: (key: string, orig: string) => {
       if (!data) return orig;
-      const fallback = (i: number) => data.photos[i % Math.max(n, 1)] || data.cover;
-      const src = key === 'Cover' ? data.cover || data.photos[0] || orig : key === 'GroomPhoto' ? data.groomPhoto || fallback(1) || orig : key === 'BridePhoto' ? data.bridePhoto || fallback(2) || orig : orig;
+      const fallback = (i: number) => (edit ? data.photos[i % Math.max(n, 1)] || data.cover || orig : photoOf(data, i));
+      const src = key === 'Cover' ? data.cover || fallback(0) : key === 'GroomPhoto' ? data.groomPhoto || fallback(1) : key === 'BridePhoto' ? data.bridePhoto || fallback(2) : orig;
       return edit ? `${src}#vows${key}` : src;
     },
-    slot: (k: number) => (n ? photos[wrap(k + offset)] : ''),
+    slot: (k: number) => (n ? photos[wrap(k + offset)] : data ? photoOf(data, k) : ''),
     prev: () => setOffset((o) => wrap(o - 1)),
     next: () => setOffset((o) => wrap(o + 1)),
     go: (i: number) => setOffset(wrap(i)),
@@ -288,6 +351,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
       const v = countdownText(data ? startOf(data.banquet) : demoTarget, now) || orig;
       return edit ? mark('countdown', v, data?.countdown ? undefined : 'empty') : v;
     },
+    num: (v: ReactNode): ReactNode => (edit ? mark('countdown', v, data?.countdown ? undefined : 'empty') : v),
     cal: (sample: string) => calendarCells(data?.banquet.date ?? sample),
     markDay: (sample: string) => parseISO(data?.banquet.date ?? sample).d,
     link: (kind: 'calendar' | 'map', render: (href: string) => ReactNode): ReactNode => {

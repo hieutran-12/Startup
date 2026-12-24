@@ -31,7 +31,11 @@ def parseAccount(value: str) -> str:
 Username = Annotated[str, AfterValidator(parseUsername), WithJsonSchema({"type": "string", "minLength": 3, "maxLength": 30})]
 Code = Annotated[str, AfterValidator(parseCode), WithJsonSchema({"type": "string", "pattern": "^[0-9]{6}$"})]
 Account = Annotated[str, AfterValidator(parseAccount), WithJsonSchema({"type": "string", "maxLength": 320})]
-NewPassword = Password(8, 128)
+def parseNewPassword(value: str) -> str:
+  if not re.search(r"[A-Z]", value) or not re.search(r"[a-z]", value):
+    raise PydanticCustomError("invalidFormat", "Mật Khẩu Cần Ít Nhất 1 Chữ Cái Viết Hoa & 1 Chữ Cái Thường")
+  return value
+NewPassword = Annotated[Password(8, 128), AfterValidator(parseNewPassword)]
 class EmailCodeRequest(StrictModel):
   email: Email
 class RegisterRequest(StrictModel):

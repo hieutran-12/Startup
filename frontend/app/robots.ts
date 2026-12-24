@@ -1,4 +1,4 @@
-import { siteURL } from '@/app/environment';
+import { siteURL } from '@/app/_lib/environment';
 import type { MetadataRoute } from 'next';
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,11 +1,11 @@
 import type { PublicInvitationDTO, RecipientSide } from './InvitationView';
-import { productByKey } from '@/app/products';
-import { APIOrigin } from '@/app/environment';
+import { productByKey } from '@/app/_lib/products';
+import { APIOrigin } from '@/app/_lib/environment';
+import type { Gate } from './gate';
 import { cache } from 'react';
 const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 export const gateImage = '/media/shareCard.jpg';
-export type Gate = { question: string };
-export const isGate = (value: PublicInvitationDTO | Gate): value is Gate => 'question' in value;
+export { type Gate, isGate } from './gate';
 export const sideBySlug: Record<string, RecipientSide> = { groom: 'groom', bride: 'bride' };
 export const loadInvitation = cache(async (slug: string, side: RecipientSide | undefined): Promise<PublicInvitationDTO | Gate | null | undefined> => {
   try {

@@ -108,7 +108,7 @@ aws lambda update-function-code --region "$region" --function-name vowsWeb --s3-
 aws lambda wait function-updated-v2 --region "$region" --function-name vowsWeb
 aws s3 rm "s3://$bucket/deploy/$release/web.zip" --region "$region" --only-show-errors
 echo "Deployed https://$domain"
-indexNowKey="$(sed -n "s/.*indexNowKey = '\([0-9a-f]*\)'.*/\1/p" frontend/app/indexNow.ts)"
+indexNowKey="$(sed -n "s/.*indexNowKey = '\([0-9a-f]*\)'.*/\1/p" frontend/app/_lib/indexNow.ts)"
 python - "$domain" "$indexNowKey" <<'PYEOF' || echo "IndexNow Ping Skipped"
 import json, re, sys, urllib.request
 domain, key = sys.argv[1:3]

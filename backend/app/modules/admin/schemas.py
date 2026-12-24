@@ -22,6 +22,9 @@ class SeriesPoint(BaseModel):
   revenue: int
   users: int
   orders: int
+  pageViews: int
+  visitors: int
+  cardViews: int
 class SeriesResponse(BaseModel):
   points: list[SeriesPoint]
 class AdminPaymentResponse(BaseModel):

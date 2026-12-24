@@ -1,7 +1,7 @@
 'use client';
 import styles from '@/app/account/page.module.css';
 import { BuyCredits } from '@/app/account/Credits';
-import { routes } from '@/app/shared';
+import { routes } from '@/app/_components/shared';
 import Link from 'next/link';
 export default function BuyCreditsPage() {
   return (

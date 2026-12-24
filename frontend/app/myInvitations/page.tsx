@@ -1,8 +1,8 @@
 'use client';
 import { type InvitationDTO, formatDateTime, formatDay, guestPath, invitationService, isPublished } from '@/app/invitation/API';
 import { Alert, Badge, Button, Card, Container, Group, SimpleGrid, Skeleton, Stack, Text, Title } from '@mantine/core';
-import { routes, getErrorMessage, useCallAPI } from '@/app/shared';
-import { productByKey, retentionNote } from '@/app/products';
+import { routes, getErrorMessage, useCallAPI } from '@/app/_components/shared';
+import { productByKey, retentionNote } from '@/app/_lib/products';
 import { IconArrowRight, IconPlus } from '@tabler/icons-react';
 import { useEffect } from 'react';
 import Link from 'next/link';
@@ -110,14 +110,13 @@ export default function InvitationsPage() {
                   </Button>
                   <Button
                     component={Link}
-                    href={guestPath(inv.slug)}
+                    href={isPublished(inv) ? guestPath(inv.slug) : `${routes.invitationPreview}/${inv.ID}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     color="pink"
                     radius="md"
-                    disabled={!isPublished(inv)}
                   >
-                    Xem Thiệp
+                    {isPublished(inv) ? 'Xem Thiệp' : 'Xem Trước'}
                   </Button>
                 </Group>
               </Stack>

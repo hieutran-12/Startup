@@ -1,5 +1,5 @@
 'use client';
-import { APIError, BrandSplash, NotFoundPage, RequireAuth, getErrorMessage, useAuth, useCallAPI } from '@/app/shared';
+import { APIError, BrandSplash, NotFoundPage, RequireAuth, getErrorMessage, useAuth, useCallAPI } from '@/app/_components/shared';
 import { InvitationRender, type RecipientSide, publicService } from '@/app/invitation/InvitationView';
 import { useSearchParams } from 'next/navigation';
 import { Alert, Container } from '@mantine/core';

@@ -1,5 +1,5 @@
-import { JsonLd, articleGraph, pageMeta } from '@/app/seo';
-import UI from '@/app/shared.module.css';
+import { JsonLd, articleGraph, pageMeta } from '@/app/_lib/seo';
+import UI from '@/app/_components/shared.module.css';
 import styles from './page.module.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';

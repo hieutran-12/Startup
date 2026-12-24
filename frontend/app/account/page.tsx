@@ -1,5 +1,5 @@
 'use client';
-import { type UserDTO, PasswordRules, authService, getErrorMessage, isPasswordValid, normalizeUsername, useAuth, useCallAPI, usernameError } from '@/app/shared';
+import { type UserDTO, PasswordRules, authService, getErrorMessage, isPasswordValid, normalizeUsername, useAuth, useCallAPI, usernameError } from '@/app/_components/shared';
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { Button, PasswordInput, Skeleton, TextInput } from '@mantine/core';
 import { formatDay } from '@/app/invitation/API';

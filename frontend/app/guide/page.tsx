@@ -1,6 +1,8 @@
-import { cardOccasions, galleryPhotos, joinWords, maxDressColors, productByKey, retentionMonths } from '@/app/products';
-import { JsonLd, articleGraph, pageMeta } from '@/app/seo';
-import UI from '@/app/shared.module.css';
+import { cardOccasions, galleryPhotos, joinWords, maxDressColors, retentionMonths } from '@/app/_lib/products';
+import { JsonLd, articleGraph, pageMeta } from '@/app/_lib/seo';
+import UI from '@/app/_components/shared.module.css';
+import { loadPrices } from '@/app/_lib/loadPrices';
+import type { Prices } from '@/app/_lib/prices';
 import styles from './page.module.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -9,7 +11,7 @@ const guideDescription = 'Hướng Dẫn Tạo Thiệp Cưới Online Trên Vows
 export const metadata: Metadata = pageMeta('/guide', guideTitle, guideDescription);
 type Section = { title: string; body: string[]; points?: string[] };
 const intro = 'Vows Giúp Bạn Dựng 1 Tấm Thiệp Cưới Trực Tuyến & Gửi Cho Khách Mời Bằng 1 Đường Dẫn Duy Nhất. Hướng Dẫn Này Đi Qua Từng Bước, Từ Lúc Tạo Tài Khoản Đến Khi Thiệp Được Đăng & Chia Sẻ, Để Bạn Tự Tin Làm Xong Trong 1 Buổi Tối';
-const sections: Section[] = [
+const sectionsOf = (costs: Prices['costs']): Section[] => [
   {
     title: 'Tạo Tài Khoản & Đăng Nhập',
     body: [
@@ -20,19 +22,20 @@ const sections: Section[] = [
   {
     title: 'Tạo Thiệp Đầu Tiên',
     body: [
-      'Bấm Tạo Thiệp Để Mở Biểu Mẫu Tạo Mới. Bạn Chỉ Cần Điền Vài Thông Tin Cơ Bản, Phần Còn Lại Có Thể Bổ Sung Sau Trong Trang Chỉnh Sửa',
+      'Bấm Tạo Thiệp, Chọn 1 Mẫu Bạn Thích Rồi Bấm Sửa Trực Tiếp Trên Mẫu Này. Thiệp Được Tạo Ngay Với Nội Dung Mẫu & Mở Thẳng Trang Chỉnh Sửa, Bạn Chỉ Việc Thay Bằng Thông Tin Của Mình',
     ],
     points: [
       'Tên Thiệp Chỉ Để Bạn Nhận Biết, Khách Mời Không Nhìn Thấy',
       'Vows Tự Tạo Một Đường Dẫn Ngắn Riêng Cho Thiệp, Bạn Chỉ Việc Sao Chép & Gửi',
-      'Tên Chú Rể & Cô Dâu Giúp Hệ Thống Điền Sẵn 1 Phần Nội Dung',
+      'Bạn Có Thể Đổi Sang Mẫu Khác Bất Cứ Lúc Nào Trong Phần Thông Tin Chung',
     ],
   },
   {
-    title: 'Điền Thông Tin Cô Dâu & Chú Rể',
+    title: 'Sửa Thẳng Trên Thiệp',
     body: [
-      'Trong Trang Chỉnh Sửa, Phần Cô Dâu & Chú Rể Cho Phép Bạn Nhập Họ Tên, Tên Gọi Trên Thiệp, Thứ Tự Trong Gia Đình, Địa Chỉ & Thông Tin Cha Mẹ. Nếu Cần, Bạn Có Thể Đánh Dấu Cha Hoặc Mẹ Đã Khuất Bằng Chữ Cố',
-      'Phần Lời Trên Thiệp Liệt Kê Mọi Dòng Chữ Của Mẫu Bạn Chọn. Ô Để Trống Sẽ Dùng Lời Mặc Định, Bạn Chỉ Cần Sửa Những Dòng Muốn Đổi. Khung Xem Trước Bên Phải Cập Nhật Ngay Khi Bạn Gõ',
+      'Trang Chỉnh Sửa Hiện Tấm Thiệp Của Bạn Ngay Bên Cạnh Các Phần Thông Tin. Mỗi Chỗ Có Viền Trên Thiệp Đều Sửa Được: Chạm Vào Tên, Ngày Giờ, Địa Điểm, Lời Chúc Hoặc Ảnh Để Mở Đúng Ô Cần Sửa. Danh Sách Còn Thiếu Cho Biết Những Mục Phải Điền Trước Khi Đăng & Đưa Bạn Tới Từng Mục',
+      'Phần Cô Dâu & Chú Rể Cho Phép Bạn Nhập Họ Tên, Tên Gọi Trên Thiệp, Thứ Tự Trong Gia Đình, Địa Chỉ & Thông Tin Cha Mẹ. Nếu Cần, Bạn Có Thể Đánh Dấu Cha Hoặc Mẹ Đã Khuất Bằng Chữ Cố',
+      'Phần Lời Trên Thiệp Liệt Kê Mọi Dòng Chữ Của Mẫu Bạn Chọn. Ô Để Trống Sẽ Dùng Lời Mặc Định, Bạn Chỉ Cần Sửa Những Dòng Muốn Đổi. Thiệp Cập Nhật Ngay Khi Bạn Gõ',
     ],
   },
   {
@@ -59,7 +62,7 @@ const sections: Section[] = [
   {
     title: 'Đăng Thiệp & Chia Sẻ',
     body: [
-      `Trước Khi Đăng, Bạn Xem Thử Thiệp Miễn Phí Với Watermark. Khi Đã Sẵn Sàng, Bấm Đăng Thiệp: Thiệp Cưới Cần Họ Tên Cô Dâu & Chú Rể Cùng Ít Nhất 1 Sự Kiện Có Ngày, Giờ & Địa Chỉ, & Lần Đăng Đầu Tiên Dùng ${productByKey.wedding.credits} V. Từ Lần Đăng Đầu, Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể Được Khóa Lại, Nên Hãy Kiểm Tra Kỹ Trước Khi Đăng. Sau Khi Đăng, Khung Chia Sẻ Thiệp Sẽ Hiện Ra Với Đường Dẫn Chung & Hai Đường Dẫn Riêng Cho Nhà Trai & Nhà Gái`,
+      `Trước Khi Đăng, Bạn Xem Thử Thiệp Miễn Phí Với Watermark. Khi Đã Sẵn Sàng, Bấm Đăng Thiệp: Thiệp Cưới Cần Họ Tên Cô Dâu & Chú Rể Cùng Ít Nhất 1 Sự Kiện Có Ngày, Giờ & Địa Chỉ, & Lần Đăng Đầu Tiên Dùng ${costs.wedding} V. Từ Lần Đăng Đầu, Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể Được Khóa Lại, Nên Hãy Kiểm Tra Kỹ Trước Khi Đăng. Sau Khi Đăng, Khung Chia Sẻ Thiệp Sẽ Hiện Ra Với Đường Dẫn Chung & Hai Đường Dẫn Riêng Cho Nhà Trai & Nhà Gái`,
       `Mỗi Thiệp Đã Đăng Có Hiệu Lực ${retentionMonths} Tháng Kể Từ Lần Đăng Đầu. Ngày Hết Hạn Luôn Hiện Ở Trang Sửa Thiệp & Danh Sách Thiệp Của Bạn; Sau Ngày Đó Thiệp Cùng Toàn Bộ Ảnh & Nhạc Sẽ Tự Động Bị Xóa. Gỡ Đăng Rồi Đăng Lại Không Kéo Dài Thời Hạn`,
       'Bạn Chỉ Việc Sao Chép Đường Dẫn & Gửi Qua Zalo, Messenger Hoặc Tin Nhắn. Dùng Đường Dẫn Riêng Cho Từng Bên Nếu Muốn Khách Của Mỗi Nhà Thấy Đúng Thông Tin Của Gia Đình Mình',
     ],
@@ -67,8 +70,8 @@ const sections: Section[] = [
   {
     title: 'Thiệp Sinh Nhật & Thiệp Gửi Riêng',
     body: [
-      `Ngoài Thiệp Cưới, Bấm Biểu Tượng Lưới Cạnh Logo Để Chọn Thiệp ${joinWords(['Sinh Nhật', ...cardOccasions], 'Hoặc')}. Thiệp Sinh Nhật Gửi Cho Mọi Khách Mời, Cần Tên Người Được Mừng Sinh Nhật & Ít Nhất 1 Bữa Tiệc Có Ngày, Giờ & Địa Chỉ, Dùng ${productByKey.birthday.credits} V Khi Đăng Lần Đầu`,
-      `Thiệp ${joinWords(cardOccasions, '&')} Gửi Riêng Cho 1 Người, Cần Tên Người Gửi, Người Nhận & Lời Nhắn, Dùng ${productByKey.christmas.credits} V Khi Đăng Lần Đầu. Thiệp Có Đường Dẫn Ngẫu Nhiên Khó Đoán; Bạn Có Thể Đặt Thêm Câu Hỏi Bí Mật Để Chỉ Người Biết Câu Trả Lời Mới Mở Được. Từ Lần Đăng Đầu, Tên Người Gửi & Người Nhận Được Khóa Lại`,
+      `Ngoài Thiệp Cưới, Bấm Biểu Tượng Lưới Cạnh Logo Để Chọn Thiệp ${joinWords(['Sinh Nhật', ...cardOccasions], 'Hoặc')}. Thiệp Sinh Nhật Gửi Cho Mọi Khách Mời, Cần Tên Người Được Mừng Sinh Nhật & Ít Nhất 1 Bữa Tiệc Có Ngày, Giờ & Địa Chỉ, Dùng ${costs.birthday} V Khi Đăng Lần Đầu`,
+      `Thiệp ${joinWords(cardOccasions, '&')} Gửi Riêng Cho 1 Người, Cần Tên Người Gửi, Người Nhận & Lời Nhắn, Dùng ${costs.christmas} V Khi Đăng Lần Đầu. Thiệp Có Đường Dẫn Ngẫu Nhiên Khó Đoán; Bạn Có Thể Đặt Thêm Câu Hỏi Bí Mật Để Chỉ Người Biết Câu Trả Lời Mới Mở Được. Từ Lần Đăng Đầu, Tên Người Gửi & Người Nhận Được Khóa Lại`,
     ],
   },
   {
@@ -86,7 +89,8 @@ const sections: Section[] = [
     ],
   },
 ];
-export default function GuidePage() {
+export default async function GuidePage() {
+  const sections = sectionsOf((await loadPrices()).costs);
   return (
     <div className={styles.page}>
       <JsonLd data={articleGraph('/guide', guideTitle, guideDescription)} />

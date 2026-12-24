@@ -1,9 +1,9 @@
-from app.modules.billing.models import ActiveOrder, CreditEntry, CreditReason, Order, OrderStatus, PackKey, Payment, activeOrderKey, orderKey, ordersIndex, packs, paymentKey
+from app.modules.billing.models import ActiveOrder, CreditEntry, CreditReason, Order, OrderStatus, PackKey, Payment, activeOrderKey, orderKey, ordersIndex, paymentKey
 from app.modules.billing.schemas import CreditEntryResponse, OrderResponse, SepayWebhook
 from app.core.db import ConditionFailed, dynamo, putOp, updateOp, userKey, UTCNow
 from app.core.errors import AppError, notFound, unauthorized
+from app.modules.products.pricing import costOf, packOf
 from app.modules.invitations.models import Invitation
-from app.modules.products.registry import productOf
 from app.modules.auth.models import User, getUser
 from app.core.stats import monthField, statsOp
 from app.core.config import settings
@@ -41,7 +41,7 @@ def creditOps(user: User, delta: int, reason: CreditReason, *, orderCode: str | 
 def orderPending() -> AppError:
   return AppError(status.HTTP_409_CONFLICT, "orderPending", "Bạn Đang Có Đơn Chờ Thanh Toán. Hãy Thanh Toán Hoặc Hủy Đơn Đó Trước Khi Tạo Đơn Mới")
 def createOrder(user: User, packKey: PackKey) -> Order:
-  pack = packs[packKey]
+  pack = packOf(packKey)
   for _ in range(5):
     lock = dynamo.get(userKey(user.ID), activeOrderKey)
     if lock is not None and (item := dynamo.get(orderKey(lock["code"]), "order")) is not None and orderStatus(Order.fromItem(item)) == "pending":
@@ -76,10 +76,12 @@ def cancelOrder(user: User, code: str) -> Order:
   return order
 def listEntries(user: User) -> list[CreditEntryResponse]:
   return [CreditEntryResponse.model_validate(CreditEntry.fromItem(item), from_attributes=True) for item in dynamo.query(userKey(user.ID), "credit#", newestFirst=True, limit=historyLimit)]
-def unlockOps(ownerID: str, invitation: Invitation) -> list[dict[str, Any]]:
+def unlockOps(ownerID: str, invitation: Invitation, expectedCost: int | None = None) -> list[dict[str, Any]]:
   user = getUser(ownerID)
   credits = user.credits if user else 0
-  cost = productOf(invitation.product).credits
+  cost = costOf(invitation.product)
+  if expectedCost is not None and expectedCost != cost:
+    raise AppError(status.HTTP_409_CONFLICT, "priceChanged", f"Giá Đăng Thiệp Vừa Đổi Thành {cost} V, Hãy Xem Lại Trước Khi Đăng")
   if user is None or credits < cost:
     raise AppError(status.HTTP_402_PAYMENT_REQUIRED, "insufficientCredits", f"Cần {cost} V Để Đăng Thiệp, Bạn Đang Có {credits} V")
   return creditOps(user, -cost, CreditReason.publish, invitationID=invitation.ID, note=invitation.title)

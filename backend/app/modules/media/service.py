@@ -26,7 +26,9 @@ def createUpload(owner: User, invitationID: str, data: UploadURLRequest, storage
   bundle = invitationService.getOwnedBundle(owner, invitationID)
   sameKind = [media for media in bundle.media if media.kind == kind.value]
   limit = galleryPhotos + len(productOf(bundle.invitation.product).photoSlots) if kind == MediaKind.image else audioFiles
-  if len(sameKind) >= limit:
+  replaced = str(data.replaces) if data.replaces else None
+  inSlot = replaced is not None and any(getattr(bundle.invitation, column) == replaced for column in mediaColumns)
+  if len([media for media in sameKind if not (inSlot and media.ID == replaced)]) >= limit:
     raise badRequest("mediaLimit", f"Album Tối Đa {galleryPhotos} Ảnh" if kind == MediaKind.image else f"Mỗi Thiệp Tối Đa {audioFiles} File Nhạc")
   mediaID = newID()
   media = Media(ID=mediaID, invitationID=bundle.invitation.ID, kind=kind.value, storageKey=f"{uploadPrefix}/{bundle.invitation.ID}/{mediaID}.{data.contentType.extension}", MIMEType=data.contentType.value, sizeBytes=data.sizeBytes, position=max((item.position for item in sameKind), default=-1) + 1)

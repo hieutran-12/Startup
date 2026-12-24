@@ -10,6 +10,7 @@ def maxSizeBytes(kind: MediaKind) -> int:
 class UploadURLRequest(StrictModel):
   contentType: Choice(MediaMIMEType)
   sizeBytes: int = Field(gt=0)
+  replaces: UUID | None = None
   @model_validator(mode="after")
   def checkSize(self) -> Self:
     kind = self.contentType.kind

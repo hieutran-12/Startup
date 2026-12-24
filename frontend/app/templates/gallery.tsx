@@ -1,9 +1,9 @@
 'use client';
 import { type MouseEvent, type ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import { type TemplateInfo, categoryLabels, demoPath, previewPath } from './catalog';
+import type { ProductKey } from '@/app/_lib/products';
+import UI from '@/app/_components/shared.module.css';
 import { TemplateView } from './kit/TemplateView';
-import type { ProductKey } from '@/app/products';
-import UI from '@/app/shared.module.css';
 import styles from './page.module.css';
 import Link from 'next/link';
 import QRCode from 'qrcode';
@@ -229,7 +229,7 @@ export function TemplatePicker({ entries, selected, onSelect }: { entries: Templ
               <Thumb entry={e} />
               <span className={styles.meta}>
                 <span className={styles.metaText}>
-                  {e.featured && <span className={styles.hot}>Nổi Bật</span>}
+                  {(e.hot || e.featured) && <span className={styles.hot}>{e.hot ? 'Hot' : 'Nổi Bật'}</span>}
                   <span className={styles.name}>{motif}</span>
                   {detail && (
                     <span className={styles.cat}>
@@ -291,7 +291,7 @@ export function TemplateGallery({ entries, initial }: { entries: TemplateInfo[];
                 <Thumb entry={e} />
                 <span className={styles.meta}>
                   <span className={styles.metaText}>
-                    {e.featured && <span className={styles.hot}>Nổi Bật</span>}
+                    {(e.hot || e.featured) && <span className={styles.hot}>{e.hot ? 'Hot' : 'Nổi Bật'}</span>}
                     <span className={styles.name}>{motif}</span>
                     {detail && (
                       <span className={styles.cat}>

@@ -1,6 +1,8 @@
-import type { ProductKey } from '@/app/products';
+import type { ProductKey } from '@/app/_lib/products';
 import type { Event, Item } from '../kit/Fill';
 type Celebrant = { full: string; short: string; age: number | null; host: string };
+export type Shot = { ID: string; src: string; caption: string };
+export type CardLock = { hint: string; trial?: boolean; open: (answer: string) => Promise<boolean | string> };
 export type CardData = {
   product: ProductKey;
   celebrant: Celebrant;
@@ -11,14 +13,19 @@ export type CardData = {
   events: Event[];
   cover: string;
   photos: string[];
+  shots: Shot[];
   schedule: Item[];
   dressColors: string[];
   texts: Record<string, string>;
   countdown: boolean;
   hue: number | null;
   edit?: boolean;
+  guestSlug?: string;
+  modules?: string[] | null;
+  lock?: CardLock;
 };
-export type CardMeta = { css: string; bodyClass: string; product: ProductKey; texts: Record<string, string>; labels: Record<string, string>; sample: () => CardData };
+export type CardMeta = { css: string; bodyClass: string; product: ProductKey; texts: Record<string, string>; labels: Record<string, string>; sample: () => CardData; modules?: CardModuleInfo[]; lock?: boolean };
+export type CardModuleInfo = { key: string; label: string; note: string };
 const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const two = (v: number) => String(v).padStart(2, '0');
 function parseDay(ISO: string) {
@@ -78,6 +85,7 @@ export function sampleCard(product: ProductKey, patch: Partial<CardData>): CardD
     events: [],
     cover: '',
     photos: [],
+    shots: [],
     schedule: [],
     dressColors: [],
     texts: {},

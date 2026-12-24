@@ -1,11 +1,11 @@
 'use client';
-import { type UserDTO, APIError, getErrorMessage, request, routes, useAuth, useCallAPI, useConfirm } from '@/app/shared';
-import { type PackKey, creditPacks, formatVND, packByKey } from './packs';
+import { type UserDTO, APIError, getErrorMessage, request, routes, useAuth, useCallAPI, useConfirm, usePrices } from '@/app/_components/shared';
 import { formatDateTime as formatTime } from '@/app/invitation/API';
+import { type PackKey, formatVND, packByKey } from './packs';
 import { Button, CopyButton, Skeleton } from '@mantine/core';
 import { useCallback, useEffect, useState } from 'react';
 import { IconArrowRight } from '@tabler/icons-react';
-import { products } from '@/app/products';
+import { products } from '@/app/_lib/products';
 import styles from './page.module.css';
 import Link from 'next/link';
 type OrderStatus = 'pending' | 'paid' | 'expired' | 'cancelled';
@@ -124,6 +124,7 @@ function PaymentPanel({ initial, onPaid, onCancel, onRestart }: { initial: Order
 }
 export function BuyCredits() {
   const confirm = useConfirm();
+  const { costs, packs } = usePrices().value;
   const { refreshUser } = useAuth();
   const onPaid = useCallback(() => void refreshUser(), [refreshUser]);
   const orders = useCallAPI(fetchOrders);
@@ -182,10 +183,10 @@ export function BuyCredits() {
           <>
             <h2 className={styles.heading}>Chọn Gói V</h2>
             <p className={styles.note}>
-              V Chỉ Trừ Khi Đăng Thiệp Lần Đầu: {products.map((product) => `${product.short} ${product.credits}`).join(' · ')}. V Không Hết Hạn. Mỗi Lần Chỉ Có Một Đơn Chờ Thanh Toán
+              V Chỉ Trừ Khi Đăng Thiệp Lần Đầu: {products.map((product) => `${product.short} ${costs[product.key]}`).join(' · ')}. V Không Hết Hạn. Mỗi Lần Chỉ Có Một Đơn Chờ Thanh Toán
             </p>
             <div className={styles.packs} role="radiogroup" aria-label="Gói V">
-              {creditPacks.map((item) => (
+              {packs.map((item) => (
                 <button key={item.key} type="button" role="radio" aria-checked={pack === item.key} className={styles.pack} disabled={busy} onClick={() => setPack(item.key)}>
                   <span className={styles.packCredits}>{item.credits} V</span>
                   <span className={styles.packPrice}>{formatVND(item.amount)} VNĐ</span>

@@ -1,17 +1,27 @@
 'use client';
 import { type CardModule, cardDesigns } from '../cards/Registry';
 import { designs, type DesignModule } from '../designs/Registry';
+import type { CardData, CardModuleInfo } from '../cards/kit';
+import { hasOpening, openings } from '../opening/Registry';
+import { OpeningLayer } from '../opening/OpeningLayer';
+import type { OpeningConfig } from '../opening/types';
 import { loadSheet, retheme } from '../cards/theme';
 import { type TemplateData, useX } from './Fill';
 import { TemplateFrame } from './TemplateFrame';
-import type { CardData } from '../cards/kit';
+import { MotionLayer } from '../motion/Motion';
 import { useEffect, useState } from 'react';
 type Loaded = { key: string; kind: 'wedding'; mod: DesignModule } | { key: string; kind: 'card'; mod: CardModule };
-type DesignTexts = { texts: Record<string, string>; labels: Record<string, string> };
-function Render({ mod, data }: { mod: DesignModule; data: TemplateData | null }) {
+type DesignTexts = { texts: Record<string, string>; labels: Record<string, string>; linked: string[]; modules: CardModuleInfo[]; lock: boolean };
+function Render({ mod, data, motion, opening }: { mod: DesignModule; data: TemplateData | null; motion: boolean; opening: OpeningConfig | null }) {
   const x = useX(data, mod.meta);
   const Design = mod.default;
-  return <Design x={x} />;
+  return (
+    <>
+      <Design x={x} />
+      {motion && mod.motion && !data?.edit && <MotionLayer motion={opening ? { ...mod.motion, intro: undefined } : mod.motion} data={data} />}
+      {motion && opening && !data?.edit && <OpeningLayer config={opening} data={data} />}
+    </>
+  );
 }
 const owns = (record: object, key: string) => Object.prototype.hasOwnProperty.call(record, key);
 const isCardDesign = (key: string) => owns(cardDesigns, key);
@@ -41,7 +51,7 @@ export function useDesignMeta(key: string): DesignTexts | null {
   useEffect(() => {
     let alive = true;
     void load(key)?.then((result) => {
-      if (alive) setLoaded({ key, meta: { texts: result.mod.meta.texts, labels: result.kind === 'card' ? result.mod.meta.labels : {} } });
+      if (alive) setLoaded({ key, meta: { texts: result.mod.meta.texts, labels: result.kind === 'card' ? result.mod.meta.labels : {}, linked: result.kind === 'wedding' ? (result.mod.meta.linked ?? []) : [], modules: result.kind === 'card' ? (result.mod.meta.modules ?? []) : [], lock: result.kind === 'card' && !!result.mod.meta.lock } });
     });
     return () => {
       alive = false;
@@ -54,11 +64,13 @@ export function TemplateView({
   data,
   title,
   onReady,
+  motion = false,
 }: {
   templateKey: string;
   data: TemplateData | CardData | null;
   title: string;
   onReady?: (win: Window) => void;
+  motion?: boolean;
 }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   useEffect(() => {
@@ -70,7 +82,20 @@ export function TemplateView({
       alive = false;
     };
   }, [templateKey]);
-  const current = loaded && loaded.key === templateKey ? loaded : null;
+  const [opening, setOpening] = useState<{ key: string; config: OpeningConfig | null } | null>(null);
+  const wantOpening = motion && hasOpening(templateKey);
+  useEffect(() => {
+    if (!wantOpening) return;
+    let alive = true;
+    openings[templateKey]()
+      .then((m) => alive && setOpening({ key: templateKey, config: m.default }))
+      .catch(() => alive && setOpening({ key: templateKey, config: null }));
+    return () => {
+      alive = false;
+    };
+  }, [templateKey, wantOpening]);
+  const cover = wantOpening && opening?.key === templateKey ? opening.config : null;
+  const current = loaded && loaded.key === templateKey && (!wantOpening || opening?.key === templateKey) ? loaded : null;
   const hue = current?.kind === 'card' && data && 'product' in data ? data.hue : null;
   const theme = useTheme(current?.kind === 'card' ? current.mod.meta.css : null, hue);
   if (!current) return null;
@@ -80,7 +105,7 @@ export function TemplateView({
     const Design = current.mod.default;
     content = <Design data={data && 'product' in data ? data : null} />;
   } else {
-    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} />;
+    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} motion={motion} opening={cover} />;
   }
   return (
     <TemplateFrame key={templateKey} css={css} bodyClass={bodyClass} title={title} onReady={onReady} themeCSS={theme.css} ready={theme.ready}>

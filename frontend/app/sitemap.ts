@@ -1,6 +1,6 @@
-import { siteURL } from '@/app/environment';
+import { siteURL } from '@/app/_lib/environment';
+import { products } from '@/app/_lib/products';
 import type { MetadataRoute } from 'next';
-import { products } from '@/app/products';
 const paths = ['/', ...products.filter((p) => p.path !== '/').map((p) => p.path), '/templates', '/pricing', '/weddingGuide', '/guide', '/contact', '/terms', '/privacy'];
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

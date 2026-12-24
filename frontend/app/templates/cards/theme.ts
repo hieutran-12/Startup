@@ -126,8 +126,11 @@ export function loadSheet(href: string) {
   let sheet = sheets.get(href);
   if (!sheet) {
     sheet = fetch(href)
-      .then((response) => (response.ok ? response.text() : ''))
-      .catch(() => '');
+      .then((response) => (response.ok ? response.text() : Promise.reject(new Error(`${response.status}`))))
+      .catch(() => {
+        sheets.delete(href);
+        return '';
+      });
     sheets.set(href, sheet);
   }
   return sheet;

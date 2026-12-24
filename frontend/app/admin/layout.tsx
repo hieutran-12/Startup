@@ -1,4 +1,4 @@
-import { RequireAuth } from '@/app/shared';
+import { RequireAuth } from '@/app/_components/shared';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import '@mantine/charts/styles.css';

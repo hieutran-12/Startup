@@ -1,5 +1,6 @@
 from app.modules.admin.schemas import AdminOrderPage, AdminPaymentResponse, AdminPaymentPage, AdminUserDetail, AdminUserPage, CreditAdjust, OrderFilter, OverviewResponse, PaymentCredit, PaymentDismiss, PaymentFilter, SeriesResponse
-from app.modules.templates.service import FeaturedTemplates, FeaturedUpdate, setFeatured
+from app.modules.templates.service import FeaturedUpdate, HiddenUpdate, TemplateStats, setFeatured, setHidden, templateStats
+from app.modules.products.pricing import PriceList, PriceUpdate, setPrices
 from app.core.deps import AdminUser, getAdminUser
 from fastapi import APIRouter, Depends, Query
 from app.modules.admin import service
@@ -12,9 +13,18 @@ Day = Annotated[date | None, Query()]
 @router.get("/overview", response_model=OverviewResponse)
 def overview() -> OverviewResponse:
   return service.overview()
-@router.put("/featuredTemplates", response_model=FeaturedTemplates)
-def featuredTemplates(data: FeaturedUpdate) -> FeaturedTemplates:
+@router.get("/templates", response_model=TemplateStats)
+def templates() -> TemplateStats:
+  return templateStats()
+@router.put("/featuredTemplates", response_model=TemplateStats)
+def featuredTemplates(data: FeaturedUpdate) -> TemplateStats:
   return setFeatured(data)
+@router.put("/hiddenTemplates", response_model=TemplateStats)
+def hiddenTemplates(data: HiddenUpdate) -> TemplateStats:
+  return setHidden(data)
+@router.put("/prices", response_model=PriceList)
+def savePrices(data: PriceUpdate) -> PriceList:
+  return setPrices(data)
 @router.get("/series", response_model=SeriesResponse)
 def series(days: Annotated[int, Query(ge=7, le=90)] = 30) -> SeriesResponse:
   return service.series(days)

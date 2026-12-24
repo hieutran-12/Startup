@@ -1,0 +1,9 @@
+export const awayAt = 500;
+export const doneAt = 1300;
+export const watchdog = 2600;
+export const burstCount = 32;
+export const ambientCount = 12;
+export const readyTimeout = 800;
+export const giveUp = 6000;
+export const autoscrollDelay = 2000;
+export const autoscrollSpeed = 50;

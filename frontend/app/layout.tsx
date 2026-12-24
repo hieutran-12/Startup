@@ -1,6 +1,3 @@
-import { ColorSchemeScript } from '@mantine/core';
-import type { ReactNode } from 'react';
-import type { Metadata } from 'next';
 import '@mantine/core/styles.css';
 import '@mantine/dates/styles.css';
 import '@fontsource/cormorant-garamond/500.css';
@@ -11,10 +8,13 @@ import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import './globals.css';
-import { productScript } from '@/app/products';
-import { siteURL } from '@/app/environment';
-import { Providers } from '@/app/shared';
-import { shareImage } from '@/app/seo';
+import { Providers } from '@/app/_components/shared';
+import { productScript } from '@/app/_lib/products';
+import { ColorSchemeScript } from '@mantine/core';
+import { siteURL } from '@/app/_lib/environment';
+import { shareImage } from '@/app/_lib/seo';
+import type { ReactNode } from 'react';
+import type { Metadata } from 'next';
 export const metadata: Metadata = {
   metadataBase: new URL(siteURL),
   applicationName: 'Vows',
