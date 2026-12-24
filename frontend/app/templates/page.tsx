@@ -1,5 +1,6 @@
 import { categoryLabels, templateByKey, templatesOf, withFeatured } from './catalog';
 import { loadFeatured } from './featured';
+import { loadPrices } from '@/app/loadPrices';
 import { isProductKey, productByKey, products } from '@/app/products';
 import { pageMeta, templateCount } from '@/app/seo';
 import { Heart, TemplateGallery } from './gallery';
@@ -17,9 +18,10 @@ const hrefOf = (product: string, category?: string) => {
 };
 export default async function TemplatesPage({ searchParams }: { searchParams: Promise<{ product?: string; category?: string; template?: string }> }) {
   const { product: productParam, category, template } = await searchParams;
-  const opened = template ? templateByKey.get(template) : undefined;
+  const [order, { costs }] = await Promise.all([loadFeatured(), loadPrices()]);
+  const opened = template && !order.hidden.includes(template) ? templateByKey.get(template) : undefined;
   const product = productByKey[isProductKey(productParam) ? productParam : (opened?.product ?? 'wedding')];
-  const entries = withFeatured(templatesOf(product.key), await loadFeatured());
+  const entries = withFeatured(templatesOf(product.key), order);
   const looks = Object.entries(categoryLabels).filter(([key]) => entries.some((t) => t.category === key));
   const active = category && looks.some(([key]) => key === category) ? category : '';
   return (
@@ -33,7 +35,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
         </p>
         <h1 className={styles.title}>Kho Mẫu {product.name}</h1>
         <p className={styles.lead}>
-          {entries.length} Mẫu {product.name} · {product.forWhom} · {product.credits} V Khi Đăng.
+          {entries.length} Mẫu {product.name} · {product.forWhom} · {costs[product.key]} V Khi Đăng.
         </p>
         <p className={styles.ornament} aria-hidden="true">
           <span />

@@ -7,9 +7,11 @@ import { type Envelope, SplitEnvelopeIntro } from './SplitEnvelopeIntro';
 import { type PhotoStrip, PhotoStripIntro } from './PhotoStripIntro';
 import { type PhotoCover, PhotoCoverIntro } from './PhotoCoverIntro';
 import { type Curtain, CurtainIntro } from './CurtainIntro';
+import { type InvitationCard, InvitationCardIntro } from './InvitationCardIntro';
+import { type OldEnvelope, OldEnvelopeIntro } from './OldEnvelopeIntro';
 type Palette = { from: string; via: string; to: string; card: string; text: string; buttonText: string; glow: string; font: string };
 type Theme = 'songHyRed' | 'songlongRed' | 'songlongLam';
-export type Motion = { reveal?: 'slide' | 'rise' | 'fx'; intro?: { theme: Theme; palette: Palette; groom: string; bride: string; date: string }; cover?: CoverSpec; door?: Door; envelope?: Envelope; photoStrip?: PhotoStrip; photoCover?: PhotoCover; curtain?: Curtain };
+export type Motion = { reveal?: 'slide' | 'rise' | 'fx'; intro?: { theme: Theme; palette: Palette; groom: string; bride: string; date: string }; cover?: CoverSpec; door?: Door; envelope?: Envelope; photoStrip?: PhotoStrip; photoCover?: PhotoCover; curtain?: Curtain; card?: InvitationCard; oldEnvelope?: OldEnvelope };
 const qellia = '"Fz Qellia", "Cormorant Garamond", serif';
 const aghita = '"Fz Aghita", "Cormorant Garamond", "Baskerville", "Times New Roman", serif';
 export const palettes = {
@@ -269,12 +271,16 @@ export function MotionLayer({ motion, data }: { motion: Motion; data: TemplateDa
   const envelope = motion.envelope && doc?.defaultView && !reduced(doc.defaultView) ? motion.envelope : null;
   // Giảm chuyển động: bản gốc vẫn hiện màn này (CSS tắt hoạt ảnh, chạm là gỡ), nên không lọc ở đây.
   const curtain = motion.curtain && doc?.defaultView && !reduced(doc.defaultView) ? motion.curtain : null;
+  const card = motion.card && doc?.defaultView && !reduced(doc.defaultView) ? motion.card : null;
+  const oldEnvelope = motion.oldEnvelope && doc?.defaultView && !reduced(doc.defaultView) ? motion.oldEnvelope : null;
   const photoStrip = motion.photoStrip;
   const photoCover = motion.photoCover;
   return (
     <>
       <span ref={setAnchor} hidden />
       {curtain && doc && <CurtainIntro curtain={curtain} />}
+      {card && doc && <InvitationCardIntro card={card} data={data} doc={doc} />}
+      {oldEnvelope && doc && <OldEnvelopeIntro envelope={oldEnvelope} data={data} doc={doc} />}
       {photoCover && doc && <PhotoCoverIntro cover={photoCover} data={data} doc={doc} />}
       {photoStrip && doc && <PhotoStripIntro strip={photoStrip} data={data} doc={doc} />}
       {envelope && doc && <SplitEnvelopeIntro envelope={envelope} data={data} doc={doc} />}

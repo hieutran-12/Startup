@@ -1,5 +1,5 @@
 'use client';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, cloneElement, isValidElement, useEffect, useRef } from 'react';
 import type { X } from './Fill';
 export function Canvas({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,28 +20,38 @@ export function Canvas({ children }: { children: ReactNode }) {
     </div>
   );
 }
+// Ở màn chỉnh sửa, x.f / x.countdown trả về thẻ <span data-edit> bọc chữ thay vì chuỗi: đọc & sửa chữ bên trong mà vẫn giữ dấu chạm để sửa
+const textOf = (v: ReactNode) => (typeof v === 'string' ? v : isValidElement<{ children?: ReactNode }>(v) && typeof v.props.children === 'string' ? v.props.children : null);
+function mapText(v: ReactNode, change: (text: string) => string): ReactNode {
+  const text = textOf(v);
+  if (text === null) return v;
+  return isValidElement(v) ? cloneElement(v, undefined, change(text)) : change(text);
+}
 export const hm = (v: ReactNode, fmt: string) =>
-  typeof v === 'string'
-    ? v.replace(/(\d{1,2}):(\d{2})/, (_, h: string, m: string) =>
-        (fmt.includes('{M}') || m === '00' ? fmt : `${fmt}{M}`).replace('{H}', h.padStart(2, '0')).replace('{h}', String(Number(h))).replace('{M}', m),
-      )
-    : v;
-export function lunarLine(v: ReactNode, orig: string) {
-  if (typeof v !== 'string' || v === orig) return v;
+  mapText(v, (text) =>
+    text.replace(/(\d{1,2}):(\d{2})/, (_, h: string, m: string) =>
+      (fmt.includes('{M}') || m === '00' ? fmt : `${fmt}{M}`).replace('{H}', h.padStart(2, '0')).replace('{h}', String(Number(h))).replace('{M}', m),
+    ),
+  );
+export const lunarLine = (v: ReactNode, orig: string) => mapText(v, (text) => lunarText(text, orig));
+function lunarText(v: string, orig: string) {
+  if (v === orig) return v;
   const [, open = '', body = '', close = ''] = /^(\s*\(\s*)?(.*?)(\s*\)\s*)?$/su.exec(orig) ?? [];
   const text = body === body.toUpperCase() ? v.toUpperCase() : /^\p{Ll}/u.test(body) ? v.charAt(0).toLowerCase() + v.slice(1) : v;
   return `${open}${text}${close}`;
 }
 export function countParts(x: X, sample: string[]) {
   const v = x.countdown('');
-  if (typeof v !== 'string') return sample;
-  const m = v.match(/\d+/g);
+  const text = textOf(v) ?? '';
+  if (!text && typeof v !== 'string') return sample;
+  const m = text.match(/\d+/g);
   return m?.length === 4 ? m : ['0', '0', '0', '0'];
 }
 export function monthOf(x: X, sample: string): [number, number] {
   let out = sample;
   x.f('CalendarTitle', '2000-01', '2000-01-15', (v) => {
-    if (typeof v === 'string' && /^\d{4}-\d{2}$/.test(v)) out = v;
+    const text = textOf(v);
+    if (text && text !== '2000-01' && /^\d{4}-\d{2}$/.test(text)) out = text;
     return null;
   });
   const [y, m] = out.split('-').map(Number);

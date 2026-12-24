@@ -229,7 +229,7 @@ export function TemplatePicker({ entries, selected, onSelect }: { entries: Templ
               <Thumb entry={e} />
               <span className={styles.meta}>
                 <span className={styles.metaText}>
-                  {e.featured && <span className={styles.hot}>Nổi Bật</span>}
+                  {(e.hot || e.featured) && <span className={styles.hot}>{e.hot ? 'Hot' : 'Nổi Bật'}</span>}
                   <span className={styles.name}>{motif}</span>
                   {detail && (
                     <span className={styles.cat}>
@@ -291,7 +291,7 @@ export function TemplateGallery({ entries, initial }: { entries: TemplateInfo[];
                 <Thumb entry={e} />
                 <span className={styles.meta}>
                   <span className={styles.metaText}>
-                    {e.featured && <span className={styles.hot}>Nổi Bật</span>}
+                    {(e.hot || e.featured) && <span className={styles.hot}>{e.hot ? 'Hot' : 'Nổi Bật'}</span>}
                     <span className={styles.name}>{motif}</span>
                     {detail && (
                       <span className={styles.cat}>

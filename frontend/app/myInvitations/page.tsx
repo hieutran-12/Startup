@@ -110,14 +110,13 @@ export default function InvitationsPage() {
                   </Button>
                   <Button
                     component={Link}
-                    href={guestPath(inv.slug)}
+                    href={isPublished(inv) ? guestPath(inv.slug) : `${routes.invitationPreview}/${inv.ID}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     color="pink"
                     radius="md"
-                    disabled={!isPublished(inv)}
                   >
-                    Xem Thiệp
+                    {isPublished(inv) ? 'Xem Thiệp' : 'Xem Trước'}
                   </Button>
                 </Group>
               </Stack>

@@ -144,7 +144,7 @@ function renderTitle(inv: PublicInvitationDTO) {
   if (inv.product === 'birthday') return `Sinh Nhật ${trim(celebrant.displayName) || trim(celebrant.fullName)}`.trim();
   return trim(card.recipient) ? `Gửi ${trim(card.recipient)}` : 'Tấm Thiệp Dành Cho Bạn';
 }
-const markStyle = (mark: string) => `:root{--vowsMark:${mark}}[data-edit]{cursor:pointer;outline:1.5px dashed rgba(var(--vowsMark),.8);outline-offset:2px;border-radius:3px;box-shadow:0 0 0 2px rgba(255,255,255,.4);transition:outline-color .15s,box-shadow .15s}[data-edit]:hover{outline:2px solid rgb(var(--vowsMark));box-shadow:0 0 0 5px rgba(var(--vowsMark),.22)}[data-edit][data-empty]{outline-style:dotted;opacity:.85}[data-edit][data-missing]{outline:2.5px dashed rgb(var(--vowsMark));animation:vowsMissing 1.6s ease-in-out infinite}img{cursor:pointer}img[src^="/templates/photos/"]{outline:2px dotted rgba(var(--vowsMark),.9);outline-offset:-4px}@keyframes vowsMissing{50%{box-shadow:0 0 0 6px rgba(var(--vowsMark),.35)}}@media (prefers-reduced-motion:reduce){[data-edit]{animation:none!important;transition:none!important}}`;
+const markStyle = (mark: string) => `:root{--vowsMark:${mark}}[data-edit]{pointer-events:auto!important;cursor:pointer;outline:1.5px dashed rgba(var(--vowsMark),.8);outline-offset:2px;border-radius:3px;box-shadow:0 0 0 2px rgba(255,255,255,.4);transition:outline-color .15s,box-shadow .15s}[data-edit]:hover{outline:2px solid rgb(var(--vowsMark));box-shadow:0 0 0 5px rgba(var(--vowsMark),.22)}[data-edit][data-empty]{outline-style:dotted;opacity:.85}[data-edit][data-missing]{outline:2.5px dashed rgb(var(--vowsMark));animation:vowsMissing 1.6s ease-in-out infinite}img{cursor:pointer}img[src^="/templates/photos/"]{outline:2px dotted rgba(var(--vowsMark),.9);outline-offset:-4px}@keyframes vowsMissing{50%{box-shadow:0 0 0 6px rgba(var(--vowsMark),.35)}}@media (prefers-reduced-motion:reduce){[data-edit]{animation:none!important;transition:none!important}}`;
 const activeStyle = (target: string) => `[data-edit="${target.replace(/["\\]/g, '')}"]{outline:2.5px solid rgb(var(--vowsMark))!important;box-shadow:0 0 0 6px rgba(var(--vowsMark),.25)!important;animation:none!important;opacity:1!important}`;
 function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | undefined, active: string | null | undefined) {
   const pick = useRef(onPick);
@@ -161,8 +161,12 @@ function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | u
     doc.head.append(style);
     const onClick = (e: MouseEvent) => {
       const node = (e.target as Node | null)?.nodeType === 1 ? (e.target as Element) : null;
-      const marked = node?.closest('[data-edit]');
       const image = node?.closest('img');
+      const source = image?.getAttribute('src') ?? '';
+      const decor = !image || (source.startsWith('/templates/') && !source.startsWith('/templates/photos/') && !source.includes('#vows'));
+      // Hoa lá & khung trang trí hay nằm đè lên chữ: chạm trúng chúng thì tìm chữ sửa được ngay bên dưới
+      const below = () => doc.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest('[data-edit]')).find(Boolean);
+      const marked = node?.closest('[data-edit]') ?? (decor && (e.clientX || e.clientY) ? below() : null);
       const slot = /#vows(Cover|GroomPhoto|BridePhoto)$/.exec(image?.getAttribute('src') ?? '');
       const target = marked?.getAttribute('data-edit') ?? (image ? (slot ? `media:${slot[1]}` : 'media') : null);
       if (target || node?.closest('a')) {

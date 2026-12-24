@@ -1,12 +1,15 @@
 'use client';
 import { ActionIcon, Alert, AppShell, Badge, Burger, Button, Card, Grid, Group, LoadingOverlay, Modal, NavLink, NumberInput, SegmentedControl, Select, SimpleGrid, Skeleton, Stack, Table, Text, TextInput, ThemeIcon, Title, Tooltip } from '@mantine/core';
-import { IconAlertCircle, IconArrowRight, IconCash, IconChevronLeft, IconChevronRight, IconHeart, IconHome, IconLayoutDashboard, IconLogout, IconReceipt2, IconSearch, IconShoppingBag, IconStar, IconUsers } from '@tabler/icons-react';
+import { IconAlertCircle, IconArrowRight, IconCash, IconChartBar, IconChevronLeft, IconChevronRight, IconCoin, IconEye, IconHeart, IconHome, IconLayoutDashboard, IconLogout, IconReceipt2, IconSearch, IconShoppingBag, IconStar, IconUsers } from '@tabler/icons-react';
 import { BrandLogo, NotFoundPage, getErrorMessage, request, useAuth, useCallAPI, useConfirm } from '@/app/shared';
-import { previewPath, templateByKey, templatesOf, withFeatured } from '@/app/templates/catalog';
+import { templateByKey, templatesOf, withFeatured } from '@/app/templates/catalog';
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { type ProductKey, productByKey, products } from '@/app/products';
 import { formatDateTime as formatTime } from '@/app/invitation/API';
-import { creditPacks, formatVND } from '@/app/account/packs';
+import { type CreditPack, type PackKey, creditPacks, formatVND } from '@/app/account/packs';
+import type { PricesDTO } from '@/app/prices';
+import { Thumb } from '@/app/templates/gallery';
+import { usePrices } from '@/app/live';
 import { AreaChart, BarChart } from '@mantine/charts';
 import { DatePickerInput } from '@mantine/dates';
 import { useDisclosure } from '@mantine/hooks';
@@ -15,7 +18,9 @@ import Link from 'next/link';
 import dayjs from 'dayjs';
 import 'dayjs/locale/vi';
 type OverviewDTO = { users: number; invitations: number; publishedInvitations: number; paidOrders: number; revenue: number; revenueThisMonth: number; pendingPayments: number; publishedByProduct: Record<string, number> };
-type SeriesPoint = { day: string; revenue: number; users: number; orders: number };
+type CountField = 'users' | 'orders' | 'pageViews' | 'visitors' | 'cardViews';
+type SeriesPoint = { day: string; revenue: number } & Record<CountField, number>;
+type TemplateStatsDTO = { keys: string[]; hidden: string[]; uses: Record<string, number> };
 type PaymentStatus = 'credited' | 'pending' | 'dismissed';
 type PaymentDTO = { sepayID: number; amount: number; content: string; orderCode: string | null; gateway: string | null; referenceCode: string | null; transactionDate: string | null; status: PaymentStatus; note: string | null; resolvedBy: string | null; resolvedAt: string | null; createdAt: string };
 type AdminUserDTO = { ID: string; email: string; username: string; credits: number; hasPassword: boolean; googleLinked: boolean; createdAt: string };
@@ -34,8 +39,11 @@ const queryOf = (params: Record<string, string | null>) => new URLSearchParams(O
 const rangeParams = ([start, end]: Range) => ({ start: start ? dayjs(start).format('YYYY-MM-DD') : null, end: end ? dayjs(end).format('YYYY-MM-DD') : null });
 const adminService = {
   overview: (signal: AbortSignal) => request<OverviewDTO>('/admin/overview', { signal }).then((r) => r.data),
-  featured: (signal: AbortSignal) => request<{ keys: string[] }>(`/templates/featured?fresh=${Date.now()}`, { signal, auth: false }).then((r) => r.data.keys),
-  setFeatured: (keys: string[]) => request<{ keys: string[] }>('/admin/featuredTemplates', { method: 'PUT', body: { keys } }).then((r) => r.data.keys),
+  templates: (signal: AbortSignal) => request<TemplateStatsDTO>('/admin/templates', { signal }).then((r) => r.data),
+  setFeatured: (keys: string[]) => request<TemplateStatsDTO>('/admin/featuredTemplates', { method: 'PUT', body: { keys } }).then((r) => r.data),
+  setHidden: (keys: string[]) => request<TemplateStatsDTO>('/admin/hiddenTemplates', { method: 'PUT', body: { keys } }).then((r) => r.data),
+  prices: (signal: AbortSignal) => request<PricesDTO>(`/prices?fresh=${Date.now()}`, { signal, auth: false }).then((r) => r.data),
+  setPrices: (body: PricesDTO) => request<PricesDTO>('/admin/prices', { method: 'PUT', body }).then((r) => r.data),
   series: (signal: AbortSignal, days: number) => request<{ points: SeriesPoint[] }>(`/admin/series?days=${days}`, { signal }).then((r) => r.data.points),
   payments: (signal: AbortSignal, filters: PaymentFilters, cursor: string | null) => request<PageDTO<PaymentDTO>>(`/admin/payments?${queryOf({ show: filters.show, ...rangeParams(filters.range), cursor })}`, { signal }).then((r) => r.data),
   creditPayment: (sepayID: number, body: { account: string; credits: number; note: string }) => request<PaymentDTO>(`/admin/payments/${sepayID}/credit`, { method: 'POST', body }).then((r) => r.data),
@@ -48,7 +56,7 @@ const adminService = {
 const paymentLabels: Record<PaymentStatus, [string, string]> = { pending: ['Chờ Xử Lý', 'orange'], credited: ['Đã Cộng', 'green'], dismissed: ['Bỏ Qua', 'gray'] };
 const orderLabels: Record<OrderStatus, [string, string]> = { pending: ['Chờ Thanh Toán', 'orange'], paid: ['Đã Thanh Toán', 'green'], expired: ['Hết Hạn', 'gray'], cancelled: ['Đã Hủy', 'gray'] };
 const reasonLabels: Record<CreditEntryDTO['reason'], string> = { purchase: 'Mua V', publish: 'Đăng Thiệp', adjustment: 'Điều Chỉnh' };
-const guessCredits = (amount: number) => [...creditPacks].reverse().find((pack) => amount >= pack.amount)?.credits ?? 0;
+const guessCredits = (packs: CreditPack[], amount: number) => [...packs].sort((a, b) => b.amount - a.amount).find((pack) => amount >= pack.amount)?.credits ?? 0;
 function useLoad<A extends unknown[], T>(fn: (signal: AbortSignal, ...args: A) => Promise<T>, ...args: A) {
   const call = useCallAPI(fn);
   const { run } = call;
@@ -173,7 +181,7 @@ const axisProps = { tickLine: 'y' as const, gridAxis: 'y' as const, strokeDashar
 function RevenueChart({ points }: { points: SeriesPoint[] }) {
   return <AreaChart h={240} data={points.map((p) => ({ day: dayLabel(p.day), revenue: p.revenue }))} dataKey="day" series={[{ name: 'revenue', label: 'Doanh Thu', color: chartColor }]} curveType="monotone" withDots={false} fillOpacity={0.25} valueFormatter={(v) => `${formatVND(v)}đ`} yAxisProps={{ tickFormatter: compact, width: 48 }} {...axisProps} />;
 }
-function CountChart({ points, field, label }: { points: SeriesPoint[]; field: 'users' | 'orders'; label: string }) {
+function CountChart({ points, field, label }: { points: SeriesPoint[]; field: CountField; label: string }) {
   return <BarChart h={220} data={points.map((p) => ({ day: dayLabel(p.day), [field]: p[field] }))} dataKey="day" series={[{ name: field, label, color: chartColor }]} valueFormatter={(v) => String(v)} yAxisProps={{ allowDecimals: false, width: 32 }} barProps={{ radius: [4, 4, 0, 0] }} maxBarWidth={28} {...axisProps} />;
 }
 function ProductShare({ counts }: { counts: Record<string, number> }) {
@@ -292,7 +300,9 @@ function ViewAll({ onClick }: { onClick: () => void }) {
 }
 function CreditPaymentForm({ payment, onDone }: { payment: PaymentDTO; onDone: () => void }) {
   const [account, setAccount] = useState('');
-  const [credits, setCredits] = useState<number | string>(guessCredits(payment.amount) || '');
+  const { packs } = usePrices().value;
+  const [typed, setCredits] = useState<number | string | null>(null);
+  const credits = typed ?? (guessCredits(packs, payment.amount) || '');
   const [note, setNote] = useState(`Chuyển Khoản ${formatVND(payment.amount)}đ${payment.orderCode ? ` · ${payment.orderCode}` : ''}`);
   const save = useCallAPI((_signal: AbortSignal, body: { account: string; credits: number; note: string }) => adminService.creditPayment(payment.sepayID, body));
   const valid = account.trim().length > 0 && Number(credits) >= 1 && note.trim().length > 0;
@@ -699,29 +709,50 @@ function OrdersTab() {
     </Stack>
   );
 }
-function FeaturedTab() {
-  const loaded = useLoad(adminService.featured);
+type OrderBy = 'site' | 'uses' | 'hidden';
+const sameList = (a: string[], b: string[]) => JSON.stringify(a) === JSON.stringify(b);
+function TemplatesTab() {
+  const loaded = useLoad(adminService.templates);
   const [keys, setKeys] = useState<string[] | null>(null);
+  const [hidden, setHidden] = useState<string[]>([]);
   const [product, setProduct] = useState<ProductKey>('wedding');
+  const [orderBy, setOrderBy] = useState<OrderBy>('site');
   const [query, setQuery] = useState('');
-  const save = useCallAPI((_signal: AbortSignal, next: string[]) => adminService.setFeatured(next));
+  const save = useCallAPI(async (_signal: AbortSignal, before: TemplateStatsDTO, featured: string[], hiding: string[]) => {
+    if (!sameList(featured, before.keys)) await adminService.setFeatured(featured);
+    if (!sameList(hiding, before.hidden)) await adminService.setHidden(hiding);
+    return true;
+  });
   const [saved, setSaved] = useState(false);
+  const reset = (data: TemplateStatsDTO) => {
+    setKeys(data.keys);
+    setHidden(data.hidden);
+  };
   useEffect(() => {
-    if (loaded.data) setKeys(loaded.data);
+    if (loaded.data) reset(loaded.data);
   }, [loaded.data]);
   const current = keys ?? [];
-  const dirty = !!loaded.data && JSON.stringify(current) !== JSON.stringify(loaded.data);
+  const uses = loaded.data?.uses ?? {};
+  const dirty = !!loaded.data && !!keys && (!sameList(current, loaded.data.keys) || !sameList(hidden, loaded.data.hidden));
+  const flip = (list: string[], key: string) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]);
   const toggle = (key: string) => {
     setSaved(false);
-    setKeys((list) => ((list ?? []).includes(key) ? (list ?? []).filter((k) => k !== key) : [...(list ?? []), key]));
+    setKeys(flip(current, key));
+  };
+  const toggleHidden = (key: string) => {
+    setSaved(false);
+    setHidden(flip(hidden, key));
   };
   const needle = query.trim().toLowerCase();
-  const entries = withFeatured(templatesOf(product), current).filter((entry) => !needle || entry.name.toLowerCase().includes(needle) || entry.key.toLowerCase().includes(needle));
+  const hot = Object.entries(uses).filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1]).map(([key]) => key);
+  const all = templatesOf(product);
+  const ordered = orderBy === 'uses' ? [...all].sort((a, b) => (uses[b.key] ?? 0) - (uses[a.key] ?? 0)) : withFeatured(all, { keys: current, hot, hidden: [] });
+  const entries = ordered.filter((entry) => (orderBy !== 'hidden' || hidden.includes(entry.key)) && (!needle || entry.name.toLowerCase().includes(needle) || entry.key.toLowerCase().includes(needle)));
   const picked = current.filter((key) => templateByKey.get(key)?.product === product);
+  const hiddenHere = hidden.filter((key) => templateByKey.get(key)?.product === product).length;
   const onSave = async () => {
-    const next = await save.run(current);
-    if (!next) return;
-    setSaved(true);
+    if (!loaded.data) return;
+    if (await save.run(loaded.data, current, hidden)) setSaved(true);
     void loaded.reload();
   };
   return (
@@ -730,18 +761,19 @@ function FeaturedTab() {
         <Group gap="sm" align="flex-end">
           <Select label="Loại Thiệp" data={products.map((item) => ({ value: item.key, label: item.name }))} value={product} onChange={(v) => v && setProduct(v as ProductKey)} allowDeselect={false} w={200} />
           <TextInput label="Tìm Mẫu" placeholder="Tên Mẫu" leftSection={<IconSearch size={16} />} value={query} onChange={(e) => setQuery(e.currentTarget.value)} w={220} />
+          <SegmentedControl value={orderBy} onChange={(v) => setOrderBy(v as OrderBy)} data={[{ value: 'site', label: 'Thứ Tự Trên Web' }, { value: 'uses', label: 'Dùng Nhiều Nhất' }, { value: 'hidden', label: 'Đang Ẩn' }]} />
         </Group>
         <Group gap="sm">
-          <Button variant="subtle" color="pink" disabled={!dirty || save.loading} onClick={() => setKeys(loaded.data)}>
+          <Button variant="subtle" color="pink" disabled={!dirty || save.loading} onClick={() => loaded.data && reset(loaded.data)}>
             Hoàn Tác
           </Button>
           <Button color="pink" loading={save.loading} disabled={!dirty} onClick={() => void onSave()}>
-            Lưu Mẫu Nổi Bật
+            Lưu Thay Đổi
           </Button>
         </Group>
       </Group>
       <Text fz="sm" c="dimmed">
-        Đang Chọn {picked.length} Mẫu {productByKey[product].name} · Bấm Vào Mẫu Để Chọn Hoặc Bỏ, Số Trên Mẫu Là Thứ Tự Hiện
+        {all.length} Mẫu {productByKey[product].name} · {picked.length} Mẫu Ghim Đầu · {hiddenHere} Mẫu Đang Ẩn. Bấm Vào Mẫu Để Ghim Hoặc Bỏ Ghim, Số Trên Mẫu Là Thứ Tự Ghim. Sau Mẫu Ghim Là Mẫu Được Dùng Nhiều, Rồi Đến Các Mẫu Còn Lại
       </Text>
       {getErrorMessage(save.error) && <Alert color="red">{getErrorMessage(save.error)}</Alert>}
       {saved && !dirty && <Alert color="green">Đã Lưu, Trang Mẫu Thiệp Cập Nhật Trong Khoảng 1 Phút</Alert>}
@@ -749,25 +781,36 @@ function FeaturedTab() {
         {!keys ? (
           <Skeleton h={320} radius="md" />
         ) : entries.length === 0 ? (
-          <Empty>Không Tìm Thấy Mẫu</Empty>
+          <Empty>{orderBy === 'hidden' && !needle ? 'Không Có Mẫu Nào Đang Ẩn' : 'Không Tìm Thấy Mẫu'}</Empty>
         ) : (
           <SimpleGrid cols={{ base: 2, sm: 3, md: 4, lg: 6 }} spacing="md">
             {entries.map((entry) => {
               const order = picked.indexOf(entry.key);
+              const off = hidden.includes(entry.key);
               return (
-                <Card key={entry.key} withBorder radius="md" padding="xs" className={`${styles.card} ${styles.pick} ${order >= 0 ? styles.picked : ''}`} component="button" type="button" aria-pressed={order >= 0} onClick={() => toggle(entry.key)}>
-                  <img src={previewPath(entry.key)} alt={entry.name} loading="lazy" className={styles.preview} />
-                  <Group justify="space-between" wrap="nowrap" mt="xs" gap={6}>
-                    <Text fz="sm" fw={500} truncate>
-                      {entry.name}
+                <Card key={entry.key} withBorder radius="md" padding="xs" className={`${styles.card} ${order >= 0 ? styles.picked : ''}`}>
+                  <button type="button" className={`${styles.pickArea} ${off ? styles.off : ''}`} aria-pressed={order >= 0} aria-label={`Ghim ${entry.name}`} onClick={() => toggle(entry.key)}>
+                    <Thumb entry={entry} />
+                    <Group justify="space-between" wrap="nowrap" mt="xs" gap={6}>
+                      <Text fz="sm" fw={500} truncate>
+                        {entry.name}
+                      </Text>
+                      {order >= 0 ? (
+                        <Badge color="pink" variant="filled" circle>
+                          {order + 1}
+                        </Badge>
+                      ) : (
+                        <IconStar size={18} color="var(--cdRose)" />
+                      )}
+                    </Group>
+                  </button>
+                  <Group justify="space-between" wrap="nowrap" mt={4} gap={6}>
+                    <Text fz="xs" c="dimmed">
+                      {uses[entry.key] ?? 0} Lượt Dùng
                     </Text>
-                    {order >= 0 ? (
-                      <Badge color="pink" variant="filled" circle>
-                        {order + 1}
-                      </Badge>
-                    ) : (
-                      <IconStar size={18} color="var(--cdRose)" />
-                    )}
+                    <Button size="compact-xs" variant="subtle" color={off ? 'green' : 'gray'} aria-label={`${off ? 'Hiện' : 'Ẩn'} ${entry.name}`} onClick={() => toggleHidden(entry.key)}>
+                      {off ? 'Hiện Lại' : 'Ẩn'}
+                    </Button>
                   </Group>
                 </Card>
               );
@@ -778,13 +821,127 @@ function FeaturedTab() {
     </Stack>
   );
 }
-type Section = 'overview' | 'payments' | 'orders' | 'users' | 'templates';
+function PricesTab() {
+  const loaded = useLoad(adminService.prices);
+  const [draft, setDraft] = useState<PricesDTO | null>(null);
+  const [saved, setSaved] = useState(false);
+  const confirm = useConfirm();
+  const save = useCallAPI((_signal: AbortSignal, next: PricesDTO) => adminService.setPrices(next));
+  useEffect(() => {
+    if (loaded.data) setDraft(loaded.data);
+  }, [loaded.data]);
+  if (loaded.error) return <Alert color="red">{getErrorMessage(loaded.error)}</Alert>;
+  if (!draft || !loaded.data) return <Skeleton h={320} radius="md" />;
+  const base = loaded.data;
+  const creditsOK = (value: number) => Number.isInteger(value) && value >= 1 && value <= 10000;
+  const amountOK = (value: number) => Number.isInteger(value) && value >= 1000 && value <= 100000000;
+  const valid = products.every((p) => creditsOK(draft.products[p.key])) && creditPacks.every((p) => creditsOK(draft.packs[p.key].credits) && amountOK(draft.packs[p.key].amount));
+  const dirty = JSON.stringify(draft) !== JSON.stringify(base);
+  const change = (next: PricesDTO) => {
+    setSaved(false);
+    setDraft(next);
+  };
+  const setPack = (key: PackKey, part: Partial<{ credits: number; amount: number }>) => change({ ...draft, packs: { ...draft.packs, [key]: { ...draft.packs[key], ...part } } });
+  const onSave = async () => {
+    const lines = [
+      ...products.filter((p) => draft.products[p.key] !== base.products[p.key]).map((p) => `${p.name}: ${base.products[p.key]} V → ${draft.products[p.key]} V`),
+      ...creditPacks.filter((p) => JSON.stringify(draft.packs[p.key]) !== JSON.stringify(base.packs[p.key])).map((p) => `Gói ${base.packs[p.key].credits} V · ${formatVND(base.packs[p.key].amount)}đ → ${draft.packs[p.key].credits} V · ${formatVND(draft.packs[p.key].amount)}đ`),
+    ];
+    if (!(await confirm({ title: 'Đổi Giá?', message: `${lines.join('\n')}\n\nGiá Mới Áp Dụng Ngay Cho Lần Đăng & Đơn Mua V Tiếp Theo. Thiệp Đã Đăng & Đơn Đã Tạo Giữ Nguyên Giá Cũ`, confirmLabel: 'Đổi Giá' }))) return;
+    const next = await save.run(draft);
+    if (!next) return;
+    setSaved(true);
+    void loaded.reload();
+  };
+  return (
+    <Stack gap="lg">
+      <Group justify="flex-end" gap="sm">
+        <Button variant="subtle" color="pink" disabled={!dirty || save.loading} onClick={() => setDraft(base)}>
+          Hoàn Tác
+        </Button>
+        <Button color="pink" loading={save.loading} disabled={!dirty || !valid} onClick={() => void onSave()}>
+          Lưu Giá
+        </Button>
+      </Group>
+      {getErrorMessage(save.error) && <Alert color="red">{getErrorMessage(save.error)}</Alert>}
+      {saved && !dirty && <Alert color="green">Đã Lưu, Các Trang Cập Nhật Giá Trong Khoảng 1 Phút</Alert>}
+      <div>
+        <Text fw={600} mb="sm">
+          Giá Đăng Từng Loại Thiệp
+        </Text>
+        <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="md">
+          {products.map((product) => (
+            <NumberInput key={product.key} label={product.name} suffix=" V" min={1} max={10000} allowDecimal={false} allowNegative={false} value={draft.products[product.key]} error={creditsOK(draft.products[product.key]) ? undefined : 'Từ 1 Đến 10.000 V'} onChange={(v) => change({ ...draft, products: { ...draft.products, [product.key]: Number(v) } })} />
+          ))}
+        </SimpleGrid>
+      </div>
+      <div>
+        <Text fw={600} mb="sm">
+          Gói Mua V
+        </Text>
+        <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="md">
+          {creditPacks.map((pack, i) => {
+            const value = draft.packs[pack.key];
+            return (
+              <Card key={pack.key} withBorder radius="md" padding="md" className={styles.card}>
+                <Stack gap="sm">
+                  <Text fz="sm" fw={600}>
+                    Gói {i + 1}
+                  </Text>
+                  <NumberInput label="Số V" suffix=" V" min={1} max={10000} allowDecimal={false} allowNegative={false} value={value.credits} error={creditsOK(value.credits) ? undefined : 'Từ 1 Đến 10.000 V'} onChange={(v) => setPack(pack.key, { credits: Number(v) })} />
+                  <NumberInput label="Giá Bán" suffix="đ" thousandSeparator="." decimalSeparator="," min={1000} max={100000000} step={1000} allowDecimal={false} allowNegative={false} value={value.amount} error={amountOK(value.amount) ? undefined : 'Từ 1.000đ Đến 100.000.000đ'} onChange={(v) => setPack(pack.key, { amount: Number(v) })} />
+                  <Text fz="xs" c="dimmed">
+                    {creditsOK(value.credits) && amountOK(value.amount) ? `${formatVND(Math.round(value.amount / value.credits))}đ Mỗi V` : '—'}
+                  </Text>
+                </Stack>
+              </Card>
+            );
+          })}
+        </SimpleGrid>
+      </div>
+    </Stack>
+  );
+}
+function TrafficSection() {
+  const [days, setDays] = useState(30);
+  const series = useLoad(adminService.series, days);
+  const points = series.data ?? [];
+  const today = points[points.length - 1];
+  const sum = (key: CountField) => points.reduce((total, p) => total + p[key], 0);
+  const charts: { field: CountField; label: string; icon: ReactNode; note: string }[] = [
+    { field: 'pageViews', label: 'Lượt Xem Trang', icon: <IconEye size={24} />, note: 'Các Trang Của Vows, Không Tính Trang Quản Trị & Trang Thiệp' },
+    { field: 'visitors', label: 'Khách Ghé Thăm', icon: <IconUsers size={24} />, note: 'Mỗi Mạng Chỉ Tính 1 Lần Mỗi Ngày' },
+    { field: 'cardViews', label: 'Lượt Mở Thiệp', icon: <IconHeart size={24} />, note: 'Khách Mở Thiệp Đã Đăng' },
+  ];
+  return (
+    <Loading error={series.error}>
+      <Stack gap="lg">
+        <Group justify="flex-end">
+          <SegmentedControl value={String(days)} onChange={(v) => setDays(Number(v))} data={ranges.map((value) => ({ value: String(value), label: `${value} Ngày` }))} />
+        </Group>
+        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md">
+          {charts.map((item) => (
+            <KPI key={item.field} icon={item.icon} label={`${item.label} Hôm Nay`} value={today ? formatVND(today[item.field]) : '…'} caption={series.data ? `${formatVND(sum(item.field))} Trong ${days} Ngày Qua` : undefined} />
+          ))}
+        </SimpleGrid>
+        {charts.map((item) => (
+          <Panel key={item.field} title={`${item.label} Theo Ngày`} caption={item.note}>
+            {series.data ? <CountChart points={points} field={item.field} label={item.label} /> : <Skeleton h={220} radius="md" />}
+          </Panel>
+        ))}
+      </Stack>
+    </Loading>
+  );
+}
+type Section = 'overview' | 'traffic' | 'payments' | 'orders' | 'users' | 'prices' | 'templates';
 const sections: { key: Section; label: string; description: string; icon: ReactNode }[] = [
   { key: 'overview', label: 'Tổng Quan', description: 'Doanh Thu, Người Dùng & Thiệp Theo Thời Gian', icon: <IconLayoutDashboard size={20} /> },
+  { key: 'traffic', label: 'Lượt Truy Cập', description: 'Lượt Xem Trang, Khách Ghé Thăm & Lượt Mở Thiệp Theo Ngày', icon: <IconChartBar size={20} /> },
   { key: 'payments', label: 'Giao Dịch', description: 'Chuyển Khoản Nhận Qua SePay, Xử Lý Giao Dịch Thiếu Tiền Hoặc Sai Nội Dung', icon: <IconCash size={20} /> },
   { key: 'orders', label: 'Đơn Hàng', description: 'Đơn Mua V Theo Trạng Thái & Ngày Tạo', icon: <IconShoppingBag size={20} /> },
   { key: 'users', label: 'Người Dùng', description: 'Tìm Tài Khoản, Xem Lịch Sử & Điều Chỉnh V', icon: <IconUsers size={20} /> },
-  { key: 'templates', label: 'Mẫu Nổi Bật', description: 'Chọn Mẫu Thiệp Hiện Đầu Tiên Ở Kho Mẫu, Trang Từng Dịp & Trang Tạo Thiệp, Theo Đúng Thứ Tự Bạn Chọn', icon: <IconStar size={20} /> },
+  { key: 'prices', label: 'Giá', description: 'Giá Đăng Từng Loại Thiệp & Các Gói Mua V', icon: <IconCoin size={20} /> },
+  { key: 'templates', label: 'Mẫu Thiệp', description: 'Ghim Mẫu Lên Đầu, Xem Lượt Dùng & Ẩn Mẫu Khỏi Kho Mẫu. Thiệp Khách Đã Tạo Không Bị Ảnh Hưởng Khi Ẩn Mẫu', icon: <IconStar size={20} /> },
 ];
 const isSection = (value: string): value is Section => sections.some((item) => item.key === value);
 function AdminShell() {
@@ -859,12 +1016,14 @@ function AdminShell() {
             </Text>
           </div>
           {section === 'overview' && <OverviewSection go={go} overview={overview} />}
-          {section !== 'overview' && (
+          {section === 'traffic' && <TrafficSection />}
+          {section !== 'overview' && section !== 'traffic' && (
             <Card withBorder radius="md" padding="lg" className={styles.card}>
               {section === 'payments' && <PaymentsTab />}
               {section === 'orders' && <OrdersTab />}
               {section === 'users' && <UsersTab />}
-              {section === 'templates' && <FeaturedTab />}
+              {section === 'prices' && <PricesTab />}
+              {section === 'templates' && <TemplatesTab />}
             </Card>
           )}
         </Stack>

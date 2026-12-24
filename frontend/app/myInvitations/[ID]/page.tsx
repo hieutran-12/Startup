@@ -9,7 +9,9 @@ import { type Product, type ProductKey, galleryPhotos, maxDressColors, productBy
 import { DndContext, type DragEndEvent, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
 import { IconAlertTriangle, IconArrowLeft, IconCheck, IconHandFinger, IconPlus, IconTrash } from '@tabler/icons-react';
-import { buyPath, creditPacks, packFor } from '@/app/account/packs';
+import { buyPath } from '@/app/account/packs';
+import { usePrices, useTemplateOrder } from '@/app/live';
+import { packFor } from '@/app/prices';
 import { useDesignMeta } from '@/app/templates/kit/TemplateView';
 import { useElementSize } from '@mantine/hooks';
 import { DateInput, TimePicker } from '@mantine/dates';
@@ -104,6 +106,7 @@ async function uploadMedia(invitationID: string, original: File): Promise<MediaD
 const messageOf = (err: unknown) => (err instanceof Error && !(err instanceof APIError) ? err.message : (getErrorMessage(err) ?? 'Có Lỗi Xảy Ra, Thử Lại Sau'));
 function saveErrorMessage(err: unknown): string {
   if (err instanceof APIError) {
+    if (err.code === 'priceChanged') return err.message;
     if (err.code === 'notReadyToPublish' || err.code === 'breaksPublishedInvitation') {
       const missing = err.details.map((d) => {
         const event = /^events\[(\d+)\]/.exec(d.field);
@@ -309,6 +312,7 @@ function ViewsPanel({ invitationID, single }: { invitationID: string; single: bo
 function GeneralSection({ invitation, ETag, onChanged, report, product }: SectionProps & { product: Product }) {
   const [title, setTitle] = useState(invitation.title);
   const [templateKey, setTemplateKey] = useState(invitation.templateKey);
+  const { hidden } = useTemplateOrder();
   const saver = useSaver(invitation, ETag, onChanged);
   const confirm = useConfirm();
   const titleError = lineError(title, 120, true);
@@ -326,7 +330,7 @@ function GeneralSection({ invitation, ETag, onChanged, report, product }: Sectio
         searchable
         allowDeselect={false}
         nothingFoundMessage="Không Tìm Thấy Mẫu"
-        data={templatesOf(product.key).map((t) => ({ value: t.key, label: t.name }))}
+        data={templatesOf(product.key).filter((t) => t.key === invitation.templateKey || !hidden.includes(t.key)).map((t) => ({ value: t.key, label: t.name }))}
         value={templateKey}
         onChange={(v) => v && setTemplateKey(v)}
       />
@@ -935,9 +939,9 @@ function DressCodeSection({ invitation, ETag, onChanged, report, placeholder }: 
 }
 const toWordingPatch = ({ texts, countdown }: { texts: Record<string, string | null>; countdown: boolean }): Draft => ({ texts, showCountdown: countdown });
 const countdownLabels: Record<string, string> = { wedding: 'Hiện Đếm Ngược & Lịch Ngày Cưới', birthday: 'Hiện Đếm Ngược Đến Bữa Tiệc' };
-function WordingSection({ invitation, ETag, onChanged, report, defaults, labels }: SectionProps & { defaults: Record<string, string>; labels: Record<string, string> }) {
-  const keys = Object.keys(defaults).filter((k) => k !== 'DressNote');
+function WordingSection({ invitation, ETag, onChanged, report, defaults, labels, linked, onEditDate }: SectionProps & { defaults: Record<string, string>; labels: Record<string, string>; linked: string[]; onEditDate?: () => void }) {
   const saved = invitation.content.texts;
+  const [keys] = useState(() => Object.keys(defaults).filter((k) => k !== 'DressNote' && (!linked.includes(k) || saved[k] !== undefined)));
   const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(keys.map((k) => [k, saved[k] ?? ''])));
   const [countdown, setCountdown] = useState(invitation.content.showCountdown);
   const saver = useSaver(invitation, ETag, onChanged);
@@ -952,6 +956,16 @@ function WordingSection({ invitation, ETag, onChanged, report, defaults, labels 
       </Text>
       <div data-field="countdown">
         <Switch color="pink" label={countdownLabels[invitation.product] ?? 'Hiện Đếm Ngược Đến Lời Hẹn'} checked={countdown} onChange={(e) => setCountdown(e.currentTarget.checked)} />
+        {onEditDate && (
+          <Stack gap="xs" mt="sm" align="flex-start">
+            <Text fz="sm" c="dimmed">
+              Số Ngày, Giờ, Phút & Giây Tự Tính Theo Ngày & Giờ Của Sự Kiện
+            </Text>
+            <Button size="xs" variant="light" color="pink" onClick={onEditDate}>
+              Đổi Ngày & Giờ
+            </Button>
+          </Stack>
+        )}
       </div>
       {keys.map((k) => (
         <Textarea
@@ -1316,6 +1330,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const [actionError, setActionError] = useState<string | null>(null);
   const [needCredits, setNeedCredits] = useState(false);
   const creditsCall = useLoader(fetchCredits);
+  const { value: prices, refresh: refreshPrices } = usePrices();
   const eventsCall = useLoader(fetchEventsAt, ID, version);
   const [spot, setSpot] = useState<Spot | null>(null);
   const confirm = useConfirm();
@@ -1357,7 +1372,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const unlocked = invitation.unlockedAt !== null;
   const credits = creditsCall.data;
   const product = productByKey[invitation.product];
-  const cost = product.credits;
+  const cost = prices.costs[product.key];
   const lockText = product.key === 'wedding' ? 'Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể' : product.key === 'birthday' ? 'Họ Tên & Tên Gọi Của Người Được Mừng Sinh Nhật' : 'Tên Người Gửi & Người Nhận';
   const act = async (fn: () => Promise<unknown>, after: () => unknown) => {
     setBusy(true);
@@ -1368,12 +1383,16 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
       await after();
     } catch (err) {
       setNeedCredits(err instanceof APIError && err.code === 'insufficientCredits');
+      if (err instanceof APIError && err.code === 'priceChanged') void refreshPrices();
       setActionError(saveErrorMessage(err));
     } finally {
       setBusy(false);
     }
   };
   const missing = eventsCall.data ? missingOf(product, invitation, eventsCall.data) : null;
+  const events = eventsCall.data ?? [];
+  const mainEvent = [...events].reverse().find((ev) => ev.eventType === 'reception') ?? events[events.length - 1];
+  const dateSpot = eventsCall.data ? `event:${mainEvent?.ID ?? 'new'}:date` : null;
   const dropDraft = (kind: Kind) =>
     setDraft((d) => {
       const next = { ...d };
@@ -1402,7 +1421,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
       return;
     }
     if (!unlocked && !(await confirm({ title: `Đăng Thiệp Với ${cost} V?`, message: `Đăng Thiệp Này Sẽ Dùng ${cost} V, Chỉ Trừ Một Lần. Gỡ Đăng & Đăng Lại Sau Này Không Tốn Thêm\n\nSau Khi Đăng, ${lockText} Sẽ Được Khóa, Không Đổi Được Nữa. Hãy Kiểm Tra Kỹ Trước Khi Tiếp Tục\n\n${retentionNote}`, confirmLabel: `Đăng Thiệp · ${cost} V` }))) return;
-    void act(() => invitationService.publish(invitation.ID), () => Promise.all([onChanged(), creditsCall.reload(), refreshUser()]));
+    void act(() => invitationService.publish(invitation.ID, unlocked ? null : cost), () => Promise.all([onChanged(), creditsCall.reload(), refreshUser()]));
   };
   const media = mediaCall.data ?? [];
   const shared = { invitation, ETag, onChanged, report };
@@ -1450,7 +1469,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
         <Text fz="sm" c="dimmed" mb="md">
           {retentionNote}. Bản Xem Trước Có Watermark. Đăng Thiệp Dùng {cost} V Một Lần Để Gỡ Watermark & Chia Sẻ{credits !== null ? ` · Bạn Đang Có ${credits} V` : ''}.{' '}
           {credits !== null && credits < cost && (
-            <Link href={buyPath(packFor(cost - credits).key)} style={{ color: 'var(--cdRose)' }}>
+            <Link href={buyPath(packFor(prices.packs, cost - credits).key)} style={{ color: 'var(--cdRose)' }}>
               Mua V
             </Link>
           )}
@@ -1461,7 +1480,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
           {actionError}
           {needCredits && (
             <Group gap="xs" mt="sm">
-              {creditPacks.filter((pack) => credits === null || pack.credits >= cost - credits).map((pack) => (
+              {prices.packs.filter((pack) => credits === null || pack.credits >= cost - credits).map((pack) => (
                 <Button key={pack.key} component={Link} href={buyPath(pack.key)} size="xs" color="pink" radius="xl" variant="light">
                   Mua {pack.credits} V
                 </Button>
@@ -1544,7 +1563,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
               )}
               {spot.kind === 'schedule' && <ScheduleSection {...shared} product={product} />}
               {spot.kind === 'dress' && <DressCodeSection {...shared} placeholder={meta?.texts.DressNote ?? 'Ví Dụ: Tông Pastel'} />}
-              {spot.kind === 'texts' && (meta ? <WordingSection key={invitation.templateKey} {...shared} defaults={meta.texts} labels={meta.labels} /> : <Skeleton h={56} radius="md" data-keep />)}
+              {spot.kind === 'texts' && (meta ? <WordingSection key={invitation.templateKey} {...shared} defaults={meta.texts} labels={meta.labels} linked={meta.linked} onEditDate={dateSpot ? () => void openSpot(dateSpot) : undefined} /> : <Skeleton h={56} radius="md" data-keep />)}
             </DirtyContext>
           </div>
         )}

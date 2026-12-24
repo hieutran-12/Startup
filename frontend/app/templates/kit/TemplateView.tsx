@@ -11,7 +11,7 @@ import type { OpeningConfig } from '../opening/types';
 import type { CardData } from '../cards/kit';
 import { useEffect, useState } from 'react';
 type Loaded = { key: string; kind: 'wedding'; mod: DesignModule } | { key: string; kind: 'card'; mod: CardModule };
-type DesignTexts = { texts: Record<string, string>; labels: Record<string, string> };
+type DesignTexts = { texts: Record<string, string>; labels: Record<string, string>; linked: string[] };
 function Render({ mod, data, motion, opening }: { mod: DesignModule; data: TemplateData | null; motion: boolean; opening: OpeningConfig | null }) {
   const x = useX(data, mod.meta);
   const Design = mod.default;
@@ -52,7 +52,7 @@ export function useDesignMeta(key: string): DesignTexts | null {
   useEffect(() => {
     let alive = true;
     void load(key)?.then((result) => {
-      if (alive) setLoaded({ key, meta: { texts: result.mod.meta.texts, labels: result.kind === 'card' ? result.mod.meta.labels : {} } });
+      if (alive) setLoaded({ key, meta: { texts: result.mod.meta.texts, labels: result.kind === 'card' ? result.mod.meta.labels : {}, linked: result.kind === 'wedding' ? (result.mod.meta.linked ?? []) : [] } });
     });
     return () => {
       alive = false;

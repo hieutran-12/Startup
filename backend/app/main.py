@@ -1,6 +1,7 @@
 from app.modules.invitations.router import publicRouter, router as invitationsRouter
 from app.core.errors import AppError, errorResponse, registerErrorHandlers
 from app.modules.templates.router import router as templatesRouter
+from app.modules.products.router import router as pricesRouter
 from app.modules.billing.router import router as billingRouter
 from app.modules.events.router import router as eventsRouter
 from app.modules.admin.router import router as adminRouter
@@ -21,7 +22,7 @@ trustedSites = frozenset({"same-origin", "none"})
 app = FastAPI(title=settings.appName, docs_url=None if settings.isProduction else "/api/docs", redoc_url=None, openapi_url=None if settings.isProduction else "/api/openapi.json")
 registerErrorHandlers(app)
 app.add_middleware(GZipMiddleware, minimum_size=1024)
-for moduleRouter in (authRouter, adminRouter, billingRouter, invitationsRouter, eventsRouter, mediaRouter, publicRouter, templatesRouter):
+for moduleRouter in (authRouter, adminRouter, billingRouter, invitationsRouter, eventsRouter, mediaRouter, publicRouter, templatesRouter, pricesRouter):
   app.include_router(moduleRouter, prefix="/api")
 def secretMatches(value: str | None) -> bool:
   return value is not None and hmac.compare_digest(value.encode(), settings.originSecret.encode())

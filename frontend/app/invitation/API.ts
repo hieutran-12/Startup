@@ -50,7 +50,7 @@ export const invitationService = {
   update: (ID: string, body: InvitationUpdateBody, ETag: string | null, signal?: AbortSignal) =>
     request<InvitationDTO>(`/invitations/${ID}`, { method: 'PATCH', body, headers: ETag ? { 'If-Match': ETag } : {}, signal }),
   remove: (ID: string, signal?: AbortSignal) => request<void>(`/invitations/${ID}`, { method: 'DELETE', signal }),
-  publish: (ID: string, signal?: AbortSignal) => request<InvitationDTO>(`/invitations/${ID}/publish`, { method: 'POST', signal }),
+  publish: (ID: string, cost: number | null, signal?: AbortSignal) => request<InvitationDTO>(`/invitations/${ID}/publish${cost === null ? '' : `?cost=${cost}`}`, { method: 'POST', signal }),
   unpublish: (ID: string, signal?: AbortSignal) => request<InvitationDTO>(`/invitations/${ID}/unpublish`, { method: 'POST', signal }),
   setSecret: (ID: string, body: { question: string; answer: string }, ETag: string | null) => request<InvitationDTO>(`/invitations/${ID}/secret`, { method: 'PUT', body, headers: ETag ? { 'If-Match': ETag } : {} }),
   clearSecret: (ID: string, ETag: string | null) => request<InvitationDTO>(`/invitations/${ID}/secret`, { method: 'DELETE', headers: ETag ? { 'If-Match': ETag } : {} }),

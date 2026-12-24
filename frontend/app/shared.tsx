@@ -4,6 +4,7 @@ import { type Product, type ProductKey, createPath, isProductKey, productByKey, 
 import { type FormEvent, type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Button, Group, MantineProvider, Menu, Modal, PasswordInput, Stack, Text, TextInput, createTheme } from '@mantine/core';
 import { usePathname, useRouter } from 'next/navigation';
+import { VisitCounter, usePrices } from '@/app/live';
 import UI from './shared.module.css';
 import Link from 'next/link';
 const brandName = 'Vows';
@@ -783,6 +784,7 @@ function currentProduct(pathname: string) {
   return productFromPath(pathname) ?? (weddingPaths.includes(pathname) ? products[0] : undefined);
 }
 function ProductSwitcher({ current }: { current: Product | undefined }) {
+  const { costs } = usePrices().value;
   return (
     <Menu position="bottom-start" width={300} offset={12} classNames={{ item: UI.switcherItem }}>
       <Menu.Target>
@@ -797,7 +799,7 @@ function ProductSwitcher({ current }: { current: Product | undefined }) {
           <Menu.Item key={product.key} component={Link} href={product.path} aria-current={current?.key === product.key ? 'page' : undefined} leftSection={<ProductIcon product={product.key} />}>
             <span className={UI.switcherName}>{product.name}</span>
             <span className={UI.switcherNote}>
-              {product.forWhom} · {product.credits} V
+              {product.forWhom} · {costs[product.key]} V
             </span>
           </Menu.Item>
         ))}
@@ -1098,6 +1100,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ConfirmProvider>
         <AuthProvider>
           <AuthModal />
+          <VisitCounter />
           {children}
         </AuthProvider>
       </ConfirmProvider>

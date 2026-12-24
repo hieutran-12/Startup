@@ -8,8 +8,8 @@ from app.modules.events.models import Event, HostSide, sortEvents
 from app.core.revision import checkRevision, revisionConflict
 from app.core.security import hashPassword, verifyPassword
 from app.modules.events.schemas import PublicEventResponse
-from app.modules.templates.service import templateFits
-from app.core.stats import publishedDeltas, statsOp
+from app.modules.templates.service import isHidden, templateFits
+from app.core.stats import countTraffic, publishedDeltas, statsOp, templateUseOp
 from app.modules.invitations.slugs import newSlug
 from app.modules.billing.service import unlockOps
 from collections.abc import Mapping, Sequence
@@ -91,7 +91,9 @@ def valueAt(content: InvitationContent, path: Path) -> Any:
     value = getattr(value, name)
   return value
 def templateError(product: Product, templateKey: str) -> list[ErrorDetail]:
-  return [] if templateFits(templateKey, product.key) else [{"field": "templateKey", "code": "invalidChoice", "message": "Mẫu Này Không Dành Cho Loại Thiệp Này"}]
+  if not templateFits(templateKey, product.key):
+    return [{"field": "templateKey", "code": "invalidChoice", "message": "Mẫu Này Không Dành Cho Loại Thiệp Này"}]
+  return [{"field": "templateKey", "code": "invalidChoice", "message": "Mẫu Này Đang Tạm Ẩn, Hãy Chọn Mẫu Khác"}] if isHidden(templateKey) else []
 def mediaReferenceErrors(media: Sequence[Media], references: Sequence[tuple[str, str]]) -> list[ErrorDetail]:
   found = {item.ID: item for item in media}
   errors: list[ErrorDetail] = []
@@ -184,7 +186,7 @@ def update(owner: User, invitationID: str, data: InvitationUpdate, ifMatch: str)
   except ConditionFailed as exc:
     raise revisionConflict() from exc
   return invitation
-def publish(owner: User, invitationID: str) -> Invitation:
+def publish(owner: User, invitationID: str, expectedCost: int | None = None) -> Invitation:
   for _ in range(maxAttempts):
     bundle = getOwnedBundle(owner, invitationID)
     invitation = bundle.invitation
@@ -197,7 +199,7 @@ def publish(owner: User, invitationID: str) -> Invitation:
     operations: list[dict[str, Any]] = []
     if not invitation.isUnlocked:
       invitation.unlockedAt = now
-      operations = [*unlockOps(owner.ID, invitation), expiryOp(invitation)]
+      operations = [*unlockOps(owner.ID, invitation, expectedCost), expiryOp(invitation), templateUseOp(invitation.templateKey)]
     invitation.publishedAt = now
     invitation.revision += 1
     try:
@@ -282,6 +284,7 @@ def viewTarget(slug: str, viewerID: str | None) -> Invitation | None:
   return invitation
 def recordView(invitation: Invitation) -> None:
   dynamo.update(invitationKey(invitation.ID), viewsKey, "ADD #openCount :one SET #lastOpenedAt = :now, #firstOpenedAt = if_not_exists(#firstOpenedAt, :now), #TTL = :TTL", {":one": 1, ":now": UTCNow(), ":TTL": epoch(invitation.expiresAt + timedelta(days=1))})
+  countTraffic("cardViews")
 def getViews(owner: User, invitationID: str) -> ViewsResponse:
   getOwned(owner, invitationID)
   item = dynamo.get(invitationKey(invitationID), viewsKey) or {}

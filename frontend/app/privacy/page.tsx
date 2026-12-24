@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/app/seo';
 import Link from 'next/link';
 export const metadata: Metadata = pageMeta('/privacy', 'Chính Sách Bảo Mật', 'Cách Vows Thu Thập, Sử Dụng & Bảo Vệ Dữ Liệu Của Bạn & Khách Mời');
-const updatedDate = '15.12.2026';
+const updatedDate = '24.12.2026';
 const sections = [
   {
     title: 'Dữ Liệu Chúng Tôi Thu Thập',
@@ -12,7 +12,9 @@ const sections = [
       'Thông Tin Tài Khoản: Tên Đăng Nhập, Email & Mật Khẩu Đã Được Mã Hóa, Hoặc Email Từ Tài Khoản Google Nếu Bạn Chọn Đăng Nhập Bằng Google',
       'Nội Dung Thiệp: Thông Tin Cô Dâu & Chú Rể, Sự Kiện, Ảnh, Lời Mời & Các Thông Tin Bạn Tự Nhập',
       'Thông Tin Giao Dịch Khi Bạn Mua V: Mã Đơn, Số Tiền & Thời Điểm Thanh Toán',
-      'Dữ Liệu Kỹ Thuật Cơ Bản Như Loại Trình Duyệt & Nhật Ký Truy Cập Để Giữ Hệ Thống An Toàn',
+      'Dữ Liệu Kỹ Thuật Cơ Bản Như Loại Trình Duyệt & Nhật Ký Truy Cập Để Giữ Hệ Thống An Toàn & Đếm Lượt Truy Cập Mỗi Ngày',
+      'Địa Chỉ Mạng (IP) Của Bạn, Lưu Nguyên Dạng & Không Mã Hóa, Để Giới Hạn Số Lượt Thao Tác Như Truy Cập Trang, Xem Thiệp, Đăng Ký & Đăng Nhập. Dữ Liệu Này Hết Hạn Sau Tối Đa Khoảng 1 Giờ, Rồi Được Hệ Thống Tự Động Xóa, Thường Trong Vòng Vài Ngày',
+      'Một Mã Tạo Từ Địa Chỉ Mạng & Đổi Mỗi Ngày, Để Đếm Số Người Truy Cập. Mã Này Hết Hạn Sau 2 Ngày, Rồi Cũng Được Tự Động Xóa',
     ],
   },
   {

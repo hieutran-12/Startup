@@ -2,7 +2,7 @@ from app.modules.admin.schemas import AdminOrderPage, AdminOrderResponse, AdminP
 from app.modules.billing.models import CreditReason, Order, OrderStatus, Payment, listing, orderKey, paymentKey
 from app.modules.billing.service import codePattern, creditOps, listEntries, listOrders, orderStatus, orderTTL
 from app.core.db import BadCursor, ConditionFailed, dynamo, putOp, userKey, UTCNow
-from app.core.stats import localZone, monthField, productField, statsOp, totals
+from app.core.stats import localZone, monthField, productField, statsOp, totals, trafficByDay, trafficFields
 from app.modules.auth.models import User, getUser, userBy, usersListing
 from app.core.errors import AppError, badRequest, notFound
 from app.modules.invitations.models import ownerIndex
@@ -40,7 +40,7 @@ def since(PK: str, low: datetime) -> list[dict[str, Any]]:
 def series(days: int) -> SeriesResponse:
   first = UTCNow().astimezone(localZone).date() - timedelta(days=days - 1)
   low = dayStart(first)
-  points = {first + timedelta(days=offset): SeriesPoint(day=first + timedelta(days=offset), revenue=0, users=0, orders=0) for offset in range(days)}
+  points = {first + timedelta(days=offset): SeriesPoint(day=first + timedelta(days=offset), revenue=0, users=0, orders=0, pageViews=0, visitors=0, cardViews=0) for offset in range(days)}
   def bucket(item: dict[str, Any]) -> SeriesPoint | None:
     return points.get(datetime.fromisoformat(item["GSI2SK"]).astimezone(localZone).date())
   for item in since(usersListing, low):
@@ -53,6 +53,10 @@ def series(days: int) -> SeriesResponse:
   for item in since(listing("orders", OrderStatus.paid.value), low):
     if point := bucket(item):
       point.orders += 1
+  traffic = trafficByDay(list(points))
+  for point in points.values():
+    for name in trafficFields:
+      setattr(point, name, int(traffic.get(point.day.isoformat(), {}).get(name, 0)))
   return SeriesResponse(points=list(points.values()))
 def bounds(start: date | None, end: date | None) -> tuple[datetime | None, datetime | None]:
   if start and end and start > end:

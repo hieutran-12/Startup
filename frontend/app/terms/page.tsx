@@ -1,10 +1,12 @@
 import styles from '../guide/page.module.css';
 import type { Metadata } from 'next';
+import { type Prices, costText } from '@/app/prices';
+import { loadPrices } from '@/app/loadPrices';
 import { pageMeta } from '@/app/seo';
 import Link from 'next/link';
 export const metadata: Metadata = pageMeta('/terms', 'Điều Khoản Sử Dụng', 'Điều Khoản Sử Dụng Dịch Vụ Thiệp Cưới Online Vows');
 const updatedDate = '14.12.2026';
-const sections = [
+const sectionsOf = (costs: Prices['costs']) => [
   {
     title: 'Chấp Nhận Điều Khoản',
     body: [
@@ -46,7 +48,7 @@ const sections = [
   {
     title: 'V & Thanh Toán',
     body: [
-      'Bạn Tạo & Xem Thử Thiệp Miễn Phí. Để Đăng Thiệp Công Khai Không Watermark, Bạn Dùng V Cho Mỗi Thiệp, Trừ 1 Lần Khi Đăng Lần Đầu: 10 V Cho Thiệp Cưới & Thiệp Sinh Nhật, 6 V Cho Thiệp Noel, Tết, 8/3, 20/10, Valentine & 20/11. Mỗi Thiệp Dành Cho Đúng Người Được Ghi Trên Thiệp: Từ Lần Đăng Đầu, Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể, Của Người Được Mừng Sinh Nhật, Hoặc Tên Người Gửi & Người Nhận Được Khóa & Không Thể Đổi. V Được Mua Theo Gói Nêu Ở Trang Bảng Giá, Thanh Toán Bằng Chuyển Khoản Ngân Hàng & Không Hết Hạn',
+      `Bạn Tạo & Xem Thử Thiệp Miễn Phí. Để Đăng Thiệp Công Khai Không Watermark, Bạn Dùng V Cho Mỗi Thiệp, Trừ 1 Lần Khi Đăng Lần Đầu: ${costText(costs)}. Mỗi Thiệp Dành Cho Đúng Người Được Ghi Trên Thiệp: Từ Lần Đăng Đầu, Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể, Của Người Được Mừng Sinh Nhật, Hoặc Tên Người Gửi & Người Nhận Được Khóa & Không Thể Đổi. V Được Mua Theo Gói Nêu Ở Trang Bảng Giá, Thanh Toán Bằng Chuyển Khoản Ngân Hàng & Không Hết Hạn`,
       'Mỗi Đơn Mua V Có Mã Riêng & Hiệu Lực 24 Giờ. Hãy Chuyển Khoản Đúng Số Tiền & Ghi Đúng Mã Đơn Trong Nội Dung Để V Được Cộng Tự Động. Nếu Chuyển Thiếu, Sai Nội Dung Hoặc Chuyển Trùng, Hãy Liên Hệ Chúng Tôi Kèm Biên Lai Để Được Xử Lý',
       'V Đã Dùng Để Đăng Thiệp Không Được Hoàn Lại, Kể Cả Khi Bạn Gỡ Đăng Hoặc Xóa Thiệp. V Chưa Dùng Không Quy Đổi Thành Tiền',
       'Chúng Tôi Có Thể Điều Chỉnh Giá Gói, Thay Đổi Sẽ Được Thông Báo Trước Khi Áp Dụng & Không Ảnh Hưởng Đến V Bạn Đã Mua',
@@ -70,7 +72,8 @@ const sections = [
     body: ['Nếu Có Thắc Mắc Về Điều Khoản, Bạn Có Thể Gửi Câu Hỏi Qua Trang Liên Hệ'],
   },
 ];
-export default function TermsPage() {
+export default async function TermsPage() {
+  const sections = sectionsOf((await loadPrices()).costs);
   return (
     <div className={styles.page}>
       <header className={styles.head}>

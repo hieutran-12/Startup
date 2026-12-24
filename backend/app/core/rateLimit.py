@@ -1,10 +1,13 @@
 from app.core.db import ConditionFailed, dynamo, updateOp
 from app.core.errors import AppError, rateLimited
+from app.core.stats import countTraffic, localDay
 from ipaddress import ip_address, ip_network
 from app.core.deps import CurrentUser
 from app.core.config import settings
 from collections.abc import Sequence
 from fastapi import Request
+import hashlib
+import hmac
 import math
 import json
 import time
@@ -48,6 +51,21 @@ def countView(request: Request, invitationID: str) -> bool:
   except AppError:
     return False
   return True
+def newVisitor(address: str) -> bool:
+  now = time.time()
+  visitor = hmac.new(settings.originSecret.encode(), f"{localDay().isoformat()}|{address}".encode(), hashlib.sha256).hexdigest()
+  try:
+    dynamo.put({"PK": f"visitor#{visitor}", "SK": "visitor", "TTL": int(now) + 2 * 86400}, "attribute_not_exists(PK)")
+  except ConditionFailed:
+    return False
+  return True
+def countVisit(request: Request) -> None:
+  address = clientIP(request)
+  try:
+    hitAll(((f"visit:{address}", 60, 60),))
+  except AppError:
+    return
+  countTraffic("pageViews", *(("visitors",) if newVisitor(address) else ()))
 def limitCodeCheck(request: Request) -> None:
   hitAll(((f"code:{clientIP(request)}", 30, 15 * 60),))
 def limitRefreshIP(request: Request) -> None:

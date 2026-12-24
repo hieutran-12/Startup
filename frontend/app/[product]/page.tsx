@@ -1,6 +1,8 @@
 import { type ProductKey, createPath, productByKey, products, retentionMonths } from '@/app/products';
 import { TemplateGallery, Thumb } from '@/app/templates/gallery';
-import { formatVND, packFor } from '@/app/account/packs';
+import { formatVND } from '@/app/account/packs';
+import { loadPrices } from '@/app/loadPrices';
+import { packFor } from '@/app/prices';
 import { templatesOf, withFeatured } from '@/app/templates/catalog';
 import { loadFeatured } from '@/app/templates/featured';
 import { notFound } from 'next/navigation';
@@ -32,8 +34,10 @@ function Arrow() {
 }
 export default async function ProductPage({ params }: Props) {
   const product = productOf((await params).product);
-  const entries = withFeatured(templatesOf(product.key), await loadFeatured());
-  const pack = packFor(product.credits);
+  const [order, { costs, packs }] = await Promise.all([loadFeatured(), loadPrices()]);
+  const entries = withFeatured(templatesOf(product.key), order);
+  const cost = costs[product.key];
+  const pack = packFor(packs, cost);
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
@@ -56,7 +60,7 @@ export default async function ProductPage({ params }: Props) {
             </a>
           </div>
           <p className={styles.price}>
-            {product.credits} V Khi Đăng · Gói {pack.credits} V Chỉ {formatVND(pack.amount)} VNĐ · Thiệp Có Hiệu Lực {retentionMonths} Tháng
+            {cost} V Khi Đăng · Gói {pack.credits} V Chỉ {formatVND(pack.amount)} VNĐ · Thiệp Có Hiệu Lực {retentionMonths} Tháng
           </p>
         </div>
         <div className={styles.arches} aria-hidden="true">
@@ -118,7 +122,7 @@ export default async function ProductPage({ params }: Props) {
         <h2 className={styles.CTATitle}>
           Bắt Đầu <em>Ngay Hôm Nay</em>
         </h2>
-        <p className={styles.lead}>Tạo & Xem Thử Miễn Phí. Chỉ Dùng {product.credits} V Khi Bạn Đăng Thiệp</p>
+        <p className={styles.lead}>Tạo & Xem Thử Miễn Phí. Chỉ Dùng {cost} V Khi Bạn Đăng Thiệp</p>
         <Link href={createPath(product.key)} className={`${UI.btn} ${UI.primary}`}>
           Tạo {product.name}
           <Arrow />
