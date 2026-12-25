@@ -1,6 +1,8 @@
 @import url(/templates/styles/CardBase.css);
-body{--bg:#f8f2e6;--paper:#fff;--paper2:#efe2c9;--ink:#3a2a22;--soft:#7f6b5e;--accent:#c95b7c;--accent2:#f2b0c0;--accent3:#e8c26a;--leaf:#6f9a6a;--line:rgba(58,42,34,.4);--rule:rgba(58,42,34,.13);--radius:8px;--heroBg:radial-gradient(110% 70% at 85% 8%,#f9e2e4 0%,#f9e2e400 60%),radial-gradient(90% 60% at 0% 100%,#efe6cc 0%,#efe6cc00 70%),#f8f2e6}
-.heroArt{bottom:0;left:50%;translate:-50% 0;width:min(520px,150vw)}
+body{--bg:#f8f2e6;--paper:#fff;--paper2:#efe2c9;--ink:#3a2a22;--soft:#7f6b5e;--accent:#c95b7c;--accent2:#f2b0c0;--accent3:#e8c26a;--leaf:#6f9a6a;--line:rgba(58,42,34,.4);--rule:rgba(58,42,34,.13);--radius:8px;--artW:min(520px,150vw,65svh);--heroBg:radial-gradient(110% 70% at 85% 8%,#f9e2e4 0%,#f9e2e400 60%),radial-gradient(90% 60% at 0% 100%,#efe6cc 0%,#efe6cc00 70%),#f8f2e6}
+.heroArt{bottom:0;left:50%;translate:-50% 0;width:var(--artW)}
+.hero::before,.hero::after{content:'';flex:1 1 0}
+.hero::after{min-height:calc(var(--artW) * .584 + 16px - 72px)}
 .fall i{color:#f2b0c0;width:11px}
 .fall i:nth-child(3n){color:#c95b7c}
 .heroTitle,.heroName{font-style:italic;font-weight:500}

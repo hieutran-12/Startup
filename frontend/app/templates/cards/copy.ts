@@ -116,6 +116,11 @@ const samples: Record<Exclude<ProductKey, 'wedding' | 'birthday'>, CardSample> =
     message: 'Hôm nay là ngày của em, nên anh muốn viết cho em vài dòng thật chậm.\n\nCảm ơn em vì những bữa cơm muộn, những lần cùng nhau lạc đường & cả những hôm chẳng làm gì mà vẫn vui. Có em, ngày bình thường nào cũng đáng nhớ.\n\nMong tuổi mới này em cứ là em: cười thật nhiều, bớt lo một chút, & nhớ rằng luôn có anh đứng về phía em.',
     shots: ['Ngày đầu mình gặp nhau', 'Chuyến đi xa đầu tiên', 'Một chiều chẳng cần đi đâu'],
   },
+  tetLucky: {
+    sender: 'Bố Mẹ',
+    recipient: 'Cả Nhà',
+    message: 'Năm Đinh Mùi gõ cửa, bố mẹ chúc các con một năm thật khỏe mạnh, đi đâu cũng gặp người thương, làm gì cũng thấy lòng vui.\n\nChúc mừng năm mới, vạn sự như ý!',
+  },
   teachersDay: {
     sender: 'Tập Thể Lớp 12A1',
     recipient: 'Cô Thu Hà',

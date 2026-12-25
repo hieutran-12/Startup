@@ -3,6 +3,8 @@ import type { Event, Item } from '../kit/Fill';
 type Celebrant = { full: string; short: string; age: number | null; host: string };
 // Ảnh trong album kèm ID để giữ đúng chú thích khi đổi thứ tự
 export type Shot = { ID: string; src: string; caption: string };
+// trial: chủ thiệp xem thử, mật khẩu nào cũng mở
+export type CardLock = { hint: string; trial?: boolean; open: (answer: string) => Promise<boolean | string> };
 export type CardData = {
   product: ProductKey;
   celebrant: Celebrant;
@@ -20,8 +22,15 @@ export type CardData = {
   countdown: boolean;
   hue: number | null;
   edit?: boolean;
+  // Chỉ có khi khách thật mở thiệp đã đăng; bản mẫu, xem thử & trình sửa để trống
+  guestSlug?: string;
+  // Trò chơi tùy chọn đang bật; để trống là dùng mọi trò của mẫu
+  modules?: string[] | null;
+  // Ổ khóa bên trong thiệp: open trả về true khi đúng, false khi sai, hoặc lời báo lỗi
+  lock?: CardLock;
 };
-export type CardMeta = { css: string; bodyClass: string; product: ProductKey; texts: Record<string, string>; labels: Record<string, string>; sample: () => CardData };
+export type CardMeta = { css: string; bodyClass: string; product: ProductKey; texts: Record<string, string>; labels: Record<string, string>; sample: () => CardData; modules?: CardModuleInfo[]; lock?: boolean };
+export type CardModuleInfo = { key: string; label: string; note: string };
 const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 const two = (v: number) => String(v).padStart(2, '0');
 function parseDay(ISO: string) {

@@ -12,12 +12,14 @@ import { IconAlertTriangle, IconArrowLeft, IconCheck, IconHandFinger, IconPlus, 
 import { buyPath } from '@/app/account/packs';
 import { usePrices, useTemplateOrder } from '@/app/live';
 import { packFor } from '@/app/prices';
+import type { CardModuleInfo } from '@/app/templates/cards/kit';
 import { useDesignMeta } from '@/app/templates/kit/TemplateView';
 import { useElementSize } from '@mantine/hooks';
 import { DateInput, TimePicker } from '@mantine/dates';
 import { templatesOf } from '@/app/templates/catalog';
 import { useRouter } from 'next/navigation';
 import { CSS } from '@dnd-kit/utilities';
+import { LuckyMoneySection } from './LuckyMoneySection';
 import styles from './page.module.css';
 import Link from 'next/link';
 import QRCode from 'qrcode';
@@ -232,7 +234,7 @@ function SharePanel({ slug, product }: { slug: string; product: Product }) {
   return (
     <Section title="Chia Sẻ Thiệp">
       <Text fz="sm" c="dimmed">
-        {product.audience === 'single' ? 'Gửi Đường Dẫn Hoặc Mã QR Cho Người Nhận. Chỉ Người Có Đường Dẫn Mới Mở Được Thiệp' : 'Gửi Đường Dẫn Hoặc Mã QR Cho Khách Mời. Khách Quét Mã Là Mở Được Thiệp'}
+        {product.luckyMoney ? 'Link Chung Mở Được Thiệp Nhưng Khách Phải Nhập Mã Lì Xì. Để Khách Khỏi Nhập, Hãy Gửi Link Riêng Ở Mục Phong Bao Lì Xì Bên Dưới' : product.audience === 'single' ? 'Gửi Đường Dẫn Hoặc Mã QR Cho Người Nhận. Chỉ Người Có Đường Dẫn Mới Mở Được Thiệp' : 'Gửi Đường Dẫn Hoặc Mã QR Cho Khách Mời. Khách Quét Mã Là Mở Được Thiệp'}
       </Text>
       {links.map((link) => {
         const linkURL = `${window.location.origin}${guestPath(slug)}${link.suffix}`;
@@ -522,7 +524,55 @@ function CardSection({ invitation, ETag, onChanged, report, product }: SectionPr
     </Section>
   );
 }
-function SecretSection({ invitation, ETag, onChanged }: Omit<SectionProps, 'report'>) {
+function ModulesSection({ invitation, ETag, onChanged, choices }: Omit<SectionProps, 'report'> & { choices: CardModuleInfo[] }) {
+  const saved = invitation.content.modules ?? choices.map(({ key }) => key);
+  const [picked, setPicked] = useState<string[]>(saved);
+  const saver = useSaver(invitation, ETag, onChanged);
+  const current = choices.map(({ key }) => key).filter((key) => picked.includes(key));
+  return (
+    <Section title="Trò Chơi Trong Thiệp">
+      <Text fz="sm" c="dimmed">
+        Bật Trò Nào Thì Trò Đó Xuất Hiện Giữa Hợp Đồng & Lá Thư Bí Mật. Tắt Hết Vẫn Được
+      </Text>
+      {choices.map(({ key, label, note }) => (
+        <Switch key={key} color="pink" label={label} description={note} checked={picked.includes(key)} onChange={(e) => {
+            const on = e.currentTarget.checked;
+            setPicked((all) => (on ? [...all, key] : all.filter((item) => item !== key)));
+          }} />
+      ))}
+      <SaveBar state={saver} dirty={current.join() !== choices.map(({ key }) => key).filter((key) => saved.includes(key)).join()} valid label="Lưu Trò Chơi" onSave={() => void saver.save({ content: { modules: current } })} />
+    </Section>
+  );
+}
+// Mẫu có ổ khóa bên trong thì câu hỏi trở thành gợi ý mật khẩu, chỉ chặn lá thư thay vì cả tấm thiệp
+const secretCopy = {
+  card: {
+    title: 'Câu Hỏi Bí Mật',
+    on: 'Người Nhận Phải Trả Lời Đúng Câu Hỏi Này Mới Mở Được Thiệp',
+    off: 'Không Bắt Buộc. Đặt Một Câu Hỏi Chỉ Người Nhận Biết Câu Trả Lời, Ví Dụ: Ngày Mình Quen Nhau?',
+    question: 'Câu Hỏi',
+    placeholder: 'Ví Dụ: Món Ăn Đầu Tiên Mình Ăn Cùng Nhau?',
+    answer: 'Câu Trả Lời',
+    remove: 'Bỏ Câu Hỏi',
+    removeNote: 'Sau Khi Bỏ, Ai Có Đường Dẫn Cũng Mở Được Thiệp Mà Không Cần Trả Lời',
+    set: 'Đặt Câu Hỏi',
+    change: 'Đổi Câu Hỏi',
+  },
+  lock: {
+    title: 'Khóa Trái Tim',
+    on: 'Lá Thư & Ảnh Đang Được Khóa. Người Nhận Vẫn Chơi Được Các Màn Trước, Nhập Đúng Mật Khẩu Mới Đọc Được Lá Thư',
+    off: 'Không Bắt Buộc. Đặt Mật Khẩu Để Khóa Lá Thư & Ảnh Ở Cuối Thiệp. Không Đặt Thì Người Nhận Mở Bằng Chìa Khóa Vàng',
+    question: 'Gợi Ý Mật Khẩu',
+    placeholder: 'Ví Dụ: Ngày Mình Quen Nhau?',
+    answer: 'Mật Khẩu',
+    remove: 'Bỏ Mật Khẩu',
+    removeNote: 'Sau Khi Bỏ, Ai Có Đường Dẫn Cũng Đọc Được Lá Thư Trong Thiệp',
+    set: 'Đặt Mật Khẩu',
+    change: 'Đổi Mật Khẩu',
+  },
+};
+function SecretSection({ invitation, ETag, onChanged, lock }: Omit<SectionProps, 'report'> & { lock: boolean }) {
+  const say = secretCopy[lock ? 'lock' : 'card'];
   const confirm = useConfirm();
   const [question, setQuestion] = useState(invitation.secretQuestion ?? '');
   const [answer, setAnswer] = useState('');
@@ -541,22 +591,22 @@ function SecretSection({ invitation, ETag, onChanged }: Omit<SectionProps, 'repo
     }
   };
   return (
-    <Section title="Câu Hỏi Bí Mật">
+    <Section title={say.title}>
       <Text fz="sm" c="dimmed">
-        {enabled ? 'Người Nhận Phải Trả Lời Đúng Câu Hỏi Này Mới Mở Được Thiệp' : 'Không Bắt Buộc. Đặt Một Câu Hỏi Chỉ Người Nhận Biết Câu Trả Lời, Ví Dụ: Ngày Mình Quen Nhau?'}
+        {enabled ? say.on : say.off}
       </Text>
       {state.error && <Alert color="red">{state.error}</Alert>}
       {state.done && <Alert color="green">Đã Lưu</Alert>}
-      <TextInput label="Câu Hỏi" placeholder="Ví Dụ: Món Ăn Đầu Tiên Mình Ăn Cùng Nhau?" maxLength={200} value={question} error={question ? errors.question : undefined} onChange={(e) => setQuestion(e.currentTarget.value)} />
-      <PasswordInput label={enabled ? 'Câu Trả Lời Mới' : 'Câu Trả Lời'} description="Không Phân Biệt Chữ Hoa, Dấu & Khoảng Trắng. Câu Trả Lời Được Mã Hóa, Kể Cả Bạn Cũng Không Xem Lại Được" maxLength={100} autoComplete="off" value={answer} error={answer ? errors.answer : undefined} onChange={(e) => setAnswer(e.currentTarget.value)} />
+      <TextInput label={say.question} placeholder={say.placeholder} maxLength={200} value={question} error={question ? errors.question : undefined} onChange={(e) => setQuestion(e.currentTarget.value)} />
+      <PasswordInput label={enabled ? `${say.answer} Mới` : say.answer} description={`Không Phân Biệt Chữ Hoa, Dấu & Khoảng Trắng. ${say.answer} Được Mã Hóa, Kể Cả Bạn Cũng Không Xem Lại Được`} maxLength={100} autoComplete="off" value={answer} error={answer ? errors.answer : undefined} onChange={(e) => setAnswer(e.currentTarget.value)} />
       <Group justify="flex-end" gap="xs">
         {enabled && (
-          <Button variant="subtle" color="red" disabled={state.saving} onClick={async () => (await confirm({ title: 'Bỏ Câu Hỏi Bí Mật?', message: 'Sau Khi Bỏ, Ai Có Đường Dẫn Cũng Mở Được Thiệp Mà Không Cần Trả Lời', confirmLabel: 'Bỏ Câu Hỏi', color: 'red' })) && void run(() => invitationService.clearSecret(invitation.ID, ETag))}>
-            Bỏ Câu Hỏi
+          <Button variant="subtle" color="red" disabled={state.saving} onClick={async () => (await confirm({ title: `${say.remove}?`, message: say.removeNote, confirmLabel: say.remove, color: 'red' })) && void run(() => invitationService.clearSecret(invitation.ID, ETag))}>
+            {say.remove}
           </Button>
         )}
         <Button color="pink" radius="md" loading={state.saving} disabled={!noErrors(errors.question, errors.answer) || state.saving} onClick={() => void run(() => invitationService.setSecret(invitation.ID, { question: singleLine(question), answer: singleLine(answer) }, ETag))}>
-          {enabled ? 'Đổi Câu Hỏi' : 'Đặt Câu Hỏi'}
+          {enabled ? say.change : say.set}
         </Button>
       </Group>
     </Section>
@@ -1267,7 +1317,7 @@ const mediaSlots: Record<string, SlotField> = { Cover: 'coverMediaID', GroomPhot
 const mediaTitles: Record<string, string> = { Cover: 'Ảnh Bìa', GroomPhoto: 'Ảnh Chú Rể', BridePhoto: 'Ảnh Cô Dâu', Music: 'Nhạc Nền' };
 function extrasOf(product: Product): { target: string; label: string }[] {
   const guests = product.audience === 'guests' ? [{ target: 'schedule', label: 'Lịch Trình' }, { target: 'dress:colors', label: 'Màu Trang Phục' }] : [];
-  return [{ target: 'media:Music', label: 'Nhạc Nền' }, { target: 'media', label: 'Album Ảnh' }, ...guests, product.photoCaptions ? { target: 'caption', label: 'Chú Thích Ảnh' } : { target: 'countdown', label: 'Đếm Ngược' }];
+  return [{ target: 'media:Music', label: 'Nhạc Nền' }, { target: 'media', label: 'Album Ảnh' }, ...guests, ...(product.luckyMoney ? [] : [product.photoCaptions ? { target: 'caption', label: 'Chú Thích Ảnh' } : { target: 'countdown', label: 'Đếm Ngược' }])];
 }
 function titleOf(target: string, product: Product, events: EventDTO[]) {
   const [head, part] = target.split(':');
@@ -1399,6 +1449,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const { value: prices, refresh: refreshPrices } = usePrices();
   const eventsCall = useLoader(fetchEventsAt, ID, version);
   const [spot, setSpot] = useState<Spot | null>(null);
+  const [luckyReady, setLuckyReady] = useState<boolean | null>(null);
   const confirm = useConfirm();
   const { refreshUser } = useAuth();
   const [pageDirty, markPage] = useDirtySet(ignoreDirty);
@@ -1455,7 +1506,8 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
       setBusy(false);
     }
   };
-  const required = eventsCall.data ? requiredOf(product, invitation, eventsCall.data) : null;
+  const required = eventsCall.data && (!product.luckyMoney || luckyReady !== null) ? requiredOf(product, invitation, eventsCall.data) : null;
+  if (product.luckyMoney) required?.push({ target: 'luckyMoney', label: 'Phong Bao & Người Nhận Lì Xì', filled: !!luckyReady });
   const missing = required?.filter((item) => !item.filled) ?? null;
   const events = eventsCall.data ?? [];
   const mainEvent = [...events].reverse().find((ev) => ev.eventType === 'reception') ?? events[events.length - 1];
@@ -1468,6 +1520,7 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
     });
   const leaveOK = async () => !drawerDirty.current.size || (await confirm(discardOptions));
   const openSpot = async (target: string) => {
+    if (target === 'luckyMoney') return document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const kind = kindOf(target);
     if (spot && (spot.kind !== kind || kind === 'events') && !(await leaveOK())) return;
     if (spot && spot.kind !== kind) dropDraft(spot.kind);
@@ -1576,18 +1629,30 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
             </InfoCard>
             {required && <Checklist required={required} onPick={(target) => void openSpot(target)} />}
             {published && <SharePanel slug={invitation.slug} product={product} />}
-            {unlocked && <ViewsPanel invitationID={invitation.ID} single={product.audience === 'single'} />}
+            {unlocked && <ViewsPanel invitationID={invitation.ID} single={product.audience === 'single' && !product.luckyMoney} />}
+            {product.luckyMoney && (
+              <>
+                <LuckyMoneySection invitationID={invitation.ID} slug={invitation.slug} published={published} onReady={setLuckyReady} markDirty={markPage} />
+                <Divider />
+              </>
+            )}
             <GeneralSection {...shared} product={product} />
-            {product.key !== 'wedding' && (
+            {product.key !== 'wedding' && !product.luckyMoney && (
               <>
                 <Divider />
                 <ThemeSection {...shared} />
               </>
             )}
+            {!!meta?.modules.length && (
+              <>
+                <Divider />
+                <ModulesSection key={invitation.templateKey} invitation={invitation} ETag={ETag} onChanged={onChanged} choices={meta.modules} />
+              </>
+            )}
             {product.audience === 'single' && (
               <>
                 <Divider />
-                <SecretSection invitation={invitation} ETag={ETag} onChanged={onChanged} />
+                <SecretSection invitation={invitation} ETag={ETag} onChanged={onChanged} lock={!!meta?.lock} />
               </>
             )}
             <Divider />

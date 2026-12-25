@@ -326,7 +326,8 @@
     "BirthdayTeddyBlue",
     "BirthdayCloudBaby",
     "BirthdayFireworksNavy",
-    "BirthdayBohoWildflower"
+    "BirthdayBohoWildflower",
+    "BirthdayDiscoRouge"
   ],
   "christmas": [
     "ChristmasSnowRed",
@@ -485,6 +486,7 @@
     "VNWomensDayOrchidWhite"
   ],
   "valentine": [
+    "ValentineCrazyLove",
     "ValentineRoseRed",
     "ValentineHeartPink",
     "ValentineLetterCream",
@@ -644,6 +646,15 @@
     "BirthdayLove",
     "BirthdayStarlight",
     "BirthdayMother",
-    "BirthdayBestie"
+    "BirthdayBestie",
+    "BirthdayWishCake",
+    "BirthdayPixelDesk",
+    "BirthdayHeartGalaxy",
+    "BirthdayMatrixLove",
+    "BirthdayCherryDiary",
+    "BirthdayOliveLetter"
+  ],
+  "tetLucky": [
+    "TetLuckyGoat"
   ]
 }

@@ -1,5 +1,5 @@
 'use client';
-import { IconApps, IconCake, IconCoin, IconChristmasTree, IconFlower, IconGift, IconHeart, IconLogout, IconPlant2, IconRings, IconSchool, IconShieldLock, IconSparkles, IconUser } from '@tabler/icons-react';
+import { IconApps, IconCake, IconCoin, IconChristmasTree, IconConfetti, IconFlower, IconGift, IconHeart, IconLogout, IconPlant2, IconRings, IconSchool, IconShieldLock, IconSparkles, IconUser } from '@tabler/icons-react';
 import { type Product, type ProductKey, createPath, isProductKey, productByKey, productFromPath, productStorageKey, products, templatesPath, weddingPaths } from '@/app/products';
 import { type FormEvent, type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Button, Group, MantineProvider, Menu, Modal, PasswordInput, Stack, Text, TextInput, createTheme } from '@mantine/core';
@@ -68,7 +68,7 @@ function footerFor(product: Product | undefined): NavGroup[] {
     },
   ];
 }
-const productIcons: Record<ProductKey, typeof IconRings> = { wedding: IconRings, birthday: IconCake, christmas: IconChristmasTree, lunarNewYear: IconSparkles, womensDay: IconFlower, vietnameseWomensDay: IconPlant2, valentine: IconHeart, teachersDay: IconSchool, birthdayWish: IconGift };
+const productIcons: Record<ProductKey, typeof IconRings> = { wedding: IconRings, birthday: IconCake, christmas: IconChristmasTree, lunarNewYear: IconSparkles, womensDay: IconFlower, vietnameseWomensDay: IconPlant2, valentine: IconHeart, teachersDay: IconSchool, birthdayWish: IconGift, tetLucky: IconConfetti };
 const productListeners = new Set<() => void>();
 let activeProduct: ProductKey | null = null;
 function readActiveProduct() {

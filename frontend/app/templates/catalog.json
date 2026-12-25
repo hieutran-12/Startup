@@ -1503,6 +1503,19 @@
     ]
   },
   {
+    "key": "ValentineCrazyLove",
+    "product": "valentine",
+    "name": "Crazy Love – Làm Valentine Của Mình Nhé",
+    "category": "cute",
+    "description": "Phong thư 3D, gấu bông năn nỉ, nút KHÔNG chạy trốn, hợp đồng yêu đương, máy gắp quà & lá thư khóa bằng mật khẩu.",
+    "tags": [
+      "Tương tác",
+      "Gấu bông",
+      "Nút KHÔNG chạy trốn",
+      "Hợp đồng yêu"
+    ]
+  },
+  {
     "key": "ValentineRoseRed",
     "product": "valentine",
     "name": "Hoa Hồng - Đỏ",
@@ -8215,6 +8228,103 @@
       "Tương tác",
       "Bạn thân",
       "Retro"
+    ]
+  },
+  {
+    "key": "BirthdayWishCake",
+    "product": "birthdayWish",
+    "name": "Bánh Kem Điều Ước - Đêm Lấp Lánh",
+    "category": "cute",
+    "description": "Vòng quay đoán ngày sinh, giữ tay thắp nến, chọn điều ước, ghép ảnh trái tim, thư giấy xé và bầu trời sao băng.",
+    "tags": [
+      "Tương tác",
+      "Bánh kem",
+      "Điều ước"
+    ]
+  },
+  {
+    "key": "BirthdayPixelDesk",
+    "product": "birthdayWish",
+    "name": "Cửa Sổ Pixel - Hoa Nở",
+    "category": "modern",
+    "description": "Phong bì nở thành thảm hoa, cửa sổ máy tính hỏi điều ước, khu rừng điểm ảnh với đĩa nhạc, sổ ảnh, lá thư và lời khen.",
+    "tags": [
+      "Tương tác",
+      "Pixel",
+      "Hoài niệm"
+    ]
+  },
+  {
+    "key": "BirthdayHeartGalaxy",
+    "product": "birthdayWish",
+    "name": "Ngân Hà Trái Tim - Hồng Mơ",
+    "category": "romantic",
+    "description": "Hạt sáng kết thành bánh và lời chúc, quả cầu trái tim xoay được, phong thư có cánh mang lá thư đến.",
+    "tags": [
+      "Tương tác",
+      "Trái tim",
+      "Hạt sáng"
+    ]
+  },
+  {
+    "key": "BirthdayMatrixLove",
+    "product": "birthdayWish",
+    "name": "Mưa Chữ Yêu Thương - Neon",
+    "category": "modern",
+    "description": "Mưa chữ số, đếm ngược ghép thành lời chúc bằng chấm sáng, đôi mèo tiệc tùng, sổ lật trang và màn kết.",
+    "tags": [
+      "Tương tác",
+      "Neon",
+      "Đếm ngược"
+    ]
+  },
+  {
+    "key": "BirthdayCherryDiary",
+    "product": "birthdayWish",
+    "name": "Nhật Ký Cherry - Đỏ Mọng",
+    "category": "cute",
+    "description": "Mở khoá bằng mật mã, tờ lịch ngày sinh và ba hộp quà: lá thư, đĩa nhạc, bưu thiếp.",
+    "tags": [
+      "Tương tác",
+      "Cherry",
+      "Mật mã"
+    ]
+  },
+  {
+    "key": "BirthdayOliveLetter",
+    "product": "birthdayWish",
+    "name": "Thư Sáp Xanh Rêu - Vintage",
+    "category": "elegant",
+    "description": "Hộp thư dấu sáp trên nền vải rêu: mở thư, xem dải ảnh, nghe đĩa nhạc và nhận một cành hoa.",
+    "tags": [
+      "Tương tác",
+      "Vintage",
+      "Dấu sáp"
+    ]
+  },
+  {
+    "key": "BirthdayDiscoRouge",
+    "product": "birthday",
+    "name": "Disco Đỏ Đô - Phong Bì Mời Tiệc",
+    "category": "modern",
+    "description": "Phong bì đỏ đô mở thành thiệp mời với quả cầu disco, đĩa nhạc, địa điểm, đếm ngược, nội quy và phiếu soạn lời xác nhận.",
+    "tags": [
+      "Disco",
+      "Phong bì",
+      "Tiệc tối"
+    ]
+  },
+  {
+    "key": "TetLuckyGoat",
+    "product": "tetLucky",
+    "name": "Lắc Lộc – Đinh Mùi 2027",
+    "category": "traditional",
+    "description": "Trao lời chúc xuân, gửi lộc may mắn và những món quà đầu năm.",
+    "tags": [
+      "Tết",
+      "Dê Đinh Mùi",
+      "Lì xì",
+      "Trò chơi"
     ]
   }
 ]

@@ -153,6 +153,24 @@
   --cdSurfaceSolid: #fcf1f3;
   --cdTintRGB: 255, 251, 251;
 }
+:root[data-product="tetLucky"] {
+  --cdBackdrop: url("/media/backgroundLunarNewYear.webp") right top / cover no-repeat;
+  --cdBlush: #fdf0d6;
+  --cdBlushRGB: 253, 240, 214;
+  --cdInk: #42120c;
+  --cdInkRGB: 66, 18, 12;
+  --cdInkSoft: #65291c;
+  --cdMuted: #6e3322;
+  --cdRose: #b0141c;
+  --cdRoseRGB: 176, 20, 28;
+  --cdWine: #8b0e15;
+  --cdWineRGB: 139, 14, 21;
+  --cdOnWine: #ffe9c4;
+  --cdHeroFallback: #a0121a;
+  --cdSurfaceRGB: 255, 249, 236;
+  --cdSurfaceSolid: #fef6e6;
+  --cdTintRGB: 255, 252, 244;
+}
 :root[data-product="teachersDay"] {
   --cdBackdrop: url("/media/backgroundTeachersDay.webp") right top / cover no-repeat;
   --cdBlush: #dfe8f6;

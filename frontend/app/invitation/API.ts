@@ -32,6 +32,7 @@ export type ContentPatch = {
   texts?: Record<string, string | null>;
   showCountdown?: boolean;
   photoCaptions?: Record<string, string | null>;
+  modules?: string[];
 };
 export type InvitationCreateBody = { product: ProductKey; templateKey: string; title?: string; content?: ContentPatch };
 export type InvitationUpdateBody = {

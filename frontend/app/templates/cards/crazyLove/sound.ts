@@ -1,0 +1,10 @@
+import { tone } from '../luckyGoat/sound';
+export { buzz } from '../luckyGoat/sound';
+type Note = [frequency: number, at: number, peak: number, length: number];
+const run = (notes: number[], step: number, peak: number, length: number) => notes.map((note, i) => [note, i * step, peak, length] as Note);
+export const popSound = (win: Window) => tone(win, [[880, 0, 0.03, 0.09], [1320, 0.05, 0.022, 0.16]]);
+export const dodgeSound = (win: Window) => tone(win, [[620, 0, 0.022, 0.08], [470, 0.06, 0.02, 0.12]]);
+export const chimeSound = (win: Window) => tone(win, run([523, 659, 784, 1047, 1319], 0.09, 0.04, 1.1));
+export const stampSound = (win: Window) => tone(win, [[110, 0, 0.16, 0.2], [74, 0.01, 0.16, 0.28]]);
+export const wrongSound = (win: Window) => tone(win, [[233, 0, 0.05, 0.16], [185, 0.15, 0.05, 0.3]]);
+export const clawSound = (win: Window) => tone(win, run([392, 392, 440, 440, 392, 392, 440], 0.2, 0.012, 0.09));

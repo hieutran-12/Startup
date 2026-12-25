@@ -1,12 +1,12 @@
 'use client';
 import type { Event, Person, TemplateData } from '@/app/templates/kit/Fill';
 import { TemplateView } from '@/app/templates/kit/TemplateView';
-import type { CardData } from '@/app/templates/cards/kit';
+import type { CardData, CardLock } from '@/app/templates/cards/kit';
 import { Music } from '@/app/templates/kit/Music';
-import type { ProductKey } from '@/app/products';
+import { type ProductKey, productByKey } from '@/app/products';
 import styles from './InvitationView.module.css';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { request } from '@/app/shared';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { APIError, getErrorMessage, request } from '@/app/shared';
 export type RecipientSide = 'groom' | 'bride';
 export type BirthOrder = 'eldest' | 'middle' | 'youngest';
 export type ParentDTO = { fullName?: string | null; isDeceased?: boolean };
@@ -32,6 +32,7 @@ export type InvitationContentDTO = {
   texts: Record<string, string>;
   showCountdown: boolean;
   photoCaptions?: Record<string, string | null>;
+  modules?: string[] | null;
 };
 type LunarDTO = { day: number; month: number; year: number; isLeapMonth: boolean; yearName: string };
 type PublicEventDTO = {
@@ -63,6 +64,8 @@ export type PublicInvitationDTO = {
   mediaByID: Record<string, PublicMediaDTO>;
   publishedAt: string | null;
   watermark: boolean;
+  secretQuestion?: string | null;
+  isLocked?: boolean;
 };
 export const publicService = {
   seen: (slug: string) => request<void>(`/public/invitations/${encodeURIComponent(slug)}/seen`, { method: 'POST' }),
@@ -140,6 +143,7 @@ function toCardData(inv: PublicInvitationDTO): CardData {
     texts: inv.content.texts,
     countdown: inv.content.showCountdown,
     hue: inv.content.style.hue,
+    modules: inv.content.modules ?? null,
   };
 }
 function renderTitle(inv: PublicInvitationDTO) {
@@ -203,9 +207,36 @@ function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | u
     spot?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [win, enabled, active]);
 }
-export function InvitationRender({ inv, watermark, contained = false, onPick, active, onReady, motion = false }: { inv: PublicInvitationDTO; watermark: boolean; contained?: boolean; onPick?: (target: string) => void; active?: string | null; onReady?: () => void; motion?: boolean }) {
+// Mẫu có ổ khóa bên trong: mật khẩu do máy chủ kiểm tra, trả lời đúng mới tải lá thư & ảnh về
+function useLock(shared: PublicInvitationDTO) {
+  const [opened, setOpened] = useState<PublicInvitationDTO | null>(null);
+  const known = useRef<string | null>(null);
+  const inv = opened?.slug === shared.slug ? opened : shared;
+  const { slug, isLocked } = shared;
+  const open = useCallback<CardLock['open']>(
+    async (answer) => {
+      // Chủ thiệp xem thử đã có sẵn nội dung, còn người vừa mở đúng thì không phải hỏi lại máy chủ
+      if (!isLocked || known.current === answer) return true;
+      try {
+        const result = await publicService.open(slug, answer);
+        known.current = answer;
+        setOpened(result.data);
+        return true;
+      } catch (err) {
+        return err instanceof APIError && err.code === 'wrongAnswer' ? false : (getErrorMessage(err) ?? 'Chưa Mở Được, Thử Lại Nhé');
+      }
+    },
+    [slug, isLocked],
+  );
+  const hint = shared.secretQuestion;
+  const lock = useMemo<CardLock | undefined>(() => (hint ? { hint, trial: !isLocked, open } : undefined), [hint, open, isLocked]);
+  return { inv, lock };
+}
+export function InvitationRender({ inv: shared, watermark, contained = false, onPick, active, onReady, motion = false }: { inv: PublicInvitationDTO; watermark: boolean; contained?: boolean; onPick?: (target: string) => void; active?: string | null; onReady?: () => void; motion?: boolean }) {
   const editing = !!onPick;
-  const data = useMemo(() => ({ ...(inv.product === 'wedding' ? toTemplateData(inv) : toCardData(inv)), edit: editing }), [inv, editing]);
+  const guest = motion && !editing && !contained;
+  const { inv, lock } = useLock(shared);
+  const data = useMemo(() => ({ ...(inv.product === 'wedding' ? toTemplateData(inv) : { ...toCardData(inv), lock, ...(guest && productByKey[inv.product].luckyMoney ? { guestSlug: inv.slug } : {}) }), edit: editing }), [inv, editing, guest, lock]);
   const music = inv.musicMediaID ? inv.mediaByID[inv.musicMediaID]?.URL : undefined;
   const [win, setWin] = useState<Window | null>(null);
   useTapToEdit(win, onPick, active);
@@ -218,7 +249,7 @@ export function InvitationRender({ inv, watermark, contained = false, onPick, ac
   }, [win, contained]);
   return (
     <div className={contained ? styles.panel : styles.page}>
-      <TemplateView templateKey={inv.templateKey} data={data} title={renderTitle(inv) || 'Thiệp'} motion={motion && !editing && !contained} onReady={(next) => {
+      <TemplateView templateKey={inv.templateKey} data={data} title={renderTitle(inv) || 'Thiệp'} motion={guest} onReady={(next) => {
           setWin(next);
           onReady?.();
         }} />

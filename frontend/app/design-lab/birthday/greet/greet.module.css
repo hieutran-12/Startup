@@ -1,0 +1,27 @@
+.page { background: radial-gradient(70% 60% at 50% 20%, color-mix(in srgb, var(--tint) 75%, #fff), var(--tint) 55%, color-mix(in srgb, var(--tint) 60%, #2a0f24)); color: #4a1826; display: grid; place-items: center; min-height: 100svh; }
+.exit { position: fixed; z-index: 50; top: 12px; left: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(16,8,14,.72); color: #fff !important; font-size: 13px; }
+.column { position: relative; width: min(100%, 480px); height: 100svh; max-height: 940px; overflow: hidden; background: #fff8f1; box-shadow: 0 50px 90px -40px rgba(20,4,14,.6); }
+.intro, .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2svh; padding: 56px 24px 24px; text-align: center; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.end { justify-content: flex-start; overflow-y: auto; padding-top: 12svh; }
+.from { font: 400 34px/1.3 var(--fScript), cursive; color: #a8324f; }
+.gift { width: min(68%, 34svh); border: 0; background: none; padding: 0; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 30px 26px rgba(74,24,38,.35)); }
+.gift:active { scale: .97; }
+.line { font: 500 17px/1.6 var(--fSerif), serif; max-width: 18em; }
+/* Dải trên cùng dành riêng cho tiến độ và nút, để không đè lên tiêu đề của hiệu ứng */
+.scene { position: absolute; inset: 0; padding-top: 64px; background: #2a0f1c; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.progress { position: absolute; top: 6px; left: 16px; right: 16px; display: flex; gap: 6px; z-index: 46; pointer-events: none; }
+.progress i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.45); box-shadow: 0 0 3px rgba(0,0,0,.35); }
+.progress i[data-on] { background: #f6c453; }
+.next { position: absolute; top: 14px; right: 12px; z-index: 46; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: rgba(16,8,14,.5); color: #fff !important; font-size: 13px !important; }
+.next[data-ready] { background: #fff8f1; color: #4a1826 !important; font-weight: 600; font-size: 14px !important; box-shadow: 0 10px 24px -8px rgba(0,0,0,.6); animation: pop .6s cubic-bezier(.34,1.56,.64,1); }
+.happy { font: italic 500 22px var(--fSerif), serif; }
+.end h1 { font: 400 clamp(58px, 18vw, 96px)/1.15 var(--fScript), cursive; color: #a8324f; }
+.end img { width: 72%; aspect-ratio: 4 / 5; flex: none; object-fit: cover; background: #fff; padding: 8px 8px 34px; rotate: -3deg; box-shadow: 0 20px 30px -18px rgba(74,24,38,.6); }
+.words { font: 400 18px/1.9 var(--fHand), cursive; max-width: 20em; }
+.sign { font: 400 36px var(--fScript), cursive; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.98); } }
+@keyframes float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+@keyframes pop { from { scale: .6; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro, .end, .scene, .gift, .next { animation: none !important; }
+}

@@ -1,4 +1,4 @@
-export type ProductKey = 'wedding' | 'birthday' | 'christmas' | 'lunarNewYear' | 'womensDay' | 'vietnameseWomensDay' | 'valentine' | 'teachersDay' | 'birthdayWish';
+export type ProductKey = 'wedding' | 'birthday' | 'christmas' | 'lunarNewYear' | 'womensDay' | 'vietnameseWomensDay' | 'valentine' | 'teachersDay' | 'birthdayWish' | 'tetLucky';
 type Audience = 'guests' | 'single';
 type Step = { title: string; text: string };
 export type Product = {
@@ -24,6 +24,8 @@ export type Product = {
   shareImage: string;
   messageLabel?: string;
   photoCaptions?: boolean;
+  // Kèm phong bao lì xì: một thiệp gửi cho nhiều người, mỗi người một mã riêng
+  luckyMoney?: boolean;
 };
 const cardSteps = (recipient: string): Step[] => [
   { title: 'Chọn Mẫu & Viết Lời Nhắn', text: `Chọn Một Mẫu Ưng Ý, Điền Tên Người Gửi, ${recipient} & Viết Những Điều Muốn Nói` },
@@ -216,6 +218,31 @@ export const products: Product[] = [
     messageLabel: 'Lá Thư',
     photoCaptions: true,
   },
+  {
+    ...single,
+    key: 'tetLucky',
+    name: 'Lắc Lộc – Đinh Mùi 2027',
+    short: 'Lắc Lộc Tết',
+    path: '/tetLucky',
+    shareImage: '/media/shareTetLucky.jpg',
+    couple: false,
+    occasion: 'Xuân Đinh Mùi 2027',
+    forWhom: 'Mừng Tuổi Cả Nhà',
+    title: 'Lắc Lộc Đầu Xuân',
+    emphasis: 'Đinh Mùi 2027',
+    lead: 'Trao Lời Chúc Xuân, Gửi Lộc May Mắn & Những Món Quà Đầu Năm: Chú Dê Đinh Mùi, Lá Thư Chúc Tết & Phong Bao Lì Xì Để Lắc',
+    steps: [
+      { title: 'Viết Lời Chúc Xuân', text: 'Điền Tên Người Gửi, Người Nhận & Lời Chúc. Thêm Ảnh Sum Vầy, Nhạc Xuân Nếu Muốn' },
+      { title: 'Chuẩn Bị Phong Bao', text: 'Chọn Từ 5 Đến 10 Phong Bao, Mệnh Giá 10.000đ Đến 200.000đ & Tổng Ngân Sách Bạn Muốn Mừng Tuổi' },
+      { title: 'Gửi Mỗi Người Một Link Riêng', text: 'Khách Đọc Thư Chúc, Lắc Phong Bao & Nhận Đúng Một Phần. Bạn Xem Được Ai Đã Rút Bao Nhiêu Để Trao Tiền' },
+    ],
+    points: ['Linh Vật Dê 3D & Năm Màn Tương Tác', 'Chú Dê Chớp Mắt, Nhảy Mừng', 'Lắc Điện Thoại Mở Phong Bao', 'Không Bao Giờ Vượt Ngân Sách'],
+    senderPlaceholder: 'Bố Mẹ',
+    recipientPlaceholder: 'Cả Nhà',
+    messagePlaceholder: 'Chúc Cả Nhà Năm Mới An Khang, Vạn Sự Như Ý...',
+    messageLabel: 'Lời Chúc Xuân',
+    luckyMoney: true,
+  },
 ];
 export const productStorageKey = 'activeProduct';
 export const weddingPaths = ['/', '/guide', '/weddingGuide'];
@@ -225,7 +252,7 @@ export const productScript = `(() => { try { const paths = ${JSON.stringify(prod
 export const galleryPhotos = 30;
 export const maxDressColors = 5;
 export const joinWords = (items: string[], last: string) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} ${last} ${items[items.length - 1]}` : items.join(''));
-export const cardOccasions = products.filter((p) => p.audience === 'single').map((p) => p.short);
+export const cardOccasions = products.filter((p) => p.audience === 'single' && !p.luckyMoney).map((p) => p.short);
 export const retentionMonths = 6;
 export const retentionNote = `Thiệp Đã Đăng Có Hiệu Lực ${retentionMonths} Tháng Kể Từ Lần Đăng Đầu, Sau Đó Thiệp Cùng Toàn Bộ Ảnh & Nhạc Sẽ Tự Động Bị Xóa`;
 export const productByKey = Object.fromEntries(products.map((p) => [p.key, p])) as Record<ProductKey, Product>;

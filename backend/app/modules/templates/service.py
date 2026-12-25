@@ -8,6 +8,8 @@ from typing import Annotated
 from pathlib import Path
 import json
 templateProducts = {key: product for product, keys in json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8")).items() for key in keys}
+# Mẫu tự đặt ổ khóa bên trong thiệp: chỉ giấu lá thư & ảnh, các màn trước vẫn mở được ngay
+lockTemplates = frozenset({"ValentineCrazyLove"})
 def parseTemplateKey(value: str) -> str:
   if value not in templateProducts:
     raise PydanticCustomError("invalidChoice", "Mẫu Thiệp Không Tồn Tại")

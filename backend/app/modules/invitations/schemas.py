@@ -52,6 +52,10 @@ def patternType(pattern: str, message: str) -> Any:
 HourMinute = patternType(r"([01][0-9]|2[0-3]):[0-5][0-9]", "Giờ Phải Có Dạng HH:MM, Ví Dụ 18:30")
 HexColor = patternType(r"#[0-9A-F]{6}", "Màu Phải Có Dạng #RRGGBB Chữ Hoa, Ví Dụ #B08D57")
 TextKey = patternType(r"T[1-9][0-9]{0,2}|Greeting|DressNote", "Key Lời Trên Thiệp Không Hợp Lệ")
+class CardModule(StrEnum):
+  loveTest = "loveTest"
+  vending = "vending"
+  catchHeart = "catchHeart"
 class ScheduleItem(StrictModel):
   time: HourMinute
   title: RequiredSingleLine(100)
@@ -65,6 +69,7 @@ class InvitationContent(StrictModel):
   texts: dict[TextKey, RequiredMultiLine(1000)] = Field(default_factory=dict, max_length=120)
   showCountdown: bool = True
   photoCaptions: dict[UUID, RequiredSingleLine(120)] = Field(default_factory=dict, max_length=60)
+  modules: list[Choice(CardModule)] | None = Field(default=None, max_length=len(CardModule))
 class InvitationCreate(StrictModel):
   product: Choice(ProductKey)
   templateKey: TemplateKey
@@ -124,3 +129,5 @@ class PublicInvitationResponse(BaseModel):
   mediaByID: dict[uuid.UUID, PublicMediaResponse]
   publishedAt: datetime | None
   watermark: bool
+  secretQuestion: str | None = None
+  isLocked: bool = False

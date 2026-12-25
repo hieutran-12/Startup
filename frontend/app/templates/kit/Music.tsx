@@ -13,8 +13,9 @@ export function Music({ src, win, contained = false, onEdit }: { src?: string | 
   useEffect(() => {
     if (!win || contained) return;
     const doc = win.document;
-    const start = () => {
-      if (touched.current) return;
+    // Nút nhạc nằm trong thiệp (data-music) tự bật tắt, không để cú chạm đầu bật rồi bị tắt ngay
+    const start = (e: Event) => {
+      if (touched.current || (e.target as Element | null)?.closest?.('[data-music]')) return;
       touched.current = true;
       play();
     };
@@ -25,11 +26,22 @@ export function Music({ src, win, contained = false, onEdit }: { src?: string | 
       doc.removeEventListener('keydown', start);
     };
   }, [win, contained, play]);
-  const toggle = () => {
+  const toggle = useCallback(() => {
     touched.current = true;
     if (ref.current?.paused) play();
     else ref.current?.pause();
-  };
+  }, [play]);
+  // Thiệp có đĩa than riêng thì ra lệnh qua sự kiện và nghe lại trạng thái
+  useEffect(() => {
+    if (!win || contained) return;
+    win.addEventListener('vows:music', toggle);
+    return () => win.removeEventListener('vows:music', toggle);
+  }, [win, contained, toggle]);
+  useEffect(() => {
+    if (!win) return;
+    win.document.documentElement.dataset.tune = playing ? 'on' : 'off';
+    win.dispatchEvent(new CustomEvent('vows:musicState', { detail: playing }));
+  }, [win, playing]);
   return (
     <>
       <audio ref={ref} src={src || defaultMusic} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />

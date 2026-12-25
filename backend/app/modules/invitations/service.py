@@ -2,13 +2,14 @@ from app.modules.invitations.schemas import InvitationContent, InvitationCreate,
 from app.core.db import ConditionFailed, claimOp, deleteOp, dynamo, epoch, invitationKey, newID, putOp, releaseOp, UTCNow
 from app.core.errors import AppError, ErrorDetail, badRequest, conflict, errorDetails, notFound, validationError
 from app.modules.invitations.models import Invitation, expiryIndex, expiryKey, mediaColumns, ownerIndex
+from app.modules.luckyMoney.store import deletePoolOp, isReady as luckyReady
 from app.modules.products.registry import Path, Product, productOf, products
 from app.modules.media.models import Media, MediaKind, MediaStatus
 from app.modules.events.models import Event, HostSide, sortEvents
 from app.core.revision import checkRevision, revisionConflict
 from app.core.security import hashPassword, verifyPassword
 from app.modules.events.schemas import PublicEventResponse
-from app.modules.templates.service import isHidden, templateFits
+from app.modules.templates.service import isHidden, lockTemplates, templateFits
 from app.core.stats import countTraffic, publishedDeltas, statsOp, templateUseOp
 from app.modules.invitations.slugs import newSlug
 from app.modules.billing.service import unlockOps
@@ -190,7 +191,11 @@ def publish(owner: User, invitationID: str, expectedCost: int | None = None) -> 
   for _ in range(maxAttempts):
     bundle = getOwnedBundle(owner, invitationID)
     invitation = bundle.invitation
-    if errors := publishErrors(productOf(invitation.product), InvitationContent.model_validate(invitation.content), bundle.events):
+    product = productOf(invitation.product)
+    errors = publishErrors(product, InvitationContent.model_validate(invitation.content), bundle.events)
+    if product.luckyMoney and not luckyReady(invitation.ID):
+      errors.append({"field": "luckyMoney", "code": "required", "message": "Cần Chuẩn Bị Phong Bao & Người Nhận Lì Xì"})
+    if errors:
       raise badRequest("notReadyToPublish", "Thiệp Chưa Đủ Thông Tin Để Đăng", details=errors)
     if invitation.isPublished:
       return invitation
@@ -229,6 +234,8 @@ def removeBundle(bundle: Bundle, storage: Storage) -> None:
   operations = [deleteOp(invitationKey(invitation.ID), "meta", "#revision = :revision", {":revision": invitation.revision}), releaseOp("slug", invitation.slug, invitation.ID), deleteOp(invitationKey(invitation.ID), viewsKey)]
   operations += [deleteOp(invitationKey(invitation.ID), f"event#{event.ID}") for event in bundle.events]
   operations += [deleteOp(invitationKey(invitation.ID), f"media#{media.ID}") for media in bundle.media]
+  if productOf(invitation.product).luckyMoney:
+    operations.append(deletePoolOp(invitation.ID))
   if invitation.expiresAt:
     operations.append(deleteOp(expiryIndex, expiryKey(invitation.expiresAt, invitation.ID)))
   dynamo.transact(operations + statsOp({"invitations": -1, **(publishedDeltas(invitation.product, -1) if invitation.isPublished else {})}))
@@ -267,8 +274,14 @@ def publishedBundle(slug: str) -> Bundle:
 def getPublic(slug: str, side: RecipientSide | None, storage: Storage) -> PublicInvitationResponse:
   bundle = publishedBundle(slug)
   if bundle.invitation.secretAnswerHash:
+    if bundle.invitation.templateKey in lockTemplates:
+      return lockedResponse(publicResponse(bundle, side, storage))
     raise AppError(status.HTTP_403_FORBIDDEN, "secretRequired", bundle.invitation.secretQuestion or "")
   return publicResponse(bundle, side, storage)
+def lockedResponse(full: PublicInvitationResponse) -> PublicInvitationResponse:
+  content = full.content.model_copy(update={"card": full.content.card.model_copy(update={"message": None})})
+  music = {ID: media for ID, media in full.mediaByID.items() if ID == full.musicMediaID}
+  return full.model_copy(update={"content": content, "coverMediaID": None, "gallery": [], "mediaByID": music, "isLocked": True})
 def openSecret(slug: str, answer: str, storage: Storage) -> PublicInvitationResponse:
   bundle = publishedBundle(slug)
   hashed = bundle.invitation.secretAnswerHash
@@ -310,4 +323,5 @@ def publicResponse(bundle: Bundle, side: RecipientSide | None, storage: Storage)
     mediaByID={media.ID: PublicMediaResponse(kind=media.kind, URL=storage.publicURL(media.storageKey)) for media in files},
     publishedAt=invitation.publishedAt,
     watermark=not invitation.isUnlocked,
+    secretQuestion=invitation.secretQuestion if invitation.templateKey in lockTemplates else None,
   )

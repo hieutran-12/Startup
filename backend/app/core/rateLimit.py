@@ -45,6 +45,8 @@ def limitMail(request: Request, email: str) -> None:
   hitAll(((f"mail1m:{email}", 1, 60), (f"mail1h:{email}", 5, 3600), (f"mailIP:{clientIP(request)}", 20, 3600)))
 def limitSecretAnswer(request: Request, slug: str) -> None:
   hitAll(((f"secret:{clientIP(request)}:{slug}", 10, 15 * 60), (f"secretSlug:{slug}", 60, 3600)))
+def limitLucky(request: Request, slug: str) -> None:
+  hitAll(((f"lucky:{clientIP(request)}:{slug}", 150, 15 * 60),))
 def countView(request: Request, invitationID: str) -> bool:
   try:
     hitAll(((f"view:{clientIP(request)}:{invitationID}", 1, 30 * 60),))
