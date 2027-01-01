@@ -1,4 +1,5 @@
-import { cardOccasions, galleryPhotos, joinWords, maxDressColors, retentionMonths } from '@/app/_lib/products';
+import { creditText } from '@/app/account/packs';
+import { cardOccasions, galleryPhotos, joinWords, maxDressColors, retentionText } from '@/app/_lib/products';
 import { JsonLd, articleGraph, pageMeta } from '@/app/_lib/seo';
 import UI from '@/app/_components/shared.module.css';
 import { loadPrices } from '@/app/_lib/loadPrices';
@@ -11,7 +12,7 @@ const guideDescription = 'Hướng Dẫn Tạo Thiệp Cưới Online Trên Vows
 export const metadata: Metadata = pageMeta('/guide', guideTitle, guideDescription);
 type Section = { title: string; body: string[]; points?: string[] };
 const intro = 'Vows Giúp Bạn Dựng 1 Tấm Thiệp Cưới Trực Tuyến & Gửi Cho Khách Mời Bằng 1 Đường Dẫn Duy Nhất. Hướng Dẫn Này Đi Qua Từng Bước, Từ Lúc Tạo Tài Khoản Đến Khi Thiệp Được Đăng & Chia Sẻ, Để Bạn Tự Tin Làm Xong Trong 1 Buổi Tối';
-const sectionsOf = (costs: Prices['costs']): Section[] => [
+const sectionsOf = ({ costs, secondWedding }: Prices): Section[] => [
   {
     title: 'Tạo Tài Khoản & Đăng Nhập',
     body: [
@@ -42,7 +43,7 @@ const sectionsOf = (costs: Prices['costs']): Section[] => [
     title: 'Thêm Sự Kiện & Chỉ Đường',
     body: [
       'Mỗi Buổi Lễ Hoặc Tiệc Là 1 Sự Kiện Riêng: Lễ Ăn Hỏi, Lễ Gia Tiên, Lễ Cưới Hay Tiệc Cưới. Bạn Chọn Loại Sự Kiện, Bên Tổ Chức, Ngày, Giờ Bắt Đầu, Tên Địa Điểm Cùng Địa Chỉ',
-      'Bạn Có Thể Dán Link Google Maps Của Địa Điểm. Khách Mời Bấm Chỉ Đường Là Mở Được Ứng Dụng Bản Đồ; Không Có Link Thì Thiệp Tìm Theo Địa Chỉ',
+      'Google Maps hiển thị ngay trong thiệp theo địa chỉ đã điền. Bạn có thể dùng link nhúng Google Maps để đặt đúng ghim',
     ],
   },
   {
@@ -62,22 +63,23 @@ const sectionsOf = (costs: Prices['costs']): Section[] => [
   {
     title: 'Đăng Thiệp & Chia Sẻ',
     body: [
-      `Trước Khi Đăng, Bạn Xem Thử Thiệp Miễn Phí Với Watermark. Khi Đã Sẵn Sàng, Bấm Đăng Thiệp: Thiệp Cưới Cần Họ Tên Cô Dâu & Chú Rể Cùng Ít Nhất 1 Sự Kiện Có Ngày, Giờ & Địa Chỉ, & Lần Đăng Đầu Tiên Dùng ${costs.wedding} V. Từ Lần Đăng Đầu, Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể Được Khóa Lại, Nên Hãy Kiểm Tra Kỹ Trước Khi Đăng. Sau Khi Đăng, Khung Chia Sẻ Thiệp Sẽ Hiện Ra Với Đường Dẫn Chung & Hai Đường Dẫn Riêng Cho Nhà Trai & Nhà Gái`,
-      `Mỗi Thiệp Đã Đăng Có Hiệu Lực ${retentionMonths} Tháng Kể Từ Lần Đăng Đầu. Ngày Hết Hạn Luôn Hiện Ở Trang Sửa Thiệp & Danh Sách Thiệp Của Bạn; Sau Ngày Đó Thiệp Cùng Toàn Bộ Ảnh & Nhạc Sẽ Tự Động Bị Xóa. Gỡ Đăng Rồi Đăng Lại Không Kéo Dài Thời Hạn`,
-      'Bạn Chỉ Việc Sao Chép Đường Dẫn & Gửi Qua Zalo, Messenger Hoặc Tin Nhắn. Dùng Đường Dẫn Riêng Cho Từng Bên Nếu Muốn Khách Của Mỗi Nhà Thấy Đúng Thông Tin Của Gia Đình Mình',
+      `Trước khi đăng, bạn xem thử thiệp miễn phí với watermark. Khi đã sẵn sàng, bấm đăng thiệp: thiệp cưới cần họ tên cô dâu & chú rể cùng ít nhất 1 sự kiện có ngày, giờ & địa chỉ, & lần đăng đầu tiên dùng ${creditText(costs.wedding)}. Từ lần đăng đầu, họ tên & tên gọi của cô dâu, chú rể được khóa lại, nên hãy kiểm tra kỹ trước khi đăng. Sau khi đăng, khung chia sẻ thiệp sẽ hiện ra với đường dẫn & mã QR của thiệp`,
+      `Mỗi thiệp đã đăng có hiệu lực ${retentionText}. Ngày hết hạn luôn hiện ở trang sửa thiệp & danh sách thiệp của bạn; sau ngày đó thiệp cùng toàn bộ ảnh & nhạc sẽ tự động bị xóa, bạn sẽ được nhắc qua email trước 30 ngày & 7 ngày. Muốn giữ thiệp vĩnh viễn, hãy liên hệ chúng tôi. Gỡ đăng rồi đăng lại không kéo dài thời hạn`,
+      'Bạn chỉ việc sao chép đường dẫn & gửi qua Zalo, Messenger hoặc tin nhắn. Chọn ghi tên từng khách nếu muốn mỗi người thấy tên mình trên thiệp',
+      `Đãi tiệc mấy nơi, làm bấy nhiêu thiệp. Mỗi thiệp có một bản đồ, nên khi hai nhà đãi hai nơi, hãy đăng thiệp đầu rồi bấm làm thiệp thứ hai ngay trong trang sửa thiệp. Thiệp thứ hai chỉ dùng ${creditText(secondWedding)}, có mẫu, ảnh, lời mời & bản đồ riêng`,
     ],
   },
   {
     title: 'Thiệp Sinh Nhật & Thiệp Gửi Riêng',
     body: [
-      `Ngoài Thiệp Cưới, Bấm Biểu Tượng Lưới Cạnh Logo Để Chọn Thiệp ${joinWords(['Sinh Nhật', ...cardOccasions], 'Hoặc')}. Thiệp Sinh Nhật Gửi Cho Mọi Khách Mời, Cần Tên Người Được Mừng Sinh Nhật & Ít Nhất 1 Bữa Tiệc Có Ngày, Giờ & Địa Chỉ, Dùng ${costs.birthday} V Khi Đăng Lần Đầu`,
-      `Thiệp ${joinWords(cardOccasions, '&')} Gửi Riêng Cho 1 Người, Cần Tên Người Gửi, Người Nhận & Lời Nhắn, Dùng ${costs.christmas} V Khi Đăng Lần Đầu. Thiệp Có Đường Dẫn Ngẫu Nhiên Khó Đoán; Bạn Có Thể Đặt Thêm Câu Hỏi Bí Mật Để Chỉ Người Biết Câu Trả Lời Mới Mở Được. Từ Lần Đăng Đầu, Tên Người Gửi & Người Nhận Được Khóa Lại`,
+      `Ngoài thiệp cưới, bấm biểu tượng lưới cạnh logo để chọn thiệp ${joinWords(['Sinh Nhật', ...cardOccasions], 'Hoặc')}. Thiệp sinh nhật gửi cho mọi khách mời, cần tên người được mừng sinh nhật & ít nhất 1 bữa tiệc có ngày, giờ & địa chỉ, dùng ${creditText(costs.birthday)} khi đăng lần đầu`,
+      `Thiệp ${joinWords(cardOccasions, '&')} gửi riêng cho 1 người, cần tên người gửi, người nhận & lời nhắn, dùng ${creditText(costs.christmas)} khi đăng lần đầu. Thiệp có đường dẫn ngẫu nhiên khó đoán; bạn có thể đặt thêm câu hỏi bí mật để chỉ người biết câu trả lời mới mở được. Từ lần đăng đầu, tên người gửi & người nhận được khóa lại`,
     ],
   },
   {
     title: 'Chỉnh Sửa, Gỡ Đăng & Xóa Thiệp',
     body: [
-      'Bạn Có Thể Sửa Nội Dung Bất Cứ Lúc Nào, Thay Đổi Sẽ Được Cập Nhật Ngay Trên Đường Dẫn Đã Gửi. Nếu Cần Tạm Ngưng, Bấm Gỡ Đăng Để Ẩn Thiệp Khỏi Khách Mời Mà Vẫn Giữ Lại Toàn Bộ Nội Dung; Đăng Lại Sau Đó Không Tốn Thêm V',
+      'Bạn có thể sửa nội dung bất cứ lúc nào, thay đổi sẽ được cập nhật ngay trên đường dẫn đã gửi. Nếu cần tạm ngưng, bấm gỡ đăng để ẩn thiệp khỏi khách mời mà vẫn giữ lại toàn bộ nội dung; đăng lại sau đó không tốn thêm tiền',
       'Mục Xóa Thiệp Ở Cuối Trang Sẽ Xóa Hẳn Thiệp & Không Thể Khôi Phục, Vì Vậy Hãy Cân Nhắc Kỹ Trước Khi Xác Nhận',
     ],
   },
@@ -90,7 +92,7 @@ const sectionsOf = (costs: Prices['costs']): Section[] => [
   },
 ];
 export default async function GuidePage() {
-  const sections = sectionsOf((await loadPrices()).costs);
+  const sections = sectionsOf(await loadPrices());
   return (
     <div className={styles.page}>
       <JsonLd data={articleGraph('/guide', guideTitle, guideDescription)} />
@@ -100,7 +102,7 @@ export default async function GuidePage() {
           Hướng Dẫn
         </p>
         <h1 className={styles.title}>
-          Tạo Thiệp Cưới <em>Từng Bước</em> 1
+          Tạo Thiệp Cưới <em>Từng Bước</em>
         </h1>
         <p className={styles.lead}>{intro}</p>
       </header>

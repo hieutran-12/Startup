@@ -7,6 +7,7 @@ from email_validator import EmailNotValidError, validate_email
 from app.modules.auth.OAuth import GoogleProfile, OAuthError
 from app.core.config import settings
 from app.core.stats import statsOp
+from app.modules.referral.service import friendOps, inviterOf
 from app.core.mail import sendMail
 from dataclasses import dataclass
 from datetime import timedelta
@@ -76,14 +77,17 @@ def newUserOps(user: User) -> list[dict[str, Any]]:
   operations = [putOp(user.item(), "attribute_not_exists(PK)"), claimOp("email", user.email, user.ID), claimOp("username", user.username, user.ID)]
   if user.googleSub:
     operations.append(claimOp("google", user.googleSub, user.ID))
-  return operations + statsOp({"users": 1})
+  return operations + friendOps(user) + statsOp({"users": 1})
 def register(data: RegisterRequest) -> AuthResult:
   if emailTaken(data.email) or isAdminEmail(data.email):
     raise conflict("emailTaken", "Email Này Đã Được Đăng Ký")
   if usernameTaken(data.username):
     raise conflict("usernameTaken", "Tên Đăng Nhập Này Đã Có Người Dùng")
+  inviterID = inviterOf(data.referralCode)
+  if data.referralCode and data.referralCode.strip() and inviterID is None:
+    raise badRequest("invalidReferral", "Mã Giới Thiệu Không Đúng. Hãy Kiểm Tra Lại Hoặc Để Trống")
   codeOp = consumeCodeOp(data.email, CodePurpose.register, data.code)
-  user = User(ID=newID(), email=data.email, username=data.username, passwordHash=hashPassword(data.password))
+  user = User(ID=newID(), email=data.email, username=data.username, passwordHash=hashPassword(data.password), referredBy=inviterID)
   try:
     dynamo.transact([codeOp, *newUserOps(user)])
   except ConditionFailed as exc:
@@ -197,7 +201,7 @@ def verifiedEmail(profile: GoogleProfile) -> str:
   except EmailNotValidError as exc:
     raise OAuthError("unverifiedEmail") from exc
   return email
-def loginWithGoogle(profile: GoogleProfile) -> AuthResult:
+def loginWithGoogle(profile: GoogleProfile, referralCode: str | None = None) -> AuthResult:
   user = userBy("google", profile.sub)
   if user is not None and user.isAdmin:
     raise OAuthError("adminPasswordOnly")
@@ -208,7 +212,7 @@ def loginWithGoogle(profile: GoogleProfile) -> AuthResult:
     raise OAuthError("adminPasswordOnly")
   user = userBy("email", email)
   if user is None:
-    user = User(ID=newID(), email=email, username=freeUsername(email), googleSub=profile.sub)
+    user = User(ID=newID(), email=email, username=freeUsername(email), googleSub=profile.sub, referredBy=inviterOf(referralCode))
     operations = newUserOps(user)
   elif user.googleSub is None:
     user.googleSub = profile.sub

@@ -57,15 +57,15 @@ def sanitizeNextPath(nextPath: str | None) -> str:
     return "/"
   parsed = urlsplit(nextPath)
   return "/" if parsed.scheme or parsed.netloc else nextPath
-def createOAuthState(nextPath: str | None) -> tuple[str, str]:
+def createOAuthState(nextPath: str | None, referralCode: str | None = None) -> tuple[str, str]:
   state = secrets.token_urlsafe(24)
   verifier = secrets.token_urlsafe(48)
   now = datetime.now(UTC)
-  cookie = jwt.encode({"type": "OAuthState", "state": state, "verifier": verifier, "next": sanitizeNextPath(nextPath), "iat": now, "exp": now + timedelta(seconds=OAuthStateTTLSeconds)}, settings.JWTSecret, algorithm=settings.JWTAlgorithm)
+  cookie = jwt.encode({"type": "OAuthState", "state": state, "verifier": verifier, "next": sanitizeNextPath(nextPath), "ref": referralCode, "iat": now, "exp": now + timedelta(seconds=OAuthStateTTLSeconds)}, settings.JWTSecret, algorithm=settings.JWTAlgorithm)
   challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest()).rstrip(b"=").decode("ascii")
   query = urlencode({"client_id": settings.googleClientID, "redirect_uri": googleRedirectURI(), "response_type": "code", "scope": "openid email profile", "state": state, "code_challenge": challenge, "code_challenge_method": "S256", "prompt": "select_account"})
   return f"{googleAuthorizeURL}?{query}", cookie
-def decodeOAuthState(cookie: str | None, returnedState: str | None) -> tuple[str, str] | None:
+def decodeOAuthState(cookie: str | None, returnedState: str | None) -> tuple[str, str, str | None] | None:
   if not cookie or not returnedState:
     return None
   try:
@@ -75,4 +75,5 @@ def decodeOAuthState(cookie: str | None, returnedState: str | None) -> tuple[str
   state, verifier, nextPath = payload.get("state"), payload.get("verifier"), payload.get("next")
   if payload.get("type") != "OAuthState" or not isinstance(state, str) or not isinstance(verifier, str) or not isinstance(nextPath, str) or not secrets.compare_digest(state, returnedState):
     return None
-  return verifier, sanitizeNextPath(nextPath)
+  referralCode = payload.get("ref")
+  return verifier, sanitizeNextPath(nextPath), referralCode if isinstance(referralCode, str) else None

@@ -1,8 +1,10 @@
-from app.modules.admin.schemas import AdminOrderPage, AdminOrderResponse, AdminPaymentPage, AdminPaymentResponse, AdminUserDetail, AdminUserPage, AdminUserResponse, CreditAdjust, OrderFilter, OverviewResponse, PaymentCredit, PaymentDismiss, PaymentFilter, SeriesPoint, SeriesResponse
-from app.modules.billing.models import CreditReason, Order, OrderStatus, Payment, listing, orderKey, paymentKey
-from app.modules.billing.service import codePattern, creditOps, listEntries, listOrders, orderStatus, orderTTL
+from app.modules.admin.schemas import AdminOrderPage, AdminOrderResponse, AdminPaymentPage, AdminPaymentResponse, AdminRewardPage, AdminRewardResponse, AdminWithdrawalPage, AdminWithdrawalResponse, AdminUserDetail, AdminUserPage, AdminUserResponse, CreditAdjust, OrderFilter, OverviewResponse, PaymentCredit, PaymentDismiss, PaymentFilter, SeriesPoint, SeriesResponse
+from app.modules.billing.models import CreditReason, Order, OrderStatus, Payment, goldValue, listing, orderKey, paymentKey
+from app.modules.billing.service import codePattern, creditOps, goldText, listEntries, listOrders, orderStatus, orderTTL
 from app.core.stats import localZone, monthField, productField, statsOp, totals, trafficByDay, trafficFields
 from app.core.db import BadCursor, ConditionFailed, dynamo, putOp, userKey, UTCNow
+from app.modules.referral.models import Reward, RewardKind, RewardStatus, Withdrawal, WithdrawalStatus, rewardKey
+from app.modules.referral.service import settle
 from app.modules.auth.models import User, getUser, userBy, usersListing
 from app.core.errors import AppError, badRequest, notFound
 from datetime import UTC, date, datetime, time, timedelta
@@ -25,6 +27,7 @@ def overview() -> OverviewResponse:
     revenue=counts["revenue"],
     revenueThisMonth=counts[monthField(UTCNow())],
     pendingPayments=counts["pendingPayments"],
+    pendingWithdrawals=counts["pendingWithdrawals"],
     publishedByProduct={key.value: counts[productField(key.value)] for key in ProductKey},
   )
 def dayStart(day: date) -> datetime:
@@ -104,7 +107,7 @@ def creditPayment(admin: User, sepayID: int, data: PaymentCredit) -> AdminPaymen
       order.status = OrderStatus.paid.value
       order.paidAt = order.updatedAt = UTCNow()
       operations.append(putOp(order.item(), "#status <> :paid", {":paid": OrderStatus.paid.value}))
-    operations += creditOps(user, data.credits, CreditReason.purchase if order else CreditReason.adjustment, orderCode=order.code if order else None, note=data.note)
+    operations += creditOps(user, data.credits, CreditReason.purchase if order else CreditReason.adjustment, orderCode=order.code if order else None, note=data.note, paid=payment.amount // goldValue)
     operations += statsOp({"pendingPayments": -1, "paidOrders": int(paid)})
     try:
       dynamo.transact(operations)
@@ -154,17 +157,35 @@ def userDetail(userID: str) -> AdminUserDetail:
   return AdminUserDetail(**userResponse(user).model_dump(), invitations=invitations, entries=listEntries(user), orders=listOrders(user))
 def adjustCredits(admin: User, userID: str, data: CreditAdjust) -> AdminUserDetail:
   if data.delta == 0:
-    raise badRequest("invalidDelta", "Số V Phải Khác 0")
+    raise badRequest("invalidDelta", "Số Tiền Phải Khác 0")
   for _ in range(maxAttempts):
     user = requireUser(userID)
     if user.credits + data.delta < 0:
-      raise badRequest("insufficientCredits", f"Tài Khoản Chỉ Có {user.credits} V")
+      raise badRequest("insufficientCredits", f"Tài Khoản Chỉ Có {goldText(user.credits)}")
     try:
       dynamo.transact(creditOps(user, data.delta, CreditReason.adjustment, note=f"{data.note} · {admin.username}"))
     except ConditionFailed:
       continue
     return userDetail(userID)
   raise busy()
+def listRewards(show: RewardStatus, cursor: str | None) -> AdminRewardPage:
+  items, nextCursor = paged("GSI2", listing("rewards", show.value), cursor)
+  rewards = [Reward.fromItem(item) for item in items]
+  names = {item["ID"]: item["username"] for item in dynamo.getMany([(userKey(ID), "profile") for ID in dict.fromkeys(ID for reward in rewards for ID in (reward.inviterID, reward.friendID))])}
+  return AdminRewardPage(items=[AdminRewardResponse(inviterID=reward.inviterID, friendID=reward.friendID, inviter=names.get(reward.inviterID), friend=names.get(reward.friendID), kind=reward.kind, paid=reward.paid, gold=reward.gold, status=reward.status, note=reward.note, resolvedBy=reward.resolvedBy, createdAt=reward.createdAt, releaseAt=reward.releaseAt) for reward in rewards], nextCursor=nextCursor)
+def listWithdrawals(show: WithdrawalStatus, cursor: str | None) -> AdminWithdrawalPage:
+  items, nextCursor = paged("GSI2", listing("withdrawals", show.value), cursor)
+  withdrawals = [Withdrawal.fromItem(item) for item in items]
+  names = {item["ID"]: item["username"] for item in dynamo.getMany([(userKey(withdrawal.userID), "profile") for withdrawal in withdrawals])}
+  return AdminWithdrawalPage(items=[AdminWithdrawalResponse(username=names.get(withdrawal.userID), **{name: getattr(withdrawal, name) for name in AdminWithdrawalResponse.model_fields if name != "username"}) for withdrawal in withdrawals], nextCursor=nextCursor)
+def cancelReward(admin: User, inviterID: str, friendID: str, kind: RewardKind, note: str) -> None:
+  item = dynamo.get(userKey(inviterID), rewardKey(friendID, kind.value))
+  if item is None:
+    raise notFound("rewardNotFound", "Không Tìm Thấy Khoản Thưởng")
+  try:
+    settle(Reward.fromItem(item), RewardStatus.cancelled, [], note, admin.username)
+  except ConditionFailed as exc:
+    raise AppError(status.HTTP_409_CONFLICT, "rewardClosed", "Khoản Thưởng Này Đã Được Xử Lý") from exc
 def orderRows(orders: list[Order]) -> list[AdminOrderResponse]:
   names = {item["ID"]: item["username"] for item in dynamo.getMany([(userKey(order.userID), "profile") for order in orders])}
   return [AdminOrderResponse(code=order.code, username=names.get(order.userID), packKey=order.packKey, credits=order.credits, amount=order.amount, status=orderStatus(order), createdAt=order.createdAt, paidAt=order.paidAt) for order in orders]

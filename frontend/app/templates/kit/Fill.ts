@@ -1,9 +1,12 @@
 'use client';
-import { type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, Fragment, createElement, useEffect, useMemo, useRef, useState } from 'react';
+import { type AnchorHTMLAttributes, type ReactNode, Fragment, cloneElement, createElement, isValidElement, useEffect, useMemo, useState } from 'react';
+import type { GuestCard } from '../guest/book';
+import { bankName } from '../guest/VietQR';
+import { WeddingLocationMap, mapSource } from './LocationMap';
 type Order = 'eldest' | 'middle' | 'youngest';
 type Lunar = { day: number; month: number; leap: boolean; yearName: string };
 export type Person = { full: string; short: string; father: string; mother: string; fatherDeceased: boolean; motherDeceased: boolean; home: string; order: Order | null };
-export type Event = { ID?: string; name: string; date: string | null; time: string; venue: string; address: string; mapsURL: string; lunar: Lunar | null };
+export type Event = { ID?: string; name: string; date: string | null; time: string; venue: string; address: string; mapsURL: string; lunar: Lunar | null; host?: string };
 export type Item = { time: string; title: string };
 export type TemplateData = {
   groom: Person;
@@ -19,6 +22,7 @@ export type TemplateData = {
   texts: Record<string, string>;
   countdown: boolean;
   edit?: boolean;
+  guestCard?: GuestCard;
 };
 export type Meta = { css: string; bodyClass: string; photos: string[]; schedule: Item[]; colors: string[]; texts: Record<string, string>; linked?: string[] };
 const viDays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -88,8 +92,8 @@ function shiftTime(time: string, minutes: number) {
   const total = (((h * 60 + m + minutes) % 1440) + 1440) % 1440;
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
-const place = (e: Event) => [e.venue, e.address].filter(Boolean).join(', ');
-const startOf = (e: Event) => (e.date ? new Date(`${e.date}T${e.time || '00:00'}:00+07:00`).getTime() : NaN);
+const place = (e: globalThis.Pick<Event, 'venue' | 'address'>) => [e.venue, e.address].filter(Boolean).join(', ');
+const startOf = (e: globalThis.Pick<Event, 'date' | 'time'>) => (e.date ? new Date(`${e.date}T${e.time || '00:00'}:00+07:00`).getTime() : NaN);
 function countdownText(target: number, now: number) {
   if (Number.isNaN(target)) return '';
   const left = Math.floor((target - now) / 1000);
@@ -105,12 +109,21 @@ function orderText(orig: string, order: Order | null, female: boolean) {
   const extra = orig.match(/\s\/\s.*$/)?.[0] ?? '';
   return styleLike(orig.replace(/\s\/\s.*$/, ''), value) + extra;
 }
+const homeRe = /^(.*?tại\s+)?(?:nhà\s+)?(tư gia)(\s+nhà\s+(?:trai|gái))?$/iu;
+function hostText(orig: string, e: Event) {
+  const [, lead = '', home = '', side = ''] = homeRe.exec(orig.trim()) ?? [];
+  if (!home) return orig;
+  if (!e.venue && (e.host === 'groom' || e.host === 'bride')) return lead + home + side.replace(/trai|gái/iu, (word) => styleLike(word, e.host === 'groom' ? 'Trai' : 'Gái'));
+  const spot = e.venue || (lead ? e.address : '');
+  return spot && lead + (orig === orig.toUpperCase() ? spot.toUpperCase() : spot);
+}
 function headText(orig: string, e: Event) {
   const [first = '', ...rest] = orig.split('\n');
   if (!/^(lễ|tiệc)/iu.test(first.trim())) return orig;
   const suffix = /được cử hành tại/iu.test(first) ? ' được cử hành tại' : '';
   const line = styleLike(first, (e.name || first.replace(/\s*được cử hành tại.*$/iu, '')) + suffix);
   const second = rest.join(' ').trim();
+  if (!e.venue && suffix) return `${line}\n${styleLike(first, hostText('Tại Tư Gia Nhà Trai', e).slice(4))}`.trimEnd();
   return e.venue ? `${line}\n${second ? styleLike(second, e.venue) : e.venue}` : line;
 }
 function calendarCells(ISO: string) {
@@ -119,7 +132,7 @@ function calendarCells(ISO: string) {
   const total = new Date(Date.UTC(n.y, n.m, 0)).getUTCDate();
   return [...Array<null>(lead).fill(null), ...Array.from({ length: total }, (_, i) => i + 1)];
 }
-function calendarLink(data: TemplateData) {
+function calendarLink(data: { banquet: globalThis.Pick<Event, 'date' | 'time' | 'venue' | 'address'>; groom: globalThis.Pick<Person, 'full' | 'short'>; bride: globalThis.Pick<Person, 'full' | 'short'> }) {
   const e = data.banquet;
   const start = startOf(e);
   if (Number.isNaN(start)) return '';
@@ -180,19 +193,62 @@ export function photoOf(data: TemplateData, i: number) {
 export type MarkState = 'missing' | 'empty';
 export const mark = (target: string, children: ReactNode, state?: MarkState) => createElement('span', { 'data-edit': target, 'data-missing': state === 'missing' ? '' : undefined, 'data-empty': state === 'empty' ? '' : undefined }, children);
 const personParts: Record<string, string> = { Full: 'fullName', Short: 'displayName', Father: 'father', Mother: 'mother', Home: 'familyAddress', Order: 'birthOrder' };
-const eventParts: Record<string, string> = { Head: 'name', Time: 'time', Start: 'time', Reception: 'time', Date: 'date', Lunar: 'date', LunarDay: 'date', LunarMonth: 'date', LunarShort: 'date', Place: 'address', Address: 'address', Venue: 'address', LunarYear: 'date', Before: 'date', After: 'date' };
+const eventParts: Record<string, string> = { Head: 'name', Time: 'time', Start: 'time', Reception: 'time', Date: 'date', Lunar: 'date', LunarDay: 'date', LunarMonth: 'date', LunarShort: 'date', Place: 'address', Address: 'address', Venue: 'address', Host: 'address', LunarYear: 'date', Before: 'date', After: 'date' };
 const requiredParts = new Set(['fullName', 'date', 'time', 'address']);
 export type X = ReturnType<typeof useX>;
+const mapID = 'vowsLocationMap';
+const mapHref = `about:srcdoc#${mapID}`;
+function mapButton(render: (href: string) => ReactNode) {
+  const link = render(mapHref);
+  if (!isValidElement<AnchorHTMLAttributes<HTMLAnchorElement>>(link)) return link;
+  return cloneElement(link, {
+    target: undefined,
+    onClick: (event) => {
+      event.preventDefault();
+      event.currentTarget.ownerDocument.getElementById(mapID)?.scrollIntoView({ block: 'center' });
+    },
+  });
+}
+function samplePlace(samples: Map<string, string>) {
+  const venue = samples.get('BanquetVenue') || '';
+  const address = samples.get('BanquetAddress') || '';
+  return samples.get('BanquetPlace') || place({ venue, address }) || samples.get('Ceremony0Place') || '';
+}
+function WeddingMap({ samples, banquet }: { samples: Map<string, string>; banquet?: Event }) {
+  const address = banquet ? place(banquet) : samplePlace(samples);
+  if (!mapSource(address, banquet?.mapsURL)) return null;
+  return createElement('div', { style: { boxSizing: 'border-box', width: '100%', padding: '28px 16px 36px', background: '#fcf8f4', color: '#4b3730' } },
+    createElement(WeddingLocationMap, { address, mapsURL: banquet?.mapsURL, id: mapID }),
+  );
+}
+function mapAtVenue(render: (href: string) => ReactNode, address: string, mapsURL?: string) {
+  const label = render(mapHref);
+  const props = isValidElement<AnchorHTMLAttributes<HTMLAnchorElement>>(label) ? label.props : undefined;
+  return createElement(WeddingLocationMap, { address, mapsURL, label: props?.children, labelStyle: props?.style });
+}
+function SampleLink({ samples, kind, render, inlineMap }: { samples: Map<string, string>; kind: 'calendar' | 'map'; render: (href: string) => ReactNode; inlineMap: boolean }) {
+  const where = samplePlace(samples);
+  if (kind === 'map') return inlineMap ? mapAtVenue(render, where) : where ? mapButton(render) : null;
+  const banquet = { date: samples.get('BanquetDate') ?? null, time: samples.get('BanquetTime') || samples.get('BanquetStart') || '', venue: '', address: where };
+  return render(calendarLink({ banquet, groom: { full: 'Chú Rể', short: '' }, bride: { full: 'Cô Dâu', short: '' } }) || 'https://calendar.google.com/calendar/');
+}
 export function useX(data: TemplateData | null, meta: Meta) {
   const demo = data === null;
   const edit = !!data?.edit;
+  const inlineMap = meta.bodyClass === 'font-sans';
   const photos = demo || (edit && !data.photos.length) ? meta.photos : data.photos;
   const n = photos.length;
-  const [offset, setOffset] = useState(0);
-  const [cur, setCur] = useState(0);
+  const [opened, setOpened] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [demoTarget] = useState(() => Date.now() + 100 * 86400 * 1000);
-  const lb = useRef<HTMLDialogElement>(null);
+  const samples = new Map<string, string>();
+  const noteSample = (key: string, orig: string, sample: string) => {
+    if (/^(Banquet(Place|Address|Venue)|Ceremony0Place)$/.test(key)) samples.set(key, orig.replace(/\s+/g, ' ').trim());
+    if (key === 'BanquetDate' && sample) samples.set(key, sample);
+    const clock = /^Banquet(Time|Start)$/.test(key) ? /(\d{1,2})\s*[:h]\s*(\d{2})/.exec(orig) : null;
+    if (clock) samples.set(key, `${clock[1].padStart(2, '0')}:${clock[2]}`);
+    return orig;
+  };
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(t);
@@ -205,7 +261,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
     return map;
   }, [data]);
   const value = (key: string, orig: string, sample: string): string => {
-    if (!data) return orig;
+    if (!data) return noteSample(key, orig, sample);
     const person = /^(Groom|Bride)(Full|Short|Father|Mother|Home|Order)$/.exec(key);
     if (person) {
       const v = personValue(person[1] === 'Groom' ? data.groom : data.bride, person[2], person[1] === 'Bride', orig);
@@ -219,7 +275,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
       return [father && `Ông. ${father}`, mother && `Bà. ${mother}`, p.home].filter(Boolean).join('\n');
     }
     if (key === 'CalendarTitle') return data.banquet.date && sample ? subDate(orig, sample, data.banquet.date) : '';
-    const ev = /^(Banquet|Ceremony\d)(Head|Time|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Reception|Start|Before|After)$/.exec(key);
+    const ev = /^(Banquet|Ceremony\d)(Head|Time|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Host|Reception|Start|Before|After)$/.exec(key);
     const e = ev ? events[ev[1]] : undefined;
     if (!ev || !e) return '';
     switch (ev[2]) {
@@ -245,6 +301,8 @@ export function useX(data: TemplateData | null, meta: Meta) {
         return e.lunar ? orig.replace(/\d+\/\d+/, `${e.lunar.day}/${e.lunar.month}`) : '';
       case 'LunarYear':
         return e.lunar ? styleLike(orig, `Năm ${e.lunar.yearName}`) : '';
+      case 'Host':
+        return hostText(orig, e);
       case 'Venue':
         return e.venue && styleLike(orig, e.venue);
       case 'Place':
@@ -259,16 +317,16 @@ export function useX(data: TemplateData | null, meta: Meta) {
     const person = /^(Groom|Bride)(Full|Short|Father|Mother|Home|Order)$/.exec(key);
     if (person) return `person:${person[1].toLowerCase()}:${personParts[person[2]]}`;
     const parents = /^(Groom|Bride)Parents$/.exec(key);
-    if (parents) return `person:${parents[1].toLowerCase()}:father`;
+    if (parents) return `person:${parents[1].toLowerCase()}:parents`;
     if (key === 'CalendarTitle') return `event:${data?.banquet.ID || 'new'}:date`;
-    const ev = /^(Banquet|Ceremony\d)(Head|Time|Start|Reception|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Before|After)$/.exec(key);
+    const ev = /^(Banquet|Ceremony\d)(Head|Time|Start|Reception|Date|LunarYear|LunarDay|LunarMonth|LunarShort|Lunar|Place|Address|Venue|Host|Before|After)$/.exec(key);
     return ev ? `event:${events[ev[1]]?.ID || 'new'}:${eventParts[ev[2]]}` : '';
   };
   const marked = (target: string, value: string, orig: string) => mark(target, value || orig, value ? undefined : requiredParts.has(target.split(':')[2]) ? 'missing' : 'empty');
   const wrap = (i: number) => (n ? ((i % n) + n) % n : 0);
   return {
     demo,
-    lb: lb as RefObject<HTMLDialogElement | null>,
+    replies: data?.guestCard?.showReplies !== false,
     f: (key: string, orig: string, sample: string, render: (v: string) => ReactNode): ReactNode => {
       const v = value(key, orig, sample);
       const target = edit ? targetOf(key) : '';
@@ -285,6 +343,14 @@ export function useX(data: TemplateData | null, meta: Meta) {
       const v = data?.texts[key] ?? orig;
       return edit ? mark(`text:${key}`, v) : v;
     },
+    bank: (key: string, side: 'groom' | 'bride', part: 'bank' | 'number' | 'line', orig: string): ReactNode => {
+      if (!data) return orig;
+      const own = data.texts[key];
+      if (own !== undefined && own !== orig) return edit ? mark(`text:${key}`, own) : own;
+      const account = data.guestCard?.gifts[side];
+      const v = !account ? '' : part === 'bank' ? bankName(account.BIN) : part === 'number' ? account.number : `${bankName(account.BIN)} - ${account.number}`;
+      return edit ? mark('guestbook:gifts', v || orig, v ? undefined : 'empty') : v || null;
+    },
     tag: (label: string, name: ReactNode): ReactNode => (name ? createElement(Fragment, null, label, name) : null),
     parents: (key: string, orig: string, side: 'Groom' | 'Bride'): ReactNode => {
       const p = data && (side === 'Groom' ? data.groom : data.bride);
@@ -298,7 +364,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
       return v === undefined ? undefined : edit ? mark(`text:${key}`, v) : v;
     },
     n: (key: string, from: string, orig: string, part?: Pick, sample = ''): ReactNode => {
-      if (!data) return orig;
+      if (!data) return noteSample(from, orig, sample);
       const own = data.texts[key];
       if (own !== undefined) return edit ? mark(`text:${key}`, own) : own;
       const v = value(from, orig, sample);
@@ -313,7 +379,7 @@ export function useX(data: TemplateData | null, meta: Meta) {
       if (name === 'Gallery') return n > 0;
       if (name === 'Timeline') return data.schedule.length > 0;
       if (name === 'DressCode') return data.dressColors.length > 0 || !!data.texts.DressNote;
-      if (name === 'Map') return !!(place(data.banquet) || data.banquet.mapsURL);
+      if (name === 'Map') return !!mapSource(place(data.banquet), data.banquet.mapsURL);
       if (name === 'Countdown') return data.countdown && !!data.banquet.date;
       const c = /^Ceremony(\d)$/.exec(name);
       return c ? Number(c[1]) < data.ceremonies.length : true;
@@ -324,29 +390,11 @@ export function useX(data: TemplateData | null, meta: Meta) {
       const src = key === 'Cover' ? data.cover || fallback(0) : key === 'GroomPhoto' ? data.groomPhoto || fallback(1) : key === 'BridePhoto' ? data.bridePhoto || fallback(2) : orig;
       return edit ? `${src}#vows${key}` : src;
     },
-    slot: (k: number) => (n ? photos[wrap(k + offset)] : data ? photoOf(data, k) : ''),
-    prev: () => setOffset((o) => wrap(o - 1)),
-    next: () => setOffset((o) => wrap(o + 1)),
-    go: (i: number) => setOffset(wrap(i)),
-    dots: () => photos.map((_, i) => i === offset),
-    count: () => `${offset + 1} / ${n}`,
-    open: (k: number) => {
-      setCur(wrap(k + offset));
-      lb.current?.showModal();
-    },
-    lbSrc: () => photos[cur] ?? '',
-    lbPrev: () => setCur((c) => wrap(c - 1)),
-    lbNext: () => setCur((c) => wrap(c + 1)),
-    lbGo: (i: number) => setCur(wrap(i)),
-    lbCount: () => `${cur + 1} / ${n}`,
-    lbBackdrop: (e: MouseEvent<HTMLDialogElement>) => {
-      if (e.target === e.currentTarget) e.currentTarget.close();
-    },
-    lbKey: (e: KeyboardEvent<HTMLDialogElement>) => {
-      if (e.key === 'ArrowLeft') setCur((c) => wrap(c - 1));
-      if (e.key === 'ArrowRight') setCur((c) => wrap(c + 1));
-    },
-    thumbs: () => photos.map((src, i) => ({ src, on: i === cur })),
+    photos: () => photos,
+    slot: (k: number) => (n ? photos[wrap(k)] : data ? photoOf(data, k) : ''),
+    opened,
+    open: (k: number) => setOpened(wrap(k)),
+    shut: () => setOpened(null),
     countdown: (orig: string): ReactNode => {
       const v = countdownText(data ? startOf(data.banquet) : demoTarget, now) || orig;
       return edit ? mark('countdown', v, data?.countdown ? undefined : 'empty') : v;
@@ -354,13 +402,16 @@ export function useX(data: TemplateData | null, meta: Meta) {
     num: (v: ReactNode): ReactNode => (edit ? mark('countdown', v, data?.countdown ? undefined : 'empty') : v),
     cal: (sample: string) => calendarCells(data?.banquet.date ?? sample),
     markDay: (sample: string) => parseISO(data?.banquet.date ?? sample).d,
+    map: () => inlineMap ? null : createElement(WeddingMap, { samples, banquet: data?.banquet }),
     link: (kind: 'calendar' | 'map', render: (href: string) => ReactNode): ReactNode => {
-      if (!data) return render('#');
-      const where = place(data.banquet);
-      const href =
-        kind === 'calendar'
-          ? calendarLink(data)
-          : data.banquet.mapsURL || (where ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}` : '');
+      if (!data) return createElement(SampleLink, { samples, kind, render, inlineMap });
+      if (kind === 'map') {
+        const address = place(data.banquet);
+        const { mapsURL } = data.banquet;
+        if (inlineMap) return mapAtVenue(render, address, mapsURL);
+        return mapSource(address, mapsURL) ? mapButton(render) : null;
+      }
+      const href = calendarLink(data);
       return href ? render(href) : null;
     },
     more: (shown: number, orig: number) => (data ? Math.max(0, n - shown) : orig),

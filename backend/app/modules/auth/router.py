@@ -53,7 +53,7 @@ def restore(request: Request, response: Response, refreshToken: RefreshCookie = 
   try:
     return tokenResponse(response, service.rotateRefreshToken(refreshToken))
   except AppError as exc:
-    if exc.statusCode != status.HTTP_401_UNAUTHORIZED:
+    if exc.statusCode != status.HTTP_401_UNAUTHORIZED or exc.code == "refreshTokenRotated":
       raise
     empty = Response(status_code=status.HTTP_204_NO_CONTENT)
     empty.delete_cookie(refreshCookieName, **cookieOptions(refreshCookiePath, settings.cookieSamesite))
@@ -63,8 +63,8 @@ def logout(response: Response, refreshToken: RefreshCookie = None) -> None:
   service.logout(refreshToken)
   response.delete_cookie(refreshCookieName, **cookieOptions(refreshCookiePath, settings.cookieSamesite))
 @router.get("/auth/google/authorize", dependencies=[Depends(limitOAuthIP)])
-def googleAuthorize(nextPath: Annotated[str | None, Query(alias="next", max_length=500)] = None) -> RedirectResponse:
-  URL, cookie = createOAuthState(nextPath)
+def googleAuthorize(nextPath: Annotated[str | None, Query(alias="next", max_length=500)] = None, ref: Annotated[str | None, Query(max_length=20)] = None) -> RedirectResponse:
+  URL, cookie = createOAuthState(nextPath, ref)
   response = RedirectResponse(URL, status_code=status.HTTP_302_FOUND)
   response.set_cookie(OAuthCookieName, cookie, max_age=OAuthStateTTLSeconds, **cookieOptions(OAuthCookiePath, OAuthSamesite()))
   return response
@@ -76,9 +76,9 @@ def googleCallback(code: Annotated[str | None, Query(max_length=2048)] = None, s
   decoded = decodeOAuthState(OAuthState, state)
   if decoded is None or not code:
     return OAuthRedirect(errorURL + "invalidState")
-  verifier, nextPath = decoded
+  verifier, nextPath, referralCode = decoded
   try:
-    result = service.loginWithGoogle(fetchGoogleProfile(code, verifier))
+    result = service.loginWithGoogle(fetchGoogleProfile(code, verifier), referralCode)
   except OAuthError as exc:
     return OAuthRedirect(errorURL + exc.code)
   response = OAuthRedirect(f"{settings.frontendPublicURL}{nextPath}")

@@ -9,9 +9,9 @@ import { useOpening } from './useOpening';
 import { formatDate } from './text';
 import { chime } from './chime';
 import { Cover } from './Cover';
-const CSS = '/templates/styles/Opening.css';
+const CSS = '/templates/styles/Opening.css?v=2';
 const linkID = 'cdo-css';
-const lockClass = 'cdo-lock';
+export const openingLockClass = 'cdo-lock';
 const reduced = (win: Window) => !!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const firstFamily = (stack: string) => (stack.split(',')[0] ?? '').trim().replace(/^["']|["']$/g, '');
 const canTakeFocus = (win: Window) => {
@@ -44,9 +44,14 @@ function Opening({ config, data, doc, win, onOver }: { config: OpeningConfig; da
   const [assets, setAssets] = useState(false);
   const groom = data ? data.groom.short || data.groom.full : config.sample.groom;
   const bride = data ? data.bride.short || data.bride.full : config.sample.bride;
+  const guestName = data?.guestCard?.guestName.trim();
   const date = formatDate(data ? data.banquet.date : config.sample.date);
   const ambient = useMemo(() => ambientParticles(`${config.id}:${groom}:${bride}`, config.particles.colors, config.particles.type), [config.id, config.particles.colors, config.particles.type, groom, bride]);
-  const { phase, burst, open } = useOpening({ doc, particles: config.particles, onOpen: () => chime(win), onDone: onOver });
+  const onOpen = () => {
+    win.dispatchEvent(new CustomEvent('vows:open'));
+    chime(win);
+  };
+  const { phase, burst, open } = useOpening({ doc, particles: config.particles, onOpen, onDone: onOver });
   useLayoutEffect(() => {
     let link = doc.getElementById(linkID) as HTMLLinkElement | null;
     const created = !link;
@@ -101,8 +106,8 @@ function Opening({ config, data, doc, win, onOver }: { config: OpeningConfig; da
   }, [doc, win]);
   useLayoutEffect(() => {
     const root = doc.documentElement;
-    root.classList.add(lockClass);
-    return () => root.classList.remove(lockClass);
+    root.classList.add(openingLockClass);
+    return () => root.classList.remove(openingLockClass);
   }, [doc]);
   useEffect(() => {
     if (styled !== 'ready') return;
@@ -113,7 +118,7 @@ function Opening({ config, data, doc, win, onOver }: { config: OpeningConfig; da
       im.src = s;
       return im.decode().catch(() => undefined);
     });
-    const text = `${groom}${bride}${date} &❦`;
+    const text = `${groom}${bride}${date}${guestName ?? ''} &❦`;
     const fonts = [config.fonts.couple, config.fonts.accent, config.fonts.ampersand].map((f) => doc.fonts.load(`18px "${firstFamily(f)}"`, text).catch(() => undefined));
     const timer = win.setTimeout(() => alive && setAssets(true), readyTimeout);
     void Promise.all([...imgs, ...fonts]).then(() => alive && setAssets(true));
@@ -121,7 +126,7 @@ function Opening({ config, data, doc, win, onOver }: { config: OpeningConfig; da
       alive = false;
       win.clearTimeout(timer);
     };
-  }, [styled, config, doc, win, groom, bride, date]);
+  }, [styled, config, doc, win, groom, bride, date, guestName]);
   useEffect(() => {
     if (assets) return;
     const t = win.setTimeout(() => {
@@ -136,5 +141,5 @@ function Opening({ config, data, doc, win, onOver }: { config: OpeningConfig; da
   if (styled !== 'ready' || !assets) {
     return <div data-cdo-veil style={{ position: 'fixed', inset: 0, zIndex: 999999, background: config.theme.background, ...(config.theme.baseColor ? { backgroundColor: config.theme.baseColor } : {}) }} />;
   }
-  return <Cover config={config} autoFocus={canTakeFocus(win)} phase={phase} groom={groom} bride={bride} date={date} ambient={ambient} burst={burst} onOpen={open} />;
+  return <Cover config={config} autoFocus={canTakeFocus(win)} phase={phase} groom={groom} bride={bride} guestName={guestName} date={date} ambient={ambient} burst={burst} onOpen={open} />;
 }

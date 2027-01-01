@@ -2,11 +2,15 @@
 import { APIError, getErrorMessage, request } from '@/app/_components/shared';
 import type { Event, Person, TemplateData } from '@/app/templates/kit/Fill';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Gifts, GuestCard } from '@/app/templates/guest/book';
 import type { CardData, CardLock } from '@/app/templates/cards/kit';
 import { type ProductKey, productByKey } from '@/app/_lib/products';
 import { TemplateView } from '@/app/templates/kit/TemplateView';
-import { Music } from '@/app/templates/kit/Music';
+import { MusicPlayer } from '@/app/music/MusicPlayer';
+import type { SongDTO } from '@/app/music/API';
+import { type CardTyping, canType, typeOnCard } from './typing';
 import styles from './InvitationView.module.css';
+import { GuestPlate } from './GuestPlate';
 export type RecipientSide = 'groom' | 'bride';
 export type BirthOrder = 'eldest' | 'middle' | 'youngest';
 export type ParentDTO = { fullName?: string | null; isDeceased?: boolean };
@@ -33,6 +37,10 @@ export type InvitationContentDTO = {
   showCountdown: boolean;
   photoCaptions?: Record<string, string | null>;
   modules?: string[] | null;
+  showReplies?: boolean | null;
+  showWishes?: boolean;
+  gifts?: Gifts;
+  giftAmount?: boolean;
 };
 type LunarDTO = { day: number; month: number; year: number; isLeapMonth: boolean; yearName: string };
 type PublicEventDTO = {
@@ -60,18 +68,24 @@ export type PublicInvitationDTO = {
   groomPhotoMediaID: string | null;
   bridePhotoMediaID: string | null;
   musicMediaID: string | null;
+  song?: SongDTO | null;
   gallery: string[];
   mediaByID: Record<string, PublicMediaDTO>;
   publishedAt: string | null;
   watermark: boolean;
   secretQuestion?: string | null;
   isLocked?: boolean;
+  guestName?: string | null;
+};
+export const publicPath = (slug: string, side?: RecipientSide, guest?: string) => {
+  const query = new URLSearchParams({ ...(side ? { side } : {}), ...(guest ? { to: guest } : {}) }).toString();
+  return `/public/invitations/${encodeURIComponent(slug)}${query && `?${query}`}`;
 };
 export const publicService = {
   seen: (slug: string) => request<void>(`/public/invitations/${encodeURIComponent(slug)}/seen`, { method: 'POST' }),
   open: (slug: string, answer: string, signal?: AbortSignal) => request<PublicInvitationDTO>(`/public/invitations/${encodeURIComponent(slug)}/open`, { method: 'POST', body: { answer }, auth: false, signal }),
-  get: (slug: string, side?: RecipientSide, signal?: AbortSignal) =>
-    request<PublicInvitationDTO>(`/public/invitations/${encodeURIComponent(slug)}${side ? `?side=${side}` : ''}`, { auth: false, signal }),
+  get: (slug: string, side?: RecipientSide, guest?: string, signal?: AbortSignal) =>
+    request<PublicInvitationDTO>(publicPath(slug, side, guest), { auth: false, signal }),
   preview: (ID: string, side?: RecipientSide, signal?: AbortSignal) =>
     request<PublicInvitationDTO>(`/invitations/${ID}/preview${side ? `?side=${side}` : ''}`, { signal }),
 };
@@ -100,6 +114,7 @@ function toEvent(e: PublicEventDTO): Event {
     venue: trim(e.venueName),
     address: trim(e.address),
     mapsURL: e.mapsURL ?? '',
+    host: e.hostSide,
     lunar: l ? { day: l.day, month: l.month, leap: l.isLeapMonth, yearName: l.yearName } : null,
   };
 }
@@ -121,6 +136,19 @@ function toTemplateData(inv: PublicInvitationDTO): TemplateData {
     countdown: inv.content.showCountdown,
   };
 }
+const toGuestCard = ({ slug, side, guestName, content, events }: PublicInvitationDTO, code: string | null, live: boolean, edit: boolean): GuestCard => ({
+  slug,
+  live,
+  edit,
+  code,
+  side,
+  guestName: guestName ?? '',
+  showReplies: content.showReplies ?? null,
+  showWishes: !!content.showWishes,
+  gifts: content.gifts ?? {},
+  giftAmount: !!content.giftAmount,
+  lastDay: events.reduce<string | null>((last, event) => (event.eventDate && (!last || event.eventDate > last) ? event.eventDate : last), null),
+});
 function toCardData(inv: PublicInvitationDTO): CardData {
   const mediaURL = (ID: string | null) => (ID ? (inv.mediaByID[ID]?.URL ?? '') : '');
   const { celebrant, card } = inv.content;
@@ -151,13 +179,15 @@ function renderTitle(inv: PublicInvitationDTO) {
   if (inv.product === 'birthday') return `Sinh Nhật ${trim(celebrant.displayName) || trim(celebrant.fullName)}`.trim();
   return trim(card.recipient) ? `Gửi ${trim(card.recipient)}` : 'Tấm Thiệp Dành Cho Bạn';
 }
-const markStyle = (mark: string) => `:root{--vowsMark:${mark}}[data-edit]{pointer-events:auto!important;cursor:pointer;outline:1.5px dashed rgba(var(--vowsMark),.8);outline-offset:2px;border-radius:3px;box-shadow:0 0 0 2px rgba(255,255,255,.4);transition:outline-color .15s,box-shadow .15s}[data-edit]:hover{outline:2px solid rgb(var(--vowsMark));box-shadow:0 0 0 5px rgba(var(--vowsMark),.22)}[data-edit][data-empty]{outline-style:dotted;opacity:.85}[data-edit][data-missing]{outline:2.5px dashed rgb(var(--vowsMark));animation:vowsMissing 1.6s ease-in-out infinite}img{cursor:pointer}img[src^="/templates/photos/"]{outline:2px dotted rgba(var(--vowsMark),.9);outline-offset:-4px}@keyframes vowsMissing{50%{box-shadow:0 0 0 6px rgba(var(--vowsMark),.35)}}@media (prefers-reduced-motion:reduce){[data-edit]{animation:none!important;transition:none!important}}`;
+const markStyle = (mark: string) => `:root{--vowsMark:${mark}}[data-edit]{pointer-events:auto!important;cursor:pointer;outline:1.5px dashed rgba(var(--vowsMark),.8);outline-offset:2px;border-radius:3px;box-shadow:0 0 0 2px rgba(255,255,255,.4);transition:outline-color .15s,box-shadow .15s}[data-edit]:hover{outline:2px solid rgb(var(--vowsMark));box-shadow:0 0 0 5px rgba(var(--vowsMark),.22)}[data-edit][data-empty]{outline-style:dotted;opacity:.85}[data-edit][data-missing]{outline:2.5px dashed rgb(var(--vowsMark));animation:vowsMissing 1.6s ease-in-out infinite}[data-typing]{outline:2.5px solid rgb(var(--vowsMark));outline-offset:4px;border-radius:3px;cursor:text;pointer-events:auto!important;-webkit-user-select:text!important;user-select:text!important;caret-color:rgb(var(--vowsMark));overflow-wrap:anywhere}[data-typing][data-lines=true]{white-space:pre-wrap}[data-typing]:empty::before{content:'\\200b'}img{cursor:pointer}img[src^="/templates/photos/"]{outline:2px dotted rgba(var(--vowsMark),.9);outline-offset:-4px}@keyframes vowsMissing{50%{box-shadow:0 0 0 6px rgba(var(--vowsMark),.35)}}@media (prefers-reduced-motion:reduce){[data-edit]{animation:none!important;transition:none!important}}`;
 const activeStyle = (target: string) => `[data-edit="${target.replace(/["\\]/g, '')}"]{outline:2.5px solid rgb(var(--vowsMark))!important;box-shadow:0 0 0 6px rgba(var(--vowsMark),.25)!important;animation:none!important;opacity:1!important}`;
-function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | undefined, active: string | null | undefined) {
+function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | undefined, active: string | null | undefined, typing: CardTyping | undefined) {
   const pick = useRef(onPick);
+  const type = useRef(typing);
   useEffect(() => {
     pick.current = onPick;
-  }, [onPick]);
+    type.current = typing;
+  }, [onPick, typing]);
   const enabled = !!onPick;
   useEffect(() => {
     if (!win || !enabled) return;
@@ -168,6 +198,11 @@ function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | u
     doc.head.append(style);
     const onClick = (e: MouseEvent) => {
       const node = (e.target as Node | null)?.nodeType === 1 ? (e.target as Element) : null;
+      if (node?.closest('[data-typing]')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       const image = node?.closest('img');
       const source = image?.getAttribute('src') ?? '';
       const decor = !image || (source.startsWith('/templates/') && !source.startsWith('/templates/photos/') && !source.includes('#vows'));
@@ -179,7 +214,10 @@ function useTapToEdit(win: Window | null, onPick: ((target: string) => void) | u
         e.preventDefault();
         e.stopPropagation();
       }
-      if (target) pick.current?.(target);
+      if (!target) return;
+      const spot = marked && canType(marked) ? type.current?.start(target, marked.textContent ?? '') : null;
+      if (spot && type.current) typeOnCard(marked as HTMLElement, target, spot, { x: e.clientX, y: e.clientY }, type.current);
+      else pick.current?.(target);
     };
     doc.addEventListener('click', onClick, true);
     return () => {
@@ -228,14 +266,14 @@ function useLock(shared: PublicInvitationDTO) {
   const lock = useMemo<CardLock | undefined>(() => (hint ? { hint, trial: !isLocked, open } : undefined), [hint, open, isLocked]);
   return { inv, lock };
 }
-export function InvitationRender({ inv: shared, watermark, contained = false, onPick, active, onReady, motion = false }: { inv: PublicInvitationDTO; watermark: boolean; contained?: boolean; onPick?: (target: string) => void; active?: string | null; onReady?: () => void; motion?: boolean }) {
+export function InvitationRender({ inv: shared, watermark, contained = false, onPick, active, typing, onReady, motion = false, code }: { inv: PublicInvitationDTO; watermark: boolean; contained?: boolean; onPick?: (target: string) => void; active?: string | null; typing?: CardTyping; onReady?: () => void; motion?: boolean; code?: string }) {
   const editing = !!onPick;
   const guest = motion && !editing && !contained;
   const { inv, lock } = useLock(shared);
-  const data = useMemo(() => ({ ...(inv.product === 'wedding' ? toTemplateData(inv) : { ...toCardData(inv), lock, ...(guest && productByKey[inv.product].luckyMoney ? { guestSlug: inv.slug } : {}) }), edit: editing }), [inv, editing, guest, lock]);
+  const data = useMemo(() => ({ ...(inv.product === 'wedding' ? { ...toTemplateData(inv), guestCard: toGuestCard(inv, code ?? null, guest, editing) } : { ...toCardData(inv), lock, ...(guest && productByKey[inv.product].luckyMoney ? { guestSlug: inv.slug } : {}) }), edit: editing }), [inv, editing, guest, lock, code]);
   const music = inv.musicMediaID ? inv.mediaByID[inv.musicMediaID]?.URL : undefined;
   const [win, setWin] = useState<Window | null>(null);
-  useTapToEdit(win, onPick, active);
+  useTapToEdit(win, onPick, active, typing);
   useEffect(() => {
     if (!win || !contained) return;
     const style = win.document.createElement('style');
@@ -249,7 +287,8 @@ export function InvitationRender({ inv: shared, watermark, contained = false, on
           setWin(next);
           onReady?.();
         }} />
-      <Music src={music} win={win} contained={contained} onEdit={onPick ? () => onPick('media:Music') : undefined} />
+      <MusicPlayer song={inv.song} src={music} win={win} contained={contained} onEdit={onPick ? () => onPick('media:Music') : undefined} />
+      {guest && inv.guestName && <GuestPlate name={inv.guestName} win={win} />}
       {watermark && (
         <div className={styles.watermark} aria-hidden="true">
           <span className={styles.watermarkTag}>Vows · Bản Xem Thử</span>

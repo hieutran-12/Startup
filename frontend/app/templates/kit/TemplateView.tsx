@@ -6,21 +6,23 @@ import { hasOpening, openings } from '../opening/Registry';
 import { OpeningLayer } from '../opening/OpeningLayer';
 import type { OpeningConfig } from '../opening/types';
 import { loadSheet, retheme } from '../cards/theme';
+import { GuestbookProvider } from '../guest/Guestbook';
 import { type TemplateData, useX } from './Fill';
 import { TemplateFrame } from './TemplateFrame';
 import { MotionLayer } from '../motion/Motion';
 import { useEffect, useState } from 'react';
 type Loaded = { key: string; kind: 'wedding'; mod: DesignModule } | { key: string; kind: 'card'; mod: CardModule };
 type DesignTexts = { texts: Record<string, string>; labels: Record<string, string>; linked: string[]; modules: CardModuleInfo[]; lock: boolean };
-function Render({ mod, data, motion, opening }: { mod: DesignModule; data: TemplateData | null; motion: boolean; opening: OpeningConfig | null }) {
+function Render({ templateKey, mod, data, motion, opening }: { templateKey: string; mod: DesignModule; data: TemplateData | null; motion: boolean; opening: OpeningConfig | null }) {
   const x = useX(data, mod.meta);
   const Design = mod.default;
   return (
-    <>
+    <GuestbookProvider templateKey={templateKey} data={data}>
       <Design x={x} />
+      {x.map()}
       {motion && mod.motion && !data?.edit && <MotionLayer motion={opening ? { ...mod.motion, intro: undefined } : mod.motion} data={data} />}
       {motion && opening && !data?.edit && <OpeningLayer config={opening} data={data} />}
-    </>
+    </GuestbookProvider>
   );
 }
 const owns = (record: object, key: string) => Object.prototype.hasOwnProperty.call(record, key);
@@ -105,7 +107,7 @@ export function TemplateView({
     const Design = current.mod.default;
     content = <Design data={data && 'product' in data ? data : null} />;
   } else {
-    content = <Render mod={current.mod} data={data && !('product' in data) ? data : null} motion={motion} opening={cover} />;
+    content = <Render templateKey={templateKey} mod={current.mod} data={data && !('product' in data) ? data : null} motion={motion} opening={cover} />;
   }
   return (
     <TemplateFrame key={templateKey} css={css} bodyClass={bodyClass} title={title} onReady={onReady} themeCSS={theme.css} ready={theme.ready}>

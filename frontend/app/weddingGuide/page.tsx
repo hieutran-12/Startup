@@ -44,7 +44,7 @@ const sections: Section[] = [
       '1 Tấm Thiệp Tốt Trả Lời Ngay Những Câu Hỏi Khách Mời Hay Hỏi Nhất: Ai Mời, Khi Nào, Ở Đâu & Đi Đường Nào. Hãy Ghi Rõ Ngày Giờ, Tên Địa Điểm, Địa Chỉ & 1 Đường Dẫn Bản Đồ Để Khách Mở Thẳng Trên Điện Thoại. Nếu Có Nhiều Sự Kiện Như Lễ Gia Tiên & Tiệc Cưới, Hãy Tách Riêng Từng Sự Kiện Với Giờ Giấc Cụ Thể',
       'Về Thời Điểm Gửi, Hãy Gửi Đủ Sớm Để Khách Sắp Xếp Lịch, Nhưng Không Quá Sớm Để Khỏi Quên. Với Người Ở Xa Hoặc Cần Di Chuyển, Nên Báo Trước Nhiều Hơn. Thiệp Trực Tuyến Giúp Bạn Gửi Đồng Loạt Qua Tin Nhắn, Đồng Thời Sửa Thông Tin Nếu Có Thay Đổi Mà Không Phải In Lại',
     ],
-    points: ['Gửi 1 Đường Dẫn Hoặc Mã QR Qua Zalo, Messenger', 'Có Link Riêng Cho Khách Nhà Trai & Nhà Gái', 'Sửa Thông Tin Bất Cứ Lúc Nào Mà Không Phải In Lại'],
+    points: ['Gửi 1 Đường Dẫn Hoặc Mã QR Qua Zalo, Messenger', 'Ghi Tên Từng Khách Lên Thiệp', 'Sửa Thông Tin Bất Cứ Lúc Nào Mà Không Phải In Lại'],
   },
   {
     title: 'Nghi Thức Truyền Thống',

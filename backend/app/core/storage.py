@@ -32,6 +32,12 @@ class Storage:
         return None
       raise
     return ObjectInfo(sizeBytes=resp["ContentLength"], contentType=resp.get("ContentType"))
+  def read(self, key: str) -> bytes | None:
+    try:
+      return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
+    except (ClientError, BotoCoreError) as exc:
+      logger.warning("Không Đọc Được object %s: %s", key, exc)
+      return None
   def delete(self, keys: Sequence[str]) -> None:
     for start in range(0, len(keys), 1000):
       try:

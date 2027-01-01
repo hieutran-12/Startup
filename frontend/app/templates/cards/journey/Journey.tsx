@@ -4,7 +4,7 @@ import { type ScreenProps, type Words, useStill, useTimers, useWords } from './h
 import type { CardData, CardMeta } from '../kit';
 export type Screen = ComponentType<ScreenProps>;
 const fade = 420;
-function Play({ w, screens }: { w: Words; screens: Screen[] }) {
+function Play({ w, screens, loop }: { w: Words; screens: Screen[]; loop: number }) {
   const still = useStill();
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState(false);
@@ -20,9 +20,9 @@ function Play({ w, screens }: { w: Words; screens: Screen[] }) {
       busy.current = false;
       moved.current = true;
       setLeaving(false);
-      setIndex((i) => (i + 1) % screens.length);
+      setIndex((i) => (i + 1 < screens.length ? i + 1 : loop));
     }, still ? 0 : fade);
-  }, [later, still, screens]);
+  }, [later, still, screens, loop]);
   useEffect(() => {
     if (!moved.current || !stage.current) return;
     stage.current.ownerDocument.defaultView?.scrollTo({ top: 0, behavior: 'instant' });
@@ -42,13 +42,13 @@ function Play({ w, screens }: { w: Words; screens: Screen[] }) {
     </>
   );
 }
-export function Journey({ data, meta, screens, board: Board, backdrop }: { data: CardData | null; meta: CardMeta; screens: Screen[]; board: ComponentType<{ w: Words }>; backdrop?: ReactNode }) {
+export function Journey({ data, meta, screens, board: Board, backdrop, loop = 0 }: { data: CardData | null; meta: CardMeta; screens: Screen[]; board: ComponentType<{ w: Words }>; backdrop?: ReactNode; loop?: number }) {
   const [sample] = useState(meta.sample);
   const w = useWords(data ?? sample, meta);
   return (
     <main className="jn-card">
       {backdrop}
-      {w.edit ? <Board w={w} /> : <Play w={w} screens={screens} />}
+      {w.edit ? <Board w={w} /> : <Play w={w} screens={screens} loop={loop} />}
     </main>
   );
 }

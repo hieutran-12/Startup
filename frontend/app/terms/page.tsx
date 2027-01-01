@@ -1,12 +1,14 @@
 import { type Prices, costText } from '@/app/_lib/prices';
+import { referralRules } from '@/app/_lib/referral';
+import { creditText } from '@/app/account/packs';
 import { loadPrices } from '@/app/_lib/loadPrices';
 import styles from '../guide/page.module.css';
 import { pageMeta } from '@/app/_lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 export const metadata: Metadata = pageMeta('/terms', 'Điều Khoản Sử Dụng', 'Điều Khoản Sử Dụng Dịch Vụ Thiệp Cưới Online Vows');
-const updatedDate = '14.12.2026';
-const sectionsOf = (costs: Prices['costs']) => [
+const updatedDate = '29.12.2026';
+const sectionsOf = ({ costs, secondWedding }: Prices) => [
   {
     title: 'Chấp Nhận Điều Khoản',
     body: [
@@ -31,7 +33,8 @@ const sectionsOf = (costs: Prices['costs']) => [
   {
     title: 'Thời Hạn Thiệp',
     body: [
-      'Mỗi Thiệp Đã Đăng Có Hiệu Lực 6 Tháng Kể Từ Lần Đăng Đầu Tiên. Hết Thời Hạn Này, Thiệp Cùng Toàn Bộ Ảnh, Nhạc & Thông Tin Trên Thiệp Sẽ Tự Động Bị Xóa Vĩnh Viễn & Không Thể Khôi Phục. Ngày Hết Hạn Luôn Hiện Ở Trang Sửa Thiệp & Danh Sách Thiệp Của Bạn',
+      'Mỗi thiệp đã đăng có hiệu lực 12 tháng sau ngày cưới với thiệp cưới & 6 tháng kể từ lần đăng đầu tiên với các thiệp khác. Thiệp cưới đăng sau ngày cưới được tính từ lần đăng đầu tiên; ngày cưới dùng để tính thời hạn không quá 24 tháng kể từ lần đăng đầu tiên. Hết thời hạn này, thiệp cùng toàn bộ ảnh, nhạc & thông tin trên thiệp sẽ tự động bị xóa vĩnh viễn & không thể khôi phục. Ngày hết hạn luôn hiện ở trang sửa thiệp & danh sách thiệp của bạn',
+      'Chúng tôi gửi email nhắc trước khi thiệp hết hạn khoảng 30 ngày & 7 ngày. Nếu muốn giữ thiệp vĩnh viễn, hãy liên hệ chúng tôi trước ngày hết hạn',
       'Gỡ Đăng Rồi Đăng Lại Không Kéo Dài Thời Hạn. Thiệp Chưa Từng Đăng Không Bị Xóa Theo Quy Định Này',
     ],
   },
@@ -46,12 +49,17 @@ const sectionsOf = (costs: Prices['costs']) => [
     ],
   },
   {
-    title: 'V & Thanh Toán',
+    title: 'Số Dư & Thanh Toán',
     body: [
-      `Bạn Tạo & Xem Thử Thiệp Miễn Phí. Để Đăng Thiệp Công Khai Không Watermark, Bạn Dùng V Cho Mỗi Thiệp, Trừ 1 Lần Khi Đăng Lần Đầu: ${costText(costs)}. Mỗi Thiệp Dành Cho Đúng Người Được Ghi Trên Thiệp: Từ Lần Đăng Đầu, Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể, Của Người Được Mừng Sinh Nhật, Hoặc Tên Người Gửi & Người Nhận Được Khóa & Không Thể Đổi. V Được Mua Theo Gói Nêu Ở Trang Bảng Giá, Thanh Toán Bằng Chuyển Khoản Ngân Hàng & Không Hết Hạn`,
-      'Mỗi Đơn Mua V Có Mã Riêng & Hiệu Lực 24 Giờ. Hãy Chuyển Khoản Đúng Số Tiền & Ghi Đúng Mã Đơn Trong Nội Dung Để V Được Cộng Tự Động. Nếu Chuyển Thiếu, Sai Nội Dung Hoặc Chuyển Trùng, Hãy Liên Hệ Chúng Tôi Kèm Biên Lai Để Được Xử Lý',
-      'V Đã Dùng Để Đăng Thiệp Không Được Hoàn Lại, Kể Cả Khi Bạn Gỡ Đăng Hoặc Xóa Thiệp. V Chưa Dùng Không Quy Đổi Thành Tiền',
-      'Chúng Tôi Có Thể Điều Chỉnh Giá Gói, Thay Đổi Sẽ Được Thông Báo Trước Khi Áp Dụng & Không Ảnh Hưởng Đến V Bạn Đã Mua',
+      `Bạn tạo & xem thử thiệp miễn phí. Để đăng thiệp công khai không watermark, bạn trả phí cho mỗi thiệp, trừ vào số dư 1 lần khi đăng lần đầu: ${costText(costs)}. Mỗi thiệp dành cho đúng người được ghi trên thiệp: từ lần đăng đầu, họ tên & tên gọi của cô dâu, chú rể, của người được mừng sinh nhật, hoặc tên người gửi & người nhận được khóa & không thể đổi. Số dư được nạp theo gói nêu ở trang bảng giá hoặc nạp đúng phần còn thiếu khi đăng thiệp, thanh toán bằng chuyển khoản ngân hàng & không hết hạn`,
+      'Số dư chỉ dùng để đăng thiệp trên Vows & hiện bằng đồng. Một số gói được tặng thêm, số dư nhận được luôn hiện trước khi bạn thanh toán. Đơn vị vàng dùng trước đây nay hiện thẳng bằng đồng, 1 vàng là 100đ, giá trị số dư của bạn không đổi',
+      `Thiệp cưới thứ hai chỉ dùng ${creditText(secondWedding)} khi đăng bằng cùng tài khoản, có đúng họ tên cô dâu & chú rể như thiệp đầu, & thiệp đầu đã đăng, còn hiệu lực. Mỗi đám cưới được áp dụng một lần`,
+      `Mã giới thiệu chỉ nhập được khi đăng ký, mỗi tài khoản một lần, giảm ${referralRules.discount}% thiệp cưới đầu tiên. Người giới thiệu nhận thưởng bằng ${referralRules.first}% số tiền bạn bè thực trả cho thiệp cưới đầu tiên & ${referralRules.second}% cho thiệp cưới thứ hai. Phần được tặng không tính vào số tiền thực trả`,
+      `Tiền thưởng chờ ${referralRules.holdDays} ngày rồi mới vào ví. Khoản thưởng bị hủy nếu đơn được hoàn tiền hoặc có dấu hiệu tự giới thiệu chính mình`,
+      `Chỉ tiền thưởng giới thiệu đã vào ví mới rút được, mỗi lần từ ${creditText(referralRules.minWithdrawal)}. Khi đăng thiệp, phần tự nạp & phần được tặng được dùng trước, tiền thưởng dùng sau cùng. Chúng tôi kiểm tra & chuyển khoản thủ công; nếu từ chối, tiền được trả lại ví kèm lý do. Bạn chịu trách nhiệm về thông tin tài khoản nhận tiền đã nhập`,
+      'Mỗi đơn nạp tiền có mã riêng & hiệu lực 24 giờ. Hãy chuyển khoản đúng số tiền & ghi đúng mã đơn trong nội dung để số dư được cộng tự động. Nếu chuyển thiếu, sai nội dung hoặc chuyển trùng, hãy liên hệ chúng tôi kèm biên lai để được xử lý',
+      'Phí đăng thiệp không được hoàn lại, kể cả khi bạn gỡ đăng hoặc xóa thiệp. Phần tự nạp & phần được tặng chỉ dùng để đăng thiệp, không rút ra thành tiền',
+      'Chúng tôi có thể điều chỉnh giá gói, thay đổi sẽ được thông báo trước khi áp dụng & không ảnh hưởng đến số dư bạn đã nạp',
     ],
   },
   {
@@ -73,7 +81,7 @@ const sectionsOf = (costs: Prices['costs']) => [
   },
 ];
 export default async function TermsPage() {
-  const sections = sectionsOf((await loadPrices()).costs);
+  const sections = sectionsOf(await loadPrices());
   return (
     <div className={styles.page}>
       <header className={styles.head}>

@@ -1,19 +1,28 @@
-from app.core.db import Record, epoch, newID, userKey, UTCNow
+from app.core.db import GoldRecord, Record, epoch, newID, userKey, UTCNow
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from enum import StrEnum
-from typing import Any
+from typing import Any, ClassVar
+goldValue = 100
+minExact = 100
+maxExact = 100_000
 unpaidOrderRetention = timedelta(days=30)
 @dataclass(frozen=True)
 class Pack:
   credits: int
   amount: int
 class PackKey(StrEnum):
+  gold290 = "gold290"
+  gold490 = "gold490"
+  gold1290 = "gold1290"
+  gold2190 = "gold2190"
+  gold5240 = "gold5240"
+  exact = "exact"
   pack6 = "pack6"
   pack10 = "pack10"
   pack20 = "pack20"
   pack50 = "pack50"
-packs = {PackKey.pack6: Pack(credits=6, amount=29000), PackKey.pack10: Pack(credits=10, amount=49000), PackKey.pack20: Pack(credits=20, amount=89000), PackKey.pack50: Pack(credits=50, amount=199000)}
+packs = {PackKey.gold290: Pack(credits=290, amount=29000), PackKey.gold490: Pack(credits=490, amount=49000), PackKey.gold1290: Pack(credits=1290, amount=129000), PackKey.gold2190: Pack(credits=2190, amount=209000), PackKey.gold5240: Pack(credits=5240, amount=499000)}
 class OrderStatus(StrEnum):
   pending = "pending"
   paid = "paid"
@@ -22,8 +31,11 @@ class CreditReason(StrEnum):
   purchase = "purchase"
   publish = "publish"
   adjustment = "adjustment"
+  reward = "reward"
+  withdrawal = "withdrawal"
 @dataclass
-class Order(Record):
+class Order(GoldRecord):
+  goldFields: ClassVar[dict[str, str]] = {"credits": "gold"}
   code: str
   userID: str
   packKey: str
@@ -60,7 +72,8 @@ class Payment(Record):
   def status(self) -> str:
     return "credited" if self.applied else "dismissed" if self.dismissed else "pending"
 @dataclass
-class CreditEntry(Record):
+class CreditEntry(GoldRecord):
+  goldFields: ClassVar[dict[str, str]] = {"delta": "goldDelta", "balance": "goldBalance"}
   userID: str
   delta: int
   balance: int

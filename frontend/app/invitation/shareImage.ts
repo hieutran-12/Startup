@@ -1,0 +1,2 @@
+import type { RecipientSide } from './InvitationView';
+export const shareImagePath = (slug: string, side: RecipientSide | null, guest: string | null, version: string) => `/api/public/invitations/${encodeURIComponent(slug)}/share.jpg?${new URLSearchParams({ ...(side ? { side } : {}), ...(guest ? { to: guest } : {}), v: `2${version}` })}`;

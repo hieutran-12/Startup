@@ -31,6 +31,11 @@ class Product:
   maxEvents: int | None
   photoSlots: frozenset[str]
   luckyMoney: bool = False
+  retentionMonths: int = 6
+  retentionFromEvent: bool = False
+  @property
+  def hasGuestbook(self) -> bool:
+    return "showReplies" in self.fields
   @property
   def isSingle(self) -> bool:
     return self.audience == Audience.single
@@ -39,14 +44,14 @@ weddingEvents = frozenset({EventType.engagement, EventType.familyCeremony, Event
 cardRequired: tuple[tuple[Path, str], ...] = ((("card", "sender"), "Cần Nhập Tên Người Gửi"), (("card", "recipient"), "Cần Nhập Tên Người Nhận"), (("card", "message"), "Cần Viết Lời Nhắn"))
 cardLocked: tuple[Path, ...] = (("card", "sender"), ("card", "recipient"))
 def card(key: ProductKey, name: str, extraFields: frozenset[str] = frozenset(), luckyMoney: bool = False) -> Product:
-  return Product(key=key, name=name, credits=6, audience=Audience.single, fields=sharedFields | {"card", "style"} | extraFields, required=cardRequired, locked=cardLocked, lockedMessage="Tên Người Gửi & Người Nhận Đã Được Khóa Từ Lần Đăng Thiệp Đầu Tiên", eventTypes=frozenset({EventType.meetup}), needsEvent=False, maxEvents=1, photoSlots=frozenset({"coverMediaID"}), luckyMoney=luckyMoney)
+  return Product(key=key, name=name, credits=290, audience=Audience.single, fields=sharedFields | {"card", "style"} | extraFields, required=cardRequired, locked=cardLocked, lockedMessage="Tên Người Gửi & Người Nhận Đã Được Khóa Từ Lần Đăng Thiệp Đầu Tiên", eventTypes=frozenset({EventType.meetup}), needsEvent=False, maxEvents=1, photoSlots=frozenset({"coverMediaID"}), luckyMoney=luckyMoney)
 products: dict[ProductKey, Product] = {
   ProductKey.wedding: Product(
     key=ProductKey.wedding,
     name="Thiệp Cưới",
-    credits=10,
+    credits=1290,
     audience=Audience.guests,
-    fields=sharedFields | {"couple", "schedule", "dressColors"},
+    fields=sharedFields | {"couple", "schedule", "dressColors", "showReplies", "showWishes", "gifts", "giftAmount"},
     required=((("couple", "groom", "fullName"), "Cần Nhập Họ Tên Chú Rể"), (("couple", "bride", "fullName"), "Cần Nhập Họ Tên Cô Dâu")),
     locked=(("couple", "groom", "fullName"), ("couple", "groom", "displayName"), ("couple", "bride", "fullName"), ("couple", "bride", "displayName")),
     lockedMessage="Họ Tên Cô Dâu & Chú Rể Đã Được Khóa Từ Lần Đăng Thiệp Đầu Tiên",
@@ -54,11 +59,13 @@ products: dict[ProductKey, Product] = {
     needsEvent=True,
     maxEvents=None,
     photoSlots=frozenset({"coverMediaID", "groomPhotoMediaID", "bridePhotoMediaID"}),
+    retentionMonths=12,
+    retentionFromEvent=True,
   ),
   ProductKey.birthday: Product(
     key=ProductKey.birthday,
     name="Thiệp Sinh Nhật",
-    credits=10,
+    credits=490,
     audience=Audience.guests,
     fields=sharedFields | {"celebrant", "schedule", "dressColors", "style"},
     required=((("celebrant", "fullName"), "Cần Nhập Họ Tên Người Được Mừng Sinh Nhật"),),

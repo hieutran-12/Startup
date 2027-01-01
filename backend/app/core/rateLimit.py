@@ -47,6 +47,8 @@ def limitSecretAnswer(request: Request, slug: str) -> None:
   hitAll(((f"secret:{clientIP(request)}:{slug}", 10, 15 * 60), (f"secretSlug:{slug}", 60, 3600)))
 def limitLucky(request: Request, slug: str) -> None:
   hitAll(((f"lucky:{clientIP(request)}:{slug}", 150, 15 * 60),))
+def limitGuestbook(request: Request, slug: str) -> None:
+  hitAll(((f"book:{clientIP(request)}:{slug}", 30, 15 * 60), (f"bookSlug:{slug}", 600, 3600)))
 def countView(request: Request, invitationID: str) -> bool:
   try:
     hitAll(((f"view:{clientIP(request)}:{invitationID}", 1, 30 * 60),))
@@ -79,4 +81,4 @@ def limitUploadUser(user: CurrentUser) -> None:
 def limitCreateUser(user: CurrentUser) -> None:
   hitAll(((f"create1m:{user.ID}", 10, 60), (f"create1d:{user.ID}", 50, 86400)))
 def limitOrderUser(user: CurrentUser) -> None:
-  hitAll(((f"order1m:{user.ID}", 3, 60), (f"order1h:{user.ID}", 10, 3600), (f"order1d:{user.ID}", 20, 86400)))
+  hitAll(((f"order1m:{user.ID}", 10, 60), (f"order1h:{user.ID}", 30, 3600), (f"order1d:{user.ID}", 60, 86400)))

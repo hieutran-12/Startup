@@ -1,4 +1,4 @@
-from pydantic import AfterValidator, BaseModel, ConfigDict, WithJsonSchema
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, WithJsonSchema
 from app.core.types import Email, Password, requiredError, tooLongError
 from pydantic_core import PydanticCustomError
 from app.core.schemas import StrictModel
@@ -43,6 +43,7 @@ class RegisterRequest(StrictModel):
   email: Email
   password: NewPassword
   code: Code
+  referralCode: str | None = Field(default=None, max_length=20)
 class LoginRequest(StrictModel):
   account: Account
   password: Password(1, 128)

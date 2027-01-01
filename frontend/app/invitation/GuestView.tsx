@@ -7,7 +7,7 @@ import UI from '@/app/_components/shared.module.css';
 import styles from './SecretGate.module.css';
 import { type Gate, isGate } from './gate';
 const answerKey = (slug: string) => `cardAnswer:${slug}`;
-const fetchGuest = (signal: AbortSignal, slug: string, side: RecipientSide | undefined) => publicService.get(slug, side, signal).then((r) => r.data);
+const fetchGuest = (signal: AbortSignal, slug: string, side: RecipientSide | undefined, guest: string | undefined) => publicService.get(slug, side, guest, signal).then((r) => r.data);
 const openCard = (signal: AbortSignal, slug: string, answer: string) => publicService.open(slug, answer, signal).then((r) => r.data);
 function useSeen(slug: string, shown: boolean) {
   const { checking } = useAuth();
@@ -60,15 +60,15 @@ function SecretGate({ slug, question, onOpen }: { slug: string; question: string
     </section>
   );
 }
-export function GuestView({ slug, side, initial }: { slug: string; side: RecipientSide | undefined; initial: PublicInvitationDTO | Gate | null }) {
+export function GuestView({ slug, side, guest, initial }: { slug: string; side: RecipientSide | undefined; guest: string | undefined; initial: PublicInvitationDTO | Gate | null }) {
   const call = useCallAPI(fetchGuest);
   const { run } = call;
   const [opened, setOpened] = useState<PublicInvitationDTO | null>(null);
   useEffect(() => {
-    if (!initial) void run(slug, side);
-  }, [slug, side, initial, run]);
+    if (!initial) void run(slug, side, guest);
+  }, [slug, side, guest, initial, run]);
   useSeen(slug, !!opened || !!(initial && !isGate(initial)) || !!call.data);
-  if (opened) return <InvitationRender inv={opened} watermark={false} motion />;
+  if (opened) return <InvitationRender inv={opened} watermark={false} motion code={guest} />;
   if (initial && isGate(initial)) return <SecretGate slug={slug} question={initial.question} onOpen={setOpened} />;
   if (call.error instanceof APIError && call.error.code === 'secretRequired') return <SecretGate slug={slug} question={call.error.message} onOpen={setOpened} />;
   const data = initial ?? call.data;
@@ -89,5 +89,5 @@ export function GuestView({ slug, side, initial }: { slug: string; side: Recipie
       </Container>
     );
   }
-  return <InvitationRender inv={data} watermark={false} motion />;
+  return <InvitationRender inv={data} watermark={false} motion code={guest} />;
 }

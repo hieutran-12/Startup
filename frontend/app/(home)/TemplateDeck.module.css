@@ -1,0 +1,35 @@
+.deck { --card: clamp(208px, min(19.5vw, 31svh), 312px); position: relative; --lead: calc(var(--card) * 0.15); margin: 6px calc(var(--cdGutter) * -1) 34px; padding: var(--lead) 0 0; overflow: clip; }
+.rings { position: absolute; left: 50%; top: calc(var(--lead) + var(--card) * 0.87); width: 0; height: 0; }
+.rings::before, .rings::after { content: ''; position: absolute; width: calc(var(--card) * 2); height: calc(var(--card) * 2); top: calc(var(--card) * -1); border: 1px solid rgba(var(--cdInkRGB), .16); border-radius: 50%; }
+.rings::before { left: calc(var(--card) * -1.5); }
+.rings::after { left: calc(var(--card) * -0.5); }
+.stage { list-style: none; position: relative; margin: 0 auto; padding: 0; width: var(--card); height: calc(var(--card) * 1.84); perspective: calc(var(--card) * 5); touch-action: pan-y; }
+.card {
+  position: absolute; left: 0; top: 0; width: var(--card);
+  transform: translate3d(calc(var(--card) * var(--x)), calc(var(--card) * var(--y)), calc(var(--card) * var(--depth))) rotateY(var(--face)) rotateZ(var(--turn));
+  transition: transform 1.3s cubic-bezier(.5, 0, .1, 1), opacity 0.9s ease, z-index 1.3s cubic-bezier(.5, 0, .1, 1);
+}
+.card a { position: relative; display: block; padding: calc(var(--card) * 0.022); border-radius: calc(var(--card) * 0.066); background: linear-gradient(150deg, #fffdfb, #f6e9e4 60%, #fffaf6); animation: deckFloat 4.6s ease-in-out infinite alternate; box-shadow: 0 0 0 1px rgba(176,132,92,.38), 0 2px 5px rgba(var(--cdInkRGB), .16), 0 38px 54px -26px rgba(var(--cdInkRGB), .62); }
+.card a::before, .card a::after { content: ''; position: absolute; inset: calc(var(--card) * 0.022); border-radius: calc(var(--card) * 0.046); pointer-events: none; }
+.card a::before { z-index: 1; background: linear-gradient(108deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%) no-repeat 160% 0 / 260% 100%; }
+.card[data-front] a::before { animation: deckSheen 1.5s 0.75s ease-in-out backwards; }
+.card a::after { inset: 0; border-radius: inherit; background: var(--cdBlush); opacity: var(--veil); transition: opacity 1.3s ease; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 15.2; object-fit: cover; object-position: top; border-radius: calc(var(--card) * 0.046); background: var(--cdLine); }
+.card a:focus-visible { outline: 2px solid var(--cdWine); outline-offset: 6px; }
+.deck[data-resting] .card a { animation-play-state: paused; }
+.name { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 38px; margin: 0; font: 600 30px/1.25 var(--cdFontDisplay); color: var(--cdInk); }
+.name::before, .name::after { content: ''; flex: 0 1 84px; height: 1px; background: var(--cdRose); opacity: 0.55; }
+.name span { animation: deckName 0.9s 0.35s var(--cdEase) backwards; }
+.note { margin: 4px 0 0; padding: 0 var(--cdGutter); text-align: center; font-size: 14px; line-height: 1.6; color: var(--cdMuted); }
+@keyframes deckFloat { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@keyframes deckName { from { opacity: 0; transform: translateY(10px); } }
+@keyframes deckSheen { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@media (max-width: 760px) {
+  .deck { --card: min(56vw, 32svh); margin-top: 0; margin-bottom: 26px; }
+  .name { font-size: 25px; gap: 14px; }
+  .name::before, .name::after { flex-basis: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card a::after { transition: none; }
+  .card a, .card[data-front] a::before, .name span { animation: none; }
+}

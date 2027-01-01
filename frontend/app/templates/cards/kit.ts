@@ -42,10 +42,6 @@ export const shortDay = (ISO: string) => {
 };
 export const startOf = (e: Event) => (e.date ? new Date(`${e.date}T${e.time || '00:00'}:00+07:00`).getTime() : NaN);
 export const place = (e: Event) => [e.venue, e.address].filter(Boolean).join(', ');
-export function mapLink(e: Event) {
-  const where = place(e);
-  return e.mapsURL || (where ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}` : '');
-}
 export function calendarLink(e: Event, title: string) {
   const start = startOf(e);
   if (Number.isNaN(start)) return '';

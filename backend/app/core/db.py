@@ -1,4 +1,4 @@
-from typing import Any, Union, get_args, get_origin, get_type_hints
+from typing import Any, ClassVar, Union, get_args, get_origin, get_type_hints
 from boto3.dynamodb.types import TypeDeserializer, TypeSerializer
 from datetime import UTC, date, datetime, time
 from collections.abc import Mapping, Sequence
@@ -68,6 +68,15 @@ class Record:
   def fromItem(cls, item: Mapping[str, Any]) -> Any:
     hints = get_type_hints(cls)
     return cls(**{field.name: load(hints[field.name], item[field.name]) for field in fields(cls) if field.name in item})
+goldPerV = 129
+class GoldRecord(Record):
+  goldFields: ClassVar[dict[str, str]] = {}
+  def item(self) -> dict[str, Any]:
+    return {self.goldFields.get(name, name): value for name, value in super().item().items()}
+  @classmethod
+  def fromItem(cls, item: Mapping[str, Any]) -> Any:
+    amounts = {name: item[stored] if stored in item else item[name] * goldPerV for name, stored in cls.goldFields.items() if stored in item or name in item}
+    return super().fromItem({**item, **amounts})
 class BadCursor(Exception):
   pass
 def writeCursor(key: Mapping[str, Any]) -> str:
@@ -169,19 +178,20 @@ class Dynamo:
     last = items[limit - 1]
     return items[:limit], writeCursor(encode({name: last[name] for name in ("PK", "SK", keyName, sortName)}))
   def getMany(self, keys: Sequence[tuple[str, str]]) -> list[dict[str, Any]]:
-    pending = [keyOf(PK, SK) for PK, SK in dict.fromkeys(keys)]
+    unique = [keyOf(PK, SK) for PK, SK in dict.fromkeys(keys)]
     items: list[dict[str, Any]] = []
-    for attempt in range(8):
-      if not pending:
-        break
-      if attempt:
-        sleep(0.05 * 2 ** attempt)
-      batch, pending = pending[:100], pending[100:]
-      result = self.call("batch_get_item", RequestItems={settings.dynamoTable: {"Keys": batch, "ConsistentRead": True}})
-      items += [decode(item) for item in result.get("Responses", {}).get(settings.dynamoTable, [])]
-      pending = result.get("UnprocessedKeys", {}).get(settings.dynamoTable, {}).get("Keys", []) + pending
-    if pending:
-      raise RuntimeError("batchGetIncomplete")
+    for start in range(0, len(unique), 100):
+      pending = unique[start:start + 100]
+      for attempt in range(8):
+        if attempt:
+          sleep(0.05 * 2 ** attempt)
+        result = self.call("batch_get_item", RequestItems={settings.dynamoTable: {"Keys": pending, "ConsistentRead": True}})
+        items += [decode(item) for item in result.get("Responses", {}).get(settings.dynamoTable, [])]
+        pending = result.get("UnprocessedKeys", {}).get(settings.dynamoTable, {}).get("Keys", [])
+        if not pending:
+          break
+      if pending:
+        raise RuntimeError("batchGetIncomplete")
     return items
   def put(self, item: Mapping[str, Any], condition: str | None = None, values: Mapping[str, Any] | None = None) -> None:
     self.call("put_item", **putOp(item, condition, values)["Put"])

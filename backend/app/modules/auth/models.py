@@ -1,21 +1,26 @@
-from app.core.db import Record, dynamo, epoch, userKey, UTCNow
+from app.core.db import GoldRecord, Record, dynamo, epoch, userKey, UTCNow
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from app.core.config import settings
 from enum import StrEnum
-from typing import Any
+from typing import Any, ClassVar
 usersListing = "users"
 class CodePurpose(StrEnum):
   register = "register"
   reset = "reset"
 @dataclass
-class User(Record):
+class User(GoldRecord):
+  goldFields: ClassVar[dict[str, str]] = {"credits": "gold"}
   ID: str
   email: str
   username: str
   passwordHash: str | None = None
   googleSub: str | None = None
   credits: int = 0
+  paidGold: int = 0
+  rewardGold: int = 0
+  referralCode: str | None = None
+  referredBy: str | None = None
   createdAt: datetime = field(default_factory=UTCNow)
   updatedAt: datetime = field(default_factory=UTCNow)
   def dbKeys(self) -> dict[str, Any]:

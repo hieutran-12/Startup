@@ -1,8 +1,9 @@
 'use client';
-import { ActionIcon, Alert, Badge, Button, Card, CopyButton, Group, NumberInput, Skeleton, Stack, Text, TextInput, Title } from '@mantine/core';
+import { ActionIcon, Alert, Badge, Button, Card, CopyButton, Group, NumberInput, Skeleton, Stack, Text, TextInput } from '@mantine/core';
 import { APIError, getErrorMessage, request, useConfirm } from '@/app/_components/shared';
 import { formatDateTime, guestPath, lineError, singleLine } from '@/app/invitation/API';
 import { denominations, formatMoney } from '@/app/templates/cards/luckyGoat/reward';
+import { Heading } from '@/app/_components/Controls';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { IconPlus, IconTrash } from '@tabler/icons-react';
 type Prize = { value: number; count: number; left: number };
@@ -65,7 +66,7 @@ export function LuckyMoneySection({ invitationID, slug, published, onReady, mark
   if (!saved) {
     return (
       <Stack gap="md" id="luckyMoney" style={{ scrollMarginTop: 90 }}>
-        <Title order={3}>Phong Bao Lì Xì</Title>
+        <Heading title="Phong Bao Lì Xì" />
         {error ? <Alert color="red">{error}</Alert> : <Skeleton h={220} radius="md" />}
       </Stack>
     );
@@ -110,15 +111,15 @@ export function LuckyMoneySection({ invitationID, slug, published, onReady, mark
   return (
     <Stack gap="md" id="luckyMoney" style={{ scrollMarginTop: 90 }}>
       <Group justify="space-between">
-        <Title order={3}>Phong Bao Lì Xì</Title>
+        <Heading title="Phong Bao Lì Xì" />
         {saved.version > 0 && (
-          <Button variant="subtle" color="pink" size="xs" loading={busy} onClick={() => void refresh()}>
+          <Button variant="subtle" size="sm" loading={busy} onClick={() => void refresh()}>
             Làm Mới
           </Button>
         )}
       </Group>
       <Text fz="sm" c="dimmed">
-        Mỗi Người Chỉ Rút Được Một Phong Bao & Tổng Tiền Không Bao Giờ Vượt Ngân Sách. Vows Không Giữ & Không Chuyển Tiền: Bạn Xem Ai Rút Được Bao Nhiêu Ở Đây Rồi Tự Trao Cho Họ
+        Mỗi Người Rút Một Phong Bao, Tổng Tiền Không Vượt Ngân Sách. Vows Không Chuyển Tiền: Bạn Xem Kết Quả Ở Đây Rồi Tự Trao
       </Text>
       {winners.length > 0 && (
         <Alert color="green" title={`Đã Trao ${winners.length} Phong Bao · ${formatMoney(given)}`}>
@@ -152,7 +153,7 @@ export function LuckyMoneySection({ invitationID, slug, published, onReady, mark
       <Stack gap="xs">
         <Text fw={600}>Người Nhận ({names.length})</Text>
         <Text fz="sm" c="dimmed">
-          Mỗi Người Có Một Link Riêng. {published ? 'Sao Chép & Gửi Đúng Link Cho Từng Người, Vì Ai Cầm Link Là Người Đó Được Rút' : 'Link Hiện Ra Sau Khi Bạn Lưu & Đăng Thiệp'}
+          Mỗi Người Có Một Link Riêng. {published ? 'Gửi Đúng Link Cho Từng Người' : 'Link Hiện Ra Sau Khi Bạn Lưu & Đăng Thiệp'}
         </Text>
         {rows.map((row, i) => {
           const guest = guestOf(row.code);
@@ -190,7 +191,7 @@ export function LuckyMoneySection({ invitationID, slug, published, onReady, mark
                   {published && (
                     <CopyButton value={`${window.location.origin}${guestPath(slug)}?loc=${guest.code}`}>
                       {({ copied, copy }) => (
-                        <Button size="xs" mih={36} variant="light" color="pink" radius="md" onClick={copy}>
+                        <Button size="sm" variant="light" onClick={copy}>
                           {copied ? 'Đã Sao Chép' : 'Sao Chép Link Riêng'}
                         </Button>
                       )}
@@ -202,7 +203,7 @@ export function LuckyMoneySection({ invitationID, slug, published, onReady, mark
           );
         })}
         <Group>
-          <Button variant="light" color="pink" radius="md" leftSection={<IconPlus size={16} />} disabled={rows.length >= maxGuests} onClick={() => setRows((list) => [...list, { key: `new${nextKey.current++}`, code: null, name: '' }])}>
+          <Button variant="light" leftSection={<IconPlus size={16} />} disabled={rows.length >= maxGuests} onClick={() => setRows((list) => [...list, { key: `new${nextKey.current++}`, code: null, name: '' }])}>
             Thêm Người Nhận
           </Button>
         </Group>
@@ -216,7 +217,7 @@ export function LuckyMoneySection({ invitationID, slug, published, onReady, mark
       {error && <Alert color="red">{error}</Alert>}
       {done && !dirty && <Alert color="green">Đã Lưu</Alert>}
       <Group justify="flex-end">
-        <Button color="pink" radius="md" loading={busy} disabled={!dirty || problems.length > 0} onClick={save}>
+        <Button loading={busy} disabled={!dirty || problems.length > 0} onClick={save}>
           Lưu Phong Bao & Người Nhận
         </Button>
       </Group>

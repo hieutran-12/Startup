@@ -1,4 +1,4 @@
-from app.modules.billing.models import CreditReason, PackKey
+from app.modules.billing.models import CreditReason, PackKey, maxExact, minExact
 from pydantic import BaseModel, ConfigDict, Field
 from app.core.schemas import StrictModel
 from app.core.types import Choice
@@ -7,6 +7,8 @@ from typing import Literal
 import uuid
 class OrderCreate(StrictModel):
   packKey: Choice(PackKey)
+  credits: int | None = Field(default=None, ge=minExact, le=maxExact)
+  replace: bool = False
 class OrderResponse(BaseModel):
   ID: str
   code: str

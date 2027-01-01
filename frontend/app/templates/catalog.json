@@ -8326,5 +8326,31 @@
       "Lì xì",
       "Trò chơi"
     ]
+  },
+  {
+    "key": "TetSpringFair",
+    "product": "lunarNewYear",
+    "name": "Hội Xuân Xin Xăm",
+    "category": "traditional",
+    "description": "Chú dê trắng ló ra sau phong bao, mời bạn dạo hội xuân, lắc ống xin quẻ vui và mở lì xì kèm lời chúc đầu năm.",
+    "tags": [
+      "Tết",
+      "Dê Đinh Mùi",
+      "Xin xăm",
+      "Tương tác"
+    ]
+  },
+  {
+    "key": "TetSkyLantern",
+    "product": "lunarNewYear",
+    "name": "Đêm Thả Đèn Trời",
+    "category": "traditional",
+    "description": "Phố cổ lên đèn bên sông, chọn một điều ước, giữ tay thắp sáng ngọn đèn rồi thả lên trời, hứng lộc và mở thư dưới trăng.",
+    "tags": [
+      "Tết",
+      "Dê Đinh Mùi",
+      "Thả đèn trời",
+      "Tương tác"
+    ]
   }
 ]

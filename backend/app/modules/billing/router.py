@@ -10,7 +10,7 @@ from typing import Annotated
 router = APIRouter(tags=["billing"])
 @router.post("/orders", response_model=OrderResponse, dependencies=[Depends(limitOrderUser)])
 def createOrder(data: OrderCreate, user: CurrentUser) -> OrderResponse:
-  return service.toOrderResponse(service.createOrder(user, data.packKey))
+  return service.toOrderResponse(service.createOrder(user, data.packKey, data.credits, data.replace))
 @router.get("/orders", response_model=list[OrderResponse])
 def listOrders(user: CurrentUser) -> list[OrderResponse]:
   return service.listOrders(user)

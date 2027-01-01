@@ -1,11 +1,20 @@
 .page { max-width: var(--cdWrap); margin: 0 auto; padding: 56px var(--cdGutter) 128px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 56px; min-height: calc(100svh - 140px); }
 .heroText { display: flex; flex-direction: column; gap: 22px; }
-.eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: var(--cdMuted); }
+.eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: var(--cdTrack); color: var(--cdMuted); }
 .rule { width: 44px; height: 1px; background: var(--cdRose); }
 .title { font: italic 500 clamp(46px, 5.4vw, 78px)/0.98 var(--cdFontDisplay); color: var(--cdWine); text-wrap: balance; }
 .title em, .heading em, .CTATitle em { font-style: italic; font-weight: 500; color: var(--cdRose); }
 .lead { max-width: 560px; font-size: 17px; line-height: 1.7; color: var(--cdInkSoft); }
+@keyframes enter { from { opacity: 0; translate: 0 24px; } }
+.heroText > * { animation: enter 0.6s var(--cdEase) both; }
+.heroText > :nth-child(2) { animation-delay: 0.07s; }
+.heroText > :nth-child(3) { animation-delay: 0.14s; }
+.heroText > :nth-child(4) { animation-delay: 0.21s; }
+.heroText > :nth-child(5) { animation-delay: 0.28s; }
+.arch { animation: enter 0.8s 0.2s var(--cdEase) both; }
+.arch:nth-child(2) { animation-delay: 0.32s; }
+.arch:nth-child(3) { animation-delay: 0.44s; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
 .price { font-size: 14px; color: var(--cdMuted); }
 .arches { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; }
@@ -18,7 +27,7 @@
 .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .steps li, .points li { display: flex; gap: 18px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--cdLine); }
 .points li { font-size: 17px; font-weight: 500; color: var(--cdInk); }
-.num { font: italic 500 34px/1 var(--cdFontDisplay); color: var(--cdRose); min-width: 44px; }
+.num { display: inline-block; font: italic 500 34px/1 var(--cdFontDisplay); color: var(--cdRose); min-width: 44px; }
 .steps h3 { font: 600 24px/1.2 var(--cdFontDisplay); color: var(--cdInk); }
 .steps p { margin-top: 8px; font-size: 15.5px; line-height: 1.6; color: var(--cdInkSoft); }
 .CTA { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 140px; text-align: center; }
@@ -34,4 +43,13 @@
   .arch:nth-child(2) { transform: translateY(-28px); }
   .section { padding-top: 96px; }
   .CTA { margin-top: 104px; }
+}
+@media (max-width: 760px) {
+  .title { font-size: 38px; line-height: 1.06; }
+  .heading { font-size: 32px; line-height: 1.1; }
+  .CTATitle { font-size: 34px; line-height: 1.08; }
+  .lead { font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroText > *, .arch { animation: none; }
 }

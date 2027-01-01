@@ -3,7 +3,7 @@ const APIOrigin = process.env.APIOrigin?.trim().replace(/\/+$/, '');
 if (!APIOrigin) throw new Error('Missing Environment Variable APIOrigin');
 const production = process.env.NODE_ENV === 'production';
 const uploadOrigin = process.env.uploadOrigin?.trim().replace(/\/+$/, '');
-const contentSecurityPolicy = `default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://qr.sepay.vn; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' ${uploadOrigin} https://cloudflareinsights.com; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`;
+const contentSecurityPolicy = `default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://qr.sepay.vn https://i.ytimg.com; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' ${uploadOrigin} https://cloudflareinsights.com https://qr.sepay.vn; frame-src 'self' https://www.youtube.com https://www.google.com/maps https://www.google.com/maps/embed; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`;
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },

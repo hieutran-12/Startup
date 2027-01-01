@@ -366,4 +366,6 @@ export const cardDesigns: Record<string, () => Promise<CardModule>> = {
   BirthdayOliveLetter: () => import('./designs/BirthdayOliveLetter'),
   BirthdayDiscoRouge: () => import('./designs/BirthdayDiscoRouge'),
   TetLuckyGoat: () => import('./designs/TetLuckyGoat'),
+  TetSpringFair: () => import('./designs/TetSpringFair'),
+  TetSkyLantern: () => import('./designs/TetSkyLantern'),
 };

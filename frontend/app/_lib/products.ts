@@ -7,6 +7,7 @@ export type Product = {
   short: string;
   path: string;
   credits: number;
+  retentionMonths: number;
   audience: Audience;
   couple: boolean;
   occasion: string;
@@ -32,7 +33,7 @@ const cardSteps = (recipient: string): Step[] => [
   { title: 'Gửi Một Đường Dẫn Riêng', text: 'Đường Dẫn Ngẫu Nhiên Khó Đoán, Thêm Câu Hỏi Bí Mật Nếu Muốn Chỉ Một Người Mở Được' },
 ];
 const cardPoints = ['Đường Dẫn Riêng, Khó Đoán', 'Câu Hỏi Bí Mật Trước Khi Mở Thiệp', 'Album Ảnh Kỷ Niệm & Nhạc Nền', 'Lời Hẹn Kèm Chỉ Đường'];
-const single = { audience: 'single' as const, credits: 6, senderLabel: 'Người Gửi', recipientLabel: 'Người Nhận' };
+const single = { audience: 'single' as const, credits: 290, retentionMonths: 6, senderLabel: 'Người Gửi', recipientLabel: 'Người Nhận' };
 export const products: Product[] = [
   {
     key: 'wedding',
@@ -40,14 +41,15 @@ export const products: Product[] = [
     short: 'Thiệp Cưới',
     path: '/',
     shareImage: '/media/heroRoseEnd.jpg',
-    credits: 10,
+    credits: 1290,
+    retentionMonths: 12,
     audience: 'guests',
     couple: true,
     occasion: 'Ngày Cưới',
     forWhom: 'Gửi Khách Mời',
     title: 'Thiệp Cưới Online',
     emphasis: 'Mãi Mãi',
-    lead: 'Một Đường Dẫn Cho Mọi Khách Mời, Kèm Đường Dẫn Riêng Cho Nhà Trai & Nhà Gái',
+    lead: 'Một Đường Dẫn Cho Mọi Khách Mời, Kèm Bản Đồ & Tên Riêng Từng Khách',
     steps: [],
     points: [],
     senderLabel: '',
@@ -62,14 +64,15 @@ export const products: Product[] = [
     short: 'Sinh Nhật',
     path: '/birthday',
     shareImage: '/media/shareBirthday.jpg',
-    credits: 10,
+    credits: 490,
+    retentionMonths: 6,
     audience: 'guests',
     couple: false,
     occasion: 'Tiệc Sinh Nhật',
     forWhom: 'Gửi Khách Mời',
     title: 'Thiệp Mời Sinh Nhật',
     emphasis: 'Thật Rộn Ràng',
-    lead: 'Mời Bạn Bè & Người Thân Đến Chung Vui Bằng Một Đường Dẫn: Ngày Giờ, Địa Điểm, Chỉ Đường & Đếm Ngược Đến Bữa Tiệc',
+    lead: 'Mời Bạn Bè & Người Thân Bằng Một Đường Link, Có Chỉ Đường & Đếm Ngược',
     steps: [
       { title: 'Chọn Mẫu & Điền Thông Tin', text: 'Tên Người Được Mừng Sinh Nhật, Tuổi, Ngày Giờ & Địa Điểm Tổ Chức Tiệc' },
       { title: 'Thêm Ảnh, Nhạc & Lịch Trình', text: 'Album Ảnh, Nhạc Nền, Lịch Trình Bữa Tiệc & Gợi Ý Trang Phục' },
@@ -94,7 +97,7 @@ export const products: Product[] = [
     forWhom: 'Cho Cặp Đôi',
     title: 'Thiệp Giáng Sinh',
     emphasis: 'Cho Người Thương',
-    lead: 'Một Tấm Thiệp Chỉ Dành Cho Một Người: Lời Nhắn, Ảnh Kỷ Niệm, Số Ngày Bên Nhau & Một Lời Hẹn Đêm Noel',
+    lead: 'Lời Nhắn, Ảnh Kỷ Niệm & Một Lời Hẹn Đêm Noel, Dành Riêng Cho Một Người',
     steps: cardSteps('Người Thương'),
     points: cardPoints,
     senderPlaceholder: 'Anh Minh',
@@ -208,7 +211,7 @@ export const products: Product[] = [
     forWhom: 'Tặng Riêng Một Người',
     title: 'Thiệp Chúc Sinh Nhật',
     emphasis: 'Như Một Món Quà',
-    lead: 'Mỗi Tấm Thiệp Là Một Hành Trình Nhỏ Để Chạm, Chơi, Xem Lại Kỷ Niệm & Đọc Lá Thư Bạn Viết Cho Người Yêu, Cho Mẹ Hay Cho Bạn Thân',
+    lead: 'Một Hành Trình Nhỏ Để Chạm, Chơi, Xem Lại Kỷ Niệm & Đọc Lá Thư Bạn Viết',
     steps: cardSteps('Người Nhận'),
     points: ['Sáu Đến Bảy Màn Tương Tác Trên Điện Thoại', 'Album Có Chú Thích Từng Ảnh', 'Lá Thư Riêng & Nhạc Nền', 'Câu Hỏi Bí Mật Trước Khi Mở Thiệp'],
     senderPlaceholder: 'Anh Minh',
@@ -229,7 +232,7 @@ export const products: Product[] = [
     forWhom: 'Mừng Tuổi Cả Nhà',
     title: 'Lắc Lộc Đầu Xuân',
     emphasis: 'Đinh Mùi 2027',
-    lead: 'Trao Lời Chúc Xuân, Gửi Lộc May Mắn & Những Món Quà Đầu Năm: Chú Dê Đinh Mùi, Lá Thư Chúc Tết & Phong Bao Lì Xì Để Lắc',
+    lead: 'Lá Thư Chúc Tết, Chú Dê Đinh Mùi & Phong Bao Lì Xì Để Lắc',
     steps: [
       { title: 'Viết Lời Chúc Xuân', text: 'Điền Tên Người Gửi, Người Nhận & Lời Chúc. Thêm Ảnh Sum Vầy, Nhạc Xuân Nếu Muốn' },
       { title: 'Chuẩn Bị Phong Bao', text: 'Chọn Từ 5 Đến 10 Phong Bao, Mệnh Giá 10.000đ Đến 200.000đ & Tổng Ngân Sách Bạn Muốn Mừng Tuổi' },
@@ -252,8 +255,11 @@ export const galleryPhotos = 30;
 export const maxDressColors = 5;
 export const joinWords = (items: string[], last: string) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} ${last} ${items[items.length - 1]}` : items.join(''));
 export const cardOccasions = products.filter((p) => p.audience === 'single' && !p.luckyMoney).map((p) => p.short);
-export const retentionMonths = 6;
-export const retentionNote = `Thiệp Đã Đăng Có Hiệu Lực ${retentionMonths} Tháng Kể Từ Lần Đăng Đầu, Sau Đó Thiệp Cùng Toàn Bộ Ảnh & Nhạc Sẽ Tự Động Bị Xóa`;
+const weddingRetention = `${products.find((p) => p.key === 'wedding')!.retentionMonths} Tháng Sau Ngày Cưới`;
+export const retentionText = `${weddingRetention} Với Thiệp Cưới & 6 Tháng Kể Từ Lần Đăng Đầu Với Các Thiệp Khác`;
+const retentionNoteFor = (duration: string) => `Thiệp Đã Đăng Có Hiệu Lực ${duration}, Sau Đó Tự Động Bị Xóa. Muốn Giữ Vĩnh Viễn, Hãy Liên Hệ Chúng Tôi`;
+export const retentionNote = retentionNoteFor(retentionText);
+export const retentionNoteOf = (product: Product) => retentionNoteFor(product.key === 'wedding' ? weddingRetention : `${product.retentionMonths} Tháng Kể Từ Lần Đăng Đầu`);
 export const productByKey = Object.fromEntries(products.map((p) => [p.key, p])) as Record<ProductKey, Product>;
 export const isProductKey = (value: string | null | undefined): value is ProductKey => !!value && Object.prototype.hasOwnProperty.call(productByKey, value);
 export const productFromPath = (pathname: string): Product | undefined => products.find((p) => p.path !== '/' && (pathname === p.path || pathname.startsWith(`${p.path}/`)));

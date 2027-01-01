@@ -13,20 +13,18 @@
 .gate[data-stage='in'] .introUI { opacity: 0; pointer-events: none; }
 .introUI { transition: opacity 0.5s ease; }
 @keyframes heroOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
-@keyframes rise { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
 @keyframes driftUp { from { transform: translateY(80px); } to { transform: translateY(-80px); } }
 @keyframes driftDown { from { transform: translateY(-50px); } to { transform: translateY(50px); } }
 @keyframes CTAZoom { from { transform: scale(1.14); } to { transform: scale(1); } }
 @supports (animation-timeline: scroll()) {
   .heroCopy { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0px 640px; }
-  .sdRise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   .sdUp { animation: driftUp linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .sdDown { animation: driftDown linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .CTAImg { animation: CTAZoom linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ln, .introUI { transition: none !important; }
-  .heroCopy, .sdRise, .sdUp, .sdDown, .CTAImg { animation: none !important; }
+  .heroCopy, .sdUp, .sdDown, .CTAImg { animation: none !important; }
 }
 .hero {
   position: relative; display: flex; flex-direction: column;
@@ -57,12 +55,12 @@
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 .copy { position: relative; z-index: 2; flex: 1; display: flex; align-items: flex-end; padding: 48px var(--cdGutter) 76px; }
-.row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
 .titleLine { white-space: nowrap; }
-.text { flex: 1 1 520px; max-width: 820px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.text { flex: 1 1 0; max-width: 820px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
 .eyebrow {
   display: flex; align-items: center; gap: 14px;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: var(--cdMuted);
+  font-size: 13px; font-weight: 600; letter-spacing: var(--cdTrack); color: var(--cdMuted);
 }
 .eyebrowRule { width: 44px; height: 1px; background: var(--cdRose); }
 .title {
@@ -78,22 +76,23 @@
 .progress span { display: block; height: 100%; width: 0; background: var(--cdWine); }
 .replay { position: absolute; z-index: 6; right: var(--cdGutter); bottom: 16px; }
 @media (max-width: 760px) {
-  .hero { min-height: 100vh; min-height: 100svh; }
-  .haze {
-    background: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 25%, #000 55%, transparent 92%);
-    mask-image: linear-gradient(180deg, transparent 25%, #000 55%, transparent 92%);
+  .hero { --heroTop: 60px; --heroArt: clamp(280px, 78vw, 50vh); min-height: 0; }
+  @supports (height: 1svh) { .hero { --heroArt: clamp(280px, 78vw, 50svh); } }
+  .media {
+    inset: var(--heroTop) 0 auto; height: var(--heroArt);
+    -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 74%, transparent 100%);
   }
-  .copy { padding: 0 var(--cdGutter) 72px; }
+  .haze, .skip, .progress { display: none; }
+  .gate[data-stage] .copy .ln { opacity: 1; transform: none; filter: none; pointer-events: auto; animation: none; }
+  .copy { flex: none; padding: calc(var(--heroTop) + var(--heroArt) - 14px) var(--cdGutter) 0; }
   .text { flex-basis: 100%; gap: 16px; }
   .eyebrow { font-size: 12px; gap: 12px; }
   .eyebrowRule { width: 32px; }
-  .title { font-size: 46px; }
-  .titleLine { white-space: normal; }
-  .lead { font-size: 15px; line-height: 1.65; }
+  .title { font-size: clamp(32px, 9.4vw, 44px); line-height: 1.06; }
+  .lead { max-width: none; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
   .CTA { flex-direction: column; align-items: stretch; gap: 6px; }
-  .skip { right: 14px; bottom: 20px; }
-  .replay { left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; }
+  .replay { position: static; display: flex; justify-content: center; padding: 6px 0 32px; }
 }
 .blendZone { position: relative; }
 .sectionTitle { font: 600 clamp(38px, 4vw, 54px)/1.04 var(--cdFontDisplay); text-wrap: balance; }
@@ -108,11 +107,12 @@
 .steps { position: relative; padding: 24px var(--cdGutter) 136px; }
 .stepsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 64px 104px; }
 .stepsMedia { flex: 0 1 420px; min-width: 0; display: flex; justify-content: center; }
+.stepsContent, .featuresContent { scroll-margin-top: 132px; }
 .stepsContent { flex: 1 1 480px; min-width: 0; }
 .stepsContent .sectionTitle { margin-bottom: 28px; }
-.archGate { width: 100%; max-width: 420px; height: 560px; object-position: 50% 30%; border-radius: 28px; }
 .stepList { list-style: none; margin: 0; padding: 0; }
-.step { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 26px 0; border-top: 1px solid var(--cdLine); }
+.step { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 27px 0 26px; position: relative; }
+.stepRule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--cdLine); transform-origin: left; }
 .step:last-child { border-bottom: 1px solid var(--cdLine); }
 .stepNum { font: italic 500 52px/0.9 var(--cdFontDisplay); color: var(--cdRose); }
 .step h3 { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
@@ -125,11 +125,12 @@
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 44px;
 }
-.feature { display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid var(--cdLine); }
+.feature { position: relative; display: flex; gap: 14px; padding: 21px 0 20px; }
 .feature svg { flex: none; margin-top: 2px; color: var(--cdRose); }
 .feature h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; margin-top: 0;}
 .feature p { font-size: 15px; line-height: 1.6; color: var(--cdInkSoft); }
 .featuresMedia { flex: 0 1 440px; min-width: 0; position: relative; height: 600px; }
+.archLayer { position: absolute; inset: 0; }
 .archRoses {
   position: absolute; right: 0; top: 0; width: 76%; height: 480px; object-position: 86% 35%;
   border-radius: 28px;
@@ -151,14 +152,19 @@
   display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;
 }
 .CTATitle { font: 600 clamp(40px, 4.4vw, 60px)/1.02 var(--cdFontDisplay); text-wrap: balance; }
+.keep { white-space: nowrap; }
 .CTATitle em { font-style: italic; font-weight: 500; color: var(--cdRose); }
 .CTABody p { max-width: 42ch; font-size: 17px; line-height: 1.7; color: #4a1a2a; }
 @media (max-width: 760px) {
+  .stepsContent, .featuresContent { scroll-margin-top: 78px; }
   .statement { padding: 8px var(--cdGutter) 88px; }
   .quote, .body { flex-basis: 100%; }
+  .quote { font-size: 26px; line-height: 1.22; }
+  .body, .featuresIntro, .CTABody p { font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+  .sectionTitle { font-size: 32px; line-height: 1.1; }
+  .CTATitle { font-size: 34px; line-height: 1.08; }
   .steps { padding: 0 var(--cdGutter) 96px; }
   .stepsRow, .featuresRow { gap: 48px; }
-  .archGate { height: 440px; }
   .features { padding: 0 var(--cdGutter) 104px; }
   .featuresMedia { flex-basis: 100%; height: 460px; }
   .archRoses { height: 380px; }
@@ -167,3 +173,11 @@
 }
 .page { overflow-x: hidden; }
 @supports (overflow: clip) { .page { overflow-x: clip; } }
+.templates { position: relative; padding: 0 var(--cdGutter) 136px; }
+.templatesMore { display: flex; justify-content: center; }
+.templatesHead { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 8px; text-align: center; }
+.templatesLead { max-width: 46ch; font-size: 17px; line-height: 1.7; color: var(--cdInkSoft); }
+@media (max-width: 760px) {
+  .templates { padding-bottom: 88px; }
+  .templatesLead { font-size: 16px; line-height: 1.6; }
+}

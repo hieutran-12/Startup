@@ -3,6 +3,7 @@ from pydantic import AfterValidator, BaseModel, Field, WithJsonSchema
 from app.modules.events.schemas import PublicEventResponse
 from app.modules.templates.service import TemplateKey
 from app.modules.products.registry import ProductKey
+from app.modules.music.schemas import PublicSong
 from pydantic_core import PydanticCustomError
 from app.core.schemas import StrictModel
 from datetime import date, datetime
@@ -52,6 +53,16 @@ def patternType(pattern: str, message: str) -> Any:
 HourMinute = patternType(r"([01][0-9]|2[0-3]):[0-5][0-9]", "Giờ Phải Có Dạng HH:MM, Ví Dụ 18:30")
 HexColor = patternType(r"#[0-9A-F]{6}", "Màu Phải Có Dạng #RRGGBB Chữ Hoa, Ví Dụ #B08D57")
 TextKey = patternType(r"T[1-9][0-9]{0,2}|Greeting|DressNote", "Key Lời Trên Thiệp Không Hợp Lệ")
+BankBIN = patternType(r"[0-9]{6}", "Hãy Chọn Ngân Hàng Trong Danh Sách")
+AccountNumber = patternType(r"[A-Za-z0-9]{4,19}", "Số Tài Khoản Chỉ Gồm 4 Đến 19 Chữ & Số, Không Có Khoảng Trắng")
+AccountHolder = patternType(r"[A-Z0-9][A-Z0-9 ]{0,58}[A-Z0-9]", "Tên Chủ Tài Khoản Viết Hoa, Không Dấu, Tối Đa 60 Ký Tự")
+class GiftAccount(StrictModel):
+  BIN: BankBIN
+  number: AccountNumber
+  holder: AccountHolder
+class Gifts(StrictModel):
+  groom: GiftAccount | None = None
+  bride: GiftAccount | None = None
 class CardModule(StrEnum):
   loveTest = "loveTest"
   vending = "vending"
@@ -69,6 +80,10 @@ class InvitationContent(StrictModel):
   texts: dict[TextKey, RequiredMultiLine(1000)] = Field(default_factory=dict, max_length=120)
   showCountdown: bool = True
   photoCaptions: dict[UUID, RequiredSingleLine(120)] = Field(default_factory=dict, max_length=60)
+  showReplies: bool | None = None
+  showWishes: bool = False
+  giftAmount: bool = False
+  gifts: Gifts = Field(default_factory=Gifts)
   modules: list[Choice(CardModule)] | None = Field(default=None, max_length=len(CardModule))
 class InvitationCreate(StrictModel):
   product: Choice(ProductKey)
@@ -83,11 +98,18 @@ class InvitationUpdate(StrictModel):
   groomPhotoMediaID: UUID | None = None
   bridePhotoMediaID: UUID | None = None
   musicMediaID: UUID | None = None
+  musicSongID: UUID | None = None
 class SecretUpdate(StrictModel):
   question: RequiredSingleLine(200)
   answer: RequiredSingleLine(100)
 class SecretAnswer(StrictModel):
   answer: RequiredSingleLine(100)
+class CostResponse(BaseModel):
+  cost: int
+  fullCost: int
+  isSecond: bool
+  secondOffer: int | None
+  isReferral: bool
 class InvitationResponse(BaseModel):
   ID: uuid.UUID
   product: ProductKey
@@ -100,11 +122,13 @@ class InvitationResponse(BaseModel):
   groomPhotoMediaID: uuid.UUID | None
   bridePhotoMediaID: uuid.UUID | None
   musicMediaID: uuid.UUID | None
+  musicSongID: uuid.UUID | None
   eventDate: date | None
   secretQuestion: str | None
   publishedAt: datetime | None
   unlockedAt: datetime | None
   expiresAt: datetime | None
+  isPermanent: bool
   createdAt: datetime
   updatedAt: datetime
 class ViewsResponse(BaseModel):
@@ -124,6 +148,7 @@ class PublicInvitationResponse(BaseModel):
   groomPhotoMediaID: uuid.UUID | None
   bridePhotoMediaID: uuid.UUID | None
   musicMediaID: uuid.UUID | None
+  song: PublicSong | None = None
   events: list[PublicEventResponse]
   gallery: list[uuid.UUID]
   mediaByID: dict[uuid.UUID, PublicMediaResponse]
@@ -131,3 +156,14 @@ class PublicInvitationResponse(BaseModel):
   watermark: bool
   secretQuestion: str | None = None
   isLocked: bool = False
+  guestName: str | None = None
+class GuestCreate(StrictModel):
+  name: RequiredSingleLine(60)
+  side: Choice(RecipientSide) | None = None
+class GuestListCreate(StrictModel):
+  names: list[RequiredSingleLine(60)] = Field(min_length=1, max_length=500)
+  side: Choice(RecipientSide) | None = None
+class GuestResponse(BaseModel):
+  code: str
+  name: str
+  side: RecipientSide | None

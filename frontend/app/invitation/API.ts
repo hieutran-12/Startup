@@ -1,5 +1,6 @@
 'use client';
 import type { CardDTO, CelebrantDTO, InvitationContentDTO, PersonDTO, ScheduleItemDTO, StyleDTO } from './InvitationView';
+import type { Gifts } from '@/app/templates/guest/book';
 import type { ProductKey } from '@/app/_lib/products';
 import { request } from '@/app/_components/shared';
 export type InvitationDTO = {
@@ -14,11 +15,13 @@ export type InvitationDTO = {
   groomPhotoMediaID: string | null;
   bridePhotoMediaID: string | null;
   musicMediaID: string | null;
+  musicSongID?: string | null;
   eventDate: string | null;
   secretQuestion: string | null;
   publishedAt: string | null;
   unlockedAt: string | null;
   expiresAt: string | null;
+  isPermanent?: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -33,6 +36,10 @@ export type ContentPatch = {
   showCountdown?: boolean;
   photoCaptions?: Record<string, string | null>;
   modules?: string[];
+  showReplies?: boolean;
+  showWishes?: boolean;
+  gifts?: Gifts;
+  giftAmount?: boolean;
 };
 export type InvitationCreateBody = { product: ProductKey; templateKey: string; title?: string; content?: ContentPatch };
 export type InvitationUpdateBody = {
@@ -43,9 +50,12 @@ export type InvitationUpdateBody = {
   groomPhotoMediaID?: string | null;
   bridePhotoMediaID?: string | null;
   musicMediaID?: string | null;
+  musicSongID?: string | null;
 };
 type ViewsDTO = { openCount: number; firstOpenedAt: string | null; lastOpenedAt: string | null };
+export type CostDTO = { cost: number; fullCost: number; isSecond: boolean; isReferral: boolean; secondOffer: number | null };
 export const invitationService = {
+  cost: (ID: string, signal?: AbortSignal) => request<CostDTO>(`/invitations/${ID}/cost`, { signal }),
   list: (signal?: AbortSignal) => request<InvitationDTO[]>('/invitations', { signal }),
   create: (body: InvitationCreateBody, signal?: AbortSignal) => request<InvitationDTO>('/invitations', { method: 'POST', body, signal }),
   get: (ID: string, signal?: AbortSignal) => request<InvitationDTO>(`/invitations/${ID}`, { signal }),

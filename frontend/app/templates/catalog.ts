@@ -18,5 +18,10 @@ export const withFeatured = (entries: TemplateInfo[], { keys, hot, hidden }: Tem
     .map((entry) => ({ ...entry, featured: picked.has(entry.key), hot: used.has(entry.key) }))
     .sort((a, b) => (rank.get(a.key) ?? 1e9) - (rank.get(b.key) ?? 1e9));
 };
-export const previewPath = (key: string) => `/templates/previews/${key}.webp`;
+const lookTags: Record<string, string[]> = { romantic: ['Lãng mạn', 'Ngọt ngào', 'Nồng nàn'], traditional: ['Truyền thống', 'Chữ Hỷ', 'Rồng phượng'], nature: ['Thiên nhiên', 'Hoa', 'Vườn'], elegant: ['Thanh lịch', 'Sang trọng', 'Trang nhã'], cute: ['Dễ thương', 'Vui nhộn'], modern: ['Hiện đại', 'Tối giản'] };
+export const parseTypes = (value: string | null | undefined) => (value ?? '').split(',').filter((key) => key in categoryLabels);
+export const looksIn = (entry: TemplateInfo) => Object.keys(categoryLabels).filter((key) => entry.category === key || entry.tags.some((tag) => lookTags[key].includes(tag)));
+export const labelsOf = (entry: TemplateInfo) => [...new Set([...looksIn(entry).map((key) => categoryLabels[key]), ...entry.tags])];
+export const looksOf = (entries: TemplateInfo[]) => Object.entries(categoryLabels).filter(([key]) => entries.some((t) => looksIn(t).includes(key)));
+export const previewPath = (key: string) => `/templates/previews/${key}.webp?v=3`;
 export const demoPath = (key: string) => `/templateDemo/${key}`;

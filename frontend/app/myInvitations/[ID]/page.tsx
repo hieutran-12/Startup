@@ -1,27 +1,35 @@
 'use client';
-import { ActionIcon, Alert, Badge, Button, Card, Checkbox, ColorInput, ColorSwatch, Container, CopyButton, Divider, FileButton, Grid, Group, HueSlider, Modal, NumberInput, PasswordInput, Select, ScrollArea, SimpleGrid, Skeleton, Stack, Switch, Text, TextInput, Textarea, ThemeIcon, Title } from '@mantine/core';
+import { ActionIcon, Alert, Badge, Button, Card, Checkbox, ColorInput, ColorSwatch, Container, CopyButton, Divider, FileButton, Group, HueSlider, Modal, NumberInput, PasswordInput, Select, ScrollArea, SimpleGrid, Skeleton, Stack, Switch, Text, TextInput, Textarea, ThemeIcon, Title } from '@mantine/core';
 import { type ContentPatch, type InvitationDTO, type InvitationUpdateBody, clean, cleanText, formatDateTime, formatDay, guestPath, invitationService, isPublished, lineError, noErrors, singleLine, textError, timeError, URLError } from '@/app/invitation/API';
 import { type BirthOrder, type CardDTO, type CelebrantDTO, InvitationRender, type ParentDTO, type PersonDTO, type PublicInvitationDTO, type RecipientSide, type ScheduleItemDTO, publicService } from '@/app/invitation/InvitationView';
 import { APIError, ActiveProduct, NotFoundPage, authService, routes, getErrorMessage, request, useAuth, useCallAPI, useConfirm, usePrices, useTemplateOrder } from '@/app/_components/shared';
 import { type FormEvent, type ReactNode, createContext, use, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { type Product, type ProductKey, galleryPhotos, maxDressColors, productByKey, retentionNote, templatesPath } from '@/app/_lib/products';
+import { type Product, type ProductKey, galleryPhotos, maxDressColors, productByKey, retentionNoteOf, templatesPath } from '@/app/_lib/products';
 import { accentOf, canTheme, hueFromSlider, loadSheet, sheetOf, shiftColor, sliderFromHue, themeChoices } from '@/app/templates/cards/theme';
 import { DndContext, type DragEndEvent, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable';
-import { IconAlertTriangle, IconArrowLeft, IconCheck, IconHandFinger, IconPlus, IconTrash } from '@tabler/icons-react';
+import { IconAlertTriangle, IconArrowLeft, IconArrowUpRight, IconCheck, IconPlus, IconTrash } from '@tabler/icons-react';
+import { Appear, Chip, Chips, DrawnCheck, Notice, Phase, QRIn, Swap, useSheetTransition } from './Motion';
+import { MotionRoot } from '@/app/_components/Motion';
 import { useDesignMeta } from '@/app/templates/kit/TemplateView';
 import type { CardModuleInfo } from '@/app/templates/cards/kit';
 import { LuckyMoneySection } from './LuckyMoneySection';
+import { SecondCard, SharePanel, hasSideLinks } from './SharePanel';
+import { type Typed, spotOf, storedValue, typedError, typedPatch, typedValue, withTyped } from './typed';
+import { GuestbookSections } from './GuestbookSections';
+import { Heading, Panel } from '@/app/_components/Controls';
+import type { CardTyping } from '@/app/invitation/typing';
+import { InviteSection } from './InviteSection';
+import { MusicSlot } from '@/app/music/MusicSlot';
 import { DateInput, TimePicker } from '@mantine/dates';
 import { templatesOf } from '@/app/templates/catalog';
 import { useElementSize } from '@mantine/hooks';
-import { buyPath } from '@/app/account/packs';
-import { packFor } from '@/app/_lib/prices';
+import { creditText } from '@/app/account/packs';
+import { Checkout } from '@/app/account/Checkout';
 import { useRouter } from 'next/navigation';
 import { CSS } from '@dnd-kit/utilities';
 import styles from './page.module.css';
 import Link from 'next/link';
-import QRCode from 'qrcode';
 import dayjs from 'dayjs';
 import 'dayjs/locale/vi';
 type EventType = 'engagement' | 'familyCeremony' | 'religiousCeremony' | 'reception' | 'party' | 'meetup' | 'other';
@@ -53,7 +61,7 @@ const eventService = {
   list: (invitationID: string, signal?: AbortSignal) => request<EventDTO[]>(`/invitations/${invitationID}/events`, { signal }),
   create: (invitationID: string, body: EventBody, ETag: string | null) =>
     request<EventDTO>(`/invitations/${invitationID}/events`, { method: 'POST', body, headers: ifMatch(ETag) }),
-  update: (invitationID: string, eventID: string, body: EventBody, ETag: string | null) =>
+  update: (invitationID: string, eventID: string, body: Partial<EventBody>, ETag: string | null) =>
     request<EventDTO>(`/invitations/${invitationID}/events/${eventID}`, { method: 'PATCH', body, headers: ifMatch(ETag) }),
   remove: (invitationID: string, eventID: string, ETag: string | null) =>
     request<void>(`/invitations/${invitationID}/events/${eventID}`, { method: 'DELETE', headers: ifMatch(ETag) }),
@@ -104,7 +112,7 @@ async function uploadMedia(invitationID: string, original: File, replaces?: stri
   if (!put.ok) throw new Error(`Tải File Lên Không Thành Công (${put.status})`);
   return (await mediaService.complete(invitationID, target.mediaID)).data;
 }
-const messageOf = (err: unknown) => (err instanceof Error && !(err instanceof APIError) ? err.message : (getErrorMessage(err) ?? 'Có Lỗi Xảy Ra, Thử Lại Sau'));
+const messageOf = (err: unknown) => (err instanceof TypeError ? 'Không Kết Nối Được, Hãy Kiểm Tra Mạng Rồi Thử Lại' : err instanceof Error && !(err instanceof APIError) ? err.message : (getErrorMessage(err) ?? 'Có Lỗi Xảy Ra, Thử Lại Sau'));
 function saveErrorMessage(err: unknown): string {
   if (err instanceof APIError) {
     if (err.code === 'priceChanged') return err.message;
@@ -133,6 +141,7 @@ function useLoader<T, A extends unknown[]>(fetcher: (signal: AbortSignal, ...arg
 const fetchInvitation = (signal: AbortSignal, ID: string) => invitationService.get(ID, signal);
 const fetchEvents = (signal: AbortSignal, ID: string) => eventService.list(ID, signal).then((r) => r.data);
 const fetchCredits = (signal: AbortSignal) => authService.me(signal).then((r) => r.data.credits);
+const fetchCost = (signal: AbortSignal, ID: string, _version: number) => invitationService.cost(ID, signal).then((r) => r.data);
 const fetchMedia = (signal: AbortSignal, ID: string) => mediaService.list(ID, signal).then((r) => r.data);
 const fetchViews = (signal: AbortSignal, ID: string) => invitationService.views(ID, signal).then((r) => r.data);
 const fetchPreview = (signal: AbortSignal, ID: string, _version: number) => publicService.preview(ID, undefined, signal).then((r) => r.data);
@@ -169,7 +178,7 @@ function useDirtySet(parent: MarkDirty) {
   );
   return [set, mark] as const;
 }
-const discardOptions = { title: 'Bỏ Thay Đổi Chưa Lưu?', message: 'Bạn Có Thay Đổi Chưa Lưu Ở Phần Đang Sửa. Nếu Rời Đi Bây Giờ, Các Thay Đổi Này Sẽ Mất', confirmLabel: 'Bỏ Thay Đổi', cancelLabel: 'Ở Lại Sửa Tiếp', color: 'red' };
+const discardOptions = { title: 'Bỏ Thay Đổi Chưa Lưu?', message: 'Rời Đi Bây Giờ, Các Thay Đổi Chưa Lưu Sẽ Mất', confirmLabel: 'Bỏ Thay Đổi', cancelLabel: 'Ở Lại Sửa Tiếp', color: 'red' };
 function useSaver(invitation: InvitationDTO, ETag: string | null, onChanged: () => Promise<unknown>) {
   const [state, setState] = useState<SaveState>({ saving: false, error: null, done: false });
   const save = async (body: InvitationUpdateBody) => {
@@ -188,10 +197,10 @@ function SaveBar({ state, dirty, valid, label, onSave }: { state: SaveState; dir
   useDirty(dirty);
   return (
     <Stack gap="xs" data-keep>
-      {state.error && <Alert color="red">{state.error}</Alert>}
-      {state.done && !dirty && <Alert color="green">Đã Lưu</Alert>}
+      <Notice show={!!state.error} tone="red">{state.error}</Notice>
+      <Notice show={state.done && !dirty} tone="green">Đã Lưu</Notice>
       <Group justify="flex-end">
-        <Button color="pink" radius="md" loading={state.saving} disabled={!dirty || !valid || state.saving} onClick={onSave}>
+        <Button loading={state.saving} disabled={!dirty || !valid || state.saving} onClick={onSave}>
           {label}
         </Button>
       </Group>
@@ -201,74 +210,12 @@ function SaveBar({ state, dirty, valid, label, onSave }: { state: SaveState; dir
 function Section({ title, action, field, children }: { title: string; action?: ReactNode; field?: string; children: ReactNode }) {
   return (
     <Stack gap="md" data-field={field}>
-      <Group justify="space-between">
-        <Title order={3} data-title>
-          {title}
-        </Title>
-        {action}
-      </Group>
+      <Heading title={title} action={action} />
       {children}
     </Stack>
   );
 }
 type SectionProps = { invitation: InvitationDTO; ETag: string | null; onChanged: () => Promise<unknown>; report: Report };
-const weddingLinks = [
-  { label: 'Link Chung', suffix: '', file: 'Chung' },
-  { label: 'Link Nhà Trai', suffix: '/groom', file: 'NhaTrai' },
-  { label: 'Link Nhà Gái', suffix: '/bride', file: 'NhaGai' },
-];
-const singleLinks = [{ label: 'Link Thiệp', suffix: '', file: 'Thiep' }];
-function SharePanel({ slug, product }: { slug: string; product: Product }) {
-  const links = product.key === 'wedding' ? weddingLinks : singleLinks;
-  const [qrs, setQrs] = useState<Record<string, string>>({});
-  useEffect(() => {
-    let alive = true;
-    Promise.all(links.map(async (link) => [link.suffix, await QRCode.toDataURL(`${window.location.origin}${guestPath(slug)}${link.suffix}`, { margin: 1, width: 360 })] as const))
-      .then((pairs) => alive && setQrs(Object.fromEntries(pairs)))
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, [slug, links]);
-  return (
-    <Section title="Chia Sẻ Thiệp">
-      <Text fz="sm" c="dimmed">
-        {product.luckyMoney ? 'Link Chung Mở Được Thiệp Nhưng Khách Phải Nhập Mã Lì Xì. Để Khách Khỏi Nhập, Hãy Gửi Link Riêng Ở Mục Phong Bao Lì Xì Bên Dưới' : product.audience === 'single' ? 'Gửi Đường Dẫn Hoặc Mã QR Cho Người Nhận. Chỉ Người Có Đường Dẫn Mới Mở Được Thiệp' : 'Gửi Đường Dẫn Hoặc Mã QR Cho Khách Mời. Khách Quét Mã Là Mở Được Thiệp'}
-      </Text>
-      {links.map((link) => {
-        const linkURL = `${window.location.origin}${guestPath(slug)}${link.suffix}`;
-        const QR = qrs[link.suffix];
-        return (
-          <Group key={link.label} justify="space-between" gap="sm">
-            {QR && <img src={QR} alt={`Mã QR ${link.label}`} width={88} height={88} style={{ borderRadius: 8, background: '#fff' }} />}
-            <div style={{ minWidth: 0, flex: '1 1 200px' }}>
-              <Text fw={600} fz="sm">
-                {link.label}
-              </Text>
-              <Text fz="sm" c="dimmed" style={{ overflowWrap: 'anywhere' }}>
-                {linkURL}
-              </Text>
-            </div>
-            <Group gap="xs">
-              <CopyButton value={linkURL}>
-                {({ copied, copy }) => (
-                  <Button variant="outline" color="pink" radius="md" mih={44} onClick={copy}>
-                    {copied ? 'Đã Sao Chép' : 'Sao Chép'}
-                  </Button>
-                )}
-              </CopyButton>
-              {QR && (
-                <Button component="a" href={QR} download={`QR${link.file}.png`} variant="light" color="pink" radius="md" mih={44}>
-                  Tải QR
-                </Button>
-              )}
-            </Group>
-          </Group>
-        );
-      })}
-    </Section>
-  );
-}
 function ViewsPanel({ invitationID, single }: { invitationID: string; single: boolean }) {
   const { data, error, reload } = useLoader(fetchViews, invitationID);
   const [refreshing, setRefreshing] = useState(false);
@@ -298,14 +245,14 @@ function ViewsPanel({ invitationID, single }: { invitationID: string; single: bo
     <Section
       title={single ? 'Người Nhận Đã Xem Chưa?' : 'Lượt Xem Thiệp'}
       action={
-        <Button variant="subtle" color="pink" size="xs" loading={refreshing} onClick={() => void refresh()}>
+        <Button variant="subtle" size="sm" loading={refreshing} onClick={() => void refresh()}>
           Làm Mới
         </Button>
       }
     >
       {summary}
       <Text fz="xs" c="dimmed">
-        Không Tính Lượt Bạn Tự Mở Khi Đang Đăng Nhập. Một Người Mở Lại Trong 30 Phút Chỉ Tính 1 Lần
+        Không Tính Lượt Bạn Tự Mở
       </Text>
     </Section>
   );
@@ -340,7 +287,7 @@ function GeneralSection({ invitation, ETag, onChanged, report, product }: Sectio
         dirty={Object.keys(patch).length > 0}
         valid={!titleError}
         label="Lưu Thông Tin Chung"
-        onSave={async () => (!patch.templateKey || (await confirm({ title: 'Đổi Sang Mẫu Mới?', message: 'Các Lời Riêng Bạn Đã Viết Cho Mẫu Cũ Sẽ Được Đặt Lại Theo Mẫu Mới. Thông Tin Chung, Sự Kiện & Ảnh Vẫn Giữ Nguyên', confirmLabel: 'Đổi Mẫu' }))) && void saver.save(patch)}
+        onSave={async () => (!patch.templateKey || (await confirm({ title: 'Đổi Sang Mẫu Mới?', message: 'Lời Riêng Của Mẫu Cũ Sẽ Đặt Lại Theo Mẫu Mới. Thông Tin, Sự Kiện & Ảnh Vẫn Giữ Nguyên', confirmLabel: 'Đổi Mẫu' }))) && void saver.save(patch)}
       />
     </Section>
   );
@@ -376,12 +323,12 @@ function PersonFields({ title, side, value, locked, onChange }: { title: string;
         <TextInput {...field('displayName')} label="Tên Gọi Trên Thiệp" description={locked ? lockedNote : 'Để Trống Sẽ Dùng Họ & Tên'} disabled={locked} maxLength={40} value={value.displayName ?? ''} error={errors.displayName} onChange={(e) => set({ displayName: e.currentTarget.value })} />
         <Select {...field('birthOrder')} label="Là Con Thứ Mấy" data={birthOrderOptions} value={value.birthOrder ?? null} onChange={(v) => set({ birthOrder: (v as BirthOrder | null) ?? null })} clearable />
         <TextInput {...field('familyAddress')} label="Địa Chỉ Gia Đình" maxLength={300} value={value.familyAddress ?? ''} error={errors.familyAddress} onChange={(e) => set({ familyAddress: e.currentTarget.value })} />
-        <SimpleGrid cols={{ base: 1, sm: 2 }}>
-          <Stack gap={4} {...field('father')}>
+        <SimpleGrid cols={{ base: 1, sm: 2 }} {...field('parents')}>
+          <Stack gap={8} {...field('father')}>
             <TextInput label="Họ Tên Cha" maxLength={100} value={value.father?.fullName ?? ''} error={errors.father} onChange={(e) => setParent('father', { fullName: e.currentTarget.value })} />
             <Checkbox label='Đánh Dấu "Cố"' checked={!!value.father?.isDeceased} onChange={(e) => setParent('father', { isDeceased: e.currentTarget.checked })} />
           </Stack>
-          <Stack gap={4} {...field('mother')}>
+          <Stack gap={8} {...field('mother')}>
             <TextInput label="Họ Tên Mẹ" maxLength={100} value={value.mother?.fullName ?? ''} error={errors.mother} onChange={(e) => setParent('mother', { fullName: e.currentTarget.value })} />
             <Checkbox label='Đánh Dấu "Cố"' checked={!!value.mother?.isDeceased} onChange={(e) => setParent('mother', { isDeceased: e.currentTarget.checked })} />
           </Stack>
@@ -421,7 +368,7 @@ function ThemeSection({ invitation, ETag, onChanged, report }: SectionProps) {
     body = (
       <>
         <Group gap="sm">
-          <Button size="xs" radius="xl" variant={hue === null ? 'filled' : 'light'} color="pink" leftSection={<ColorSwatch color={accent} size={16} />} onClick={() => setHue(null)}>
+          <Button size="sm" variant={hue === null ? 'filled' : 'light'} leftSection={<ColorSwatch color={accent} size={16} />} onClick={() => setHue(null)}>
             Màu Gốc
           </Button>
           {themeChoices.map((choice) => (
@@ -518,7 +465,7 @@ function CardSection({ invitation, ETag, onChanged, report, product }: SectionPr
       {product.couple && (
         <DateInput data-field="card:togetherSince" label="Ngày Bắt Đầu Bên Nhau" description="Thiệp Sẽ Đếm Số Ngày Hai Bạn Đã Bên Nhau" locale="vi" valueFormat="DD/MM/YYYY" dateParser={parseDay} placeholder="Chọn Ngày" clearable maxDate={new Date()} value={ISOToDate(value.togetherSince ?? '')} onChange={(d) => set({ togetherSince: d ? dayjs(d).format('YYYY-MM-DD') : null })} />
       )}
-      <Textarea data-field="card:message" label={product.messageLabel ?? 'Lời Nhắn'} description="Bắt Buộc Khi Đăng Thiệp · Để Trống 1 Dòng Để Tách Đoạn" placeholder={product.messagePlaceholder} autosize minRows={6} maxLength={3000} value={value.message ?? ''} error={errors.message} onChange={(e) => set({ message: e.currentTarget.value })} />
+      <Textarea data-field="card:message" label={product.messageLabel ?? 'Lời Nhắn'} description="Để Trống 1 Dòng Để Tách Đoạn" placeholder={product.messagePlaceholder} autosize minRows={6} maxLength={3000} value={value.message ?? ''} error={errors.message} onChange={(e) => set({ message: e.currentTarget.value })} />
       <SaveBar state={saver} dirty={JSON.stringify(current) !== JSON.stringify(normalizeCard(saved))} valid={noErrors(...Object.values(errors))} label="Lưu Lời Nhắn" onSave={() => void saver.save({ content: { card: current } })} />
     </Section>
   );
@@ -531,10 +478,10 @@ function ModulesSection({ invitation, ETag, onChanged, choices }: Omit<SectionPr
   return (
     <Section title="Trò Chơi Trong Thiệp">
       <Text fz="sm" c="dimmed">
-        Bật Trò Nào Thì Trò Đó Xuất Hiện Giữa Hợp Đồng & Lá Thư Bí Mật. Tắt Hết Vẫn Được
+        Trò Đang Bật Hiện Trước Lá Thư Bí Mật
       </Text>
       {choices.map(({ key, label, note }) => (
-        <Switch key={key} color="pink" label={label} description={note} checked={picked.includes(key)} onChange={(e) => {
+        <Switch key={key} label={label} description={note} checked={picked.includes(key)} onChange={(e) => {
             const on = e.currentTarget.checked;
             setPicked((all) => (on ? [...all, key] : all.filter((item) => item !== key)));
           }} />
@@ -547,7 +494,7 @@ const secretCopy = {
   card: {
     title: 'Câu Hỏi Bí Mật',
     on: 'Người Nhận Phải Trả Lời Đúng Câu Hỏi Này Mới Mở Được Thiệp',
-    off: 'Không Bắt Buộc. Đặt Một Câu Hỏi Chỉ Người Nhận Biết Câu Trả Lời, Ví Dụ: Ngày Mình Quen Nhau?',
+    off: 'Không Bắt Buộc. Ví Dụ: Ngày Mình Quen Nhau?',
     question: 'Câu Hỏi',
     placeholder: 'Ví Dụ: Món Ăn Đầu Tiên Mình Ăn Cùng Nhau?',
     answer: 'Câu Trả Lời',
@@ -558,8 +505,8 @@ const secretCopy = {
   },
   lock: {
     title: 'Khóa Trái Tim',
-    on: 'Lá Thư & Ảnh Đang Được Khóa. Người Nhận Vẫn Chơi Được Các Màn Trước, Nhập Đúng Mật Khẩu Mới Đọc Được Lá Thư',
-    off: 'Không Bắt Buộc. Đặt Mật Khẩu Để Khóa Lá Thư & Ảnh Ở Cuối Thiệp. Không Đặt Thì Người Nhận Mở Bằng Chìa Khóa Vàng',
+    on: 'Lá Thư & Ảnh Đang Khóa, Nhập Đúng Mật Khẩu Mới Đọc Được',
+    off: 'Không Bắt Buộc. Khóa Lá Thư & Ảnh Ở Cuối Thiệp',
     question: 'Gợi Ý Mật Khẩu',
     placeholder: 'Ví Dụ: Ngày Mình Quen Nhau?',
     answer: 'Mật Khẩu',
@@ -596,14 +543,14 @@ function SecretSection({ invitation, ETag, onChanged, lock }: Omit<SectionProps,
       {state.error && <Alert color="red">{state.error}</Alert>}
       {state.done && <Alert color="green">Đã Lưu</Alert>}
       <TextInput label={say.question} placeholder={say.placeholder} maxLength={200} value={question} error={question ? errors.question : undefined} onChange={(e) => setQuestion(e.currentTarget.value)} />
-      <PasswordInput label={enabled ? `${say.answer} Mới` : say.answer} description={`Không Phân Biệt Chữ Hoa, Dấu & Khoảng Trắng. ${say.answer} Được Mã Hóa, Kể Cả Bạn Cũng Không Xem Lại Được`} maxLength={100} autoComplete="off" value={answer} error={answer ? errors.answer : undefined} onChange={(e) => setAnswer(e.currentTarget.value)} />
+      <PasswordInput label={enabled ? `${say.answer} Mới` : say.answer} description={`Không Phân Biệt Chữ Hoa, Dấu & Khoảng Trắng. Hãy Nhớ Kỹ, Bạn Không Xem Lại Được`} maxLength={100} autoComplete="off" value={answer} error={answer ? errors.answer : undefined} onChange={(e) => setAnswer(e.currentTarget.value)} />
       <Group justify="flex-end" gap="xs">
         {enabled && (
           <Button variant="subtle" color="red" disabled={state.saving} onClick={async () => (await confirm({ title: `${say.remove}?`, message: say.removeNote, confirmLabel: say.remove, color: 'red' })) && void run(() => invitationService.clearSecret(invitation.ID, ETag))}>
             {say.remove}
           </Button>
         )}
-        <Button color="pink" radius="md" loading={state.saving} disabled={!noErrors(errors.question, errors.answer) || state.saving} onClick={() => void run(() => invitationService.setSecret(invitation.ID, { question: singleLine(question), answer: singleLine(answer) }, ETag))}>
+        <Button loading={state.saving} disabled={!noErrors(errors.question, errors.answer) || state.saving} onClick={() => void run(() => invitationService.setSecret(invitation.ID, { question: singleLine(question), answer: singleLine(answer) }, ETag))}>
           {enabled ? say.change : say.set}
         </Button>
       </Group>
@@ -646,7 +593,7 @@ const eventCopy = (product: Product) =>
     ? { title: 'Sự Kiện', add: 'Thêm Sự Kiện', hint: 'Tiệc Cưới Hiện Ở Phần Tiệc Của Mẫu; Các Lễ Còn Lại Hiện Ở Phần Lễ', empty: 'Chưa Có Sự Kiện Nào', max: Infinity }
     : product.key === 'birthday'
       ? { title: 'Bữa Tiệc', add: 'Thêm Bữa Tiệc', hint: 'Cần Ít Nhất 1 Bữa Tiệc Có Ngày, Giờ & Địa Chỉ Để Đăng Thiệp', empty: 'Chưa Có Bữa Tiệc Nào', max: Infinity }
-      : { title: 'Lời Hẹn', add: 'Thêm Lời Hẹn', hint: 'Không Bắt Buộc. Hẹn Người Nhận Một Buổi Gặp, Thiệp Sẽ Hiện Ngày Giờ, Địa Điểm & Chỉ Đường', empty: 'Chưa Có Lời Hẹn', max: 1 };
+      : { title: 'Lời Hẹn', add: 'Thêm Lời Hẹn', hint: 'Không Bắt Buộc. Thiệp Sẽ Hiện Ngày Giờ, Địa Điểm & Chỉ Đường', empty: 'Chưa Có Lời Hẹn', max: 1 };
 const hostSideOptions: { value: HostSide; label: string }[] = [
   { value: 'groom', label: 'Nhà Trai' },
   { value: 'bride', label: 'Nhà Gái' },
@@ -679,6 +626,7 @@ function EventsSection({ invitationID, ETag, onChanged, product, focus, onExit }
     setApplied(focus);
     setFormMode(ID === 'new' ? (events.length < copy.max ? 'new' : (events[0] ?? 'new')) : (events.find((ev) => ev.ID === ID) ?? null));
   }
+  const receptions = product.key === 'wedding' ? events.filter((ev) => ev.eventType === 'reception') : [];
   const [actionError, setActionError] = useState<string | null>(null);
   const confirm = useConfirm();
   const refresh = async () => {
@@ -702,7 +650,7 @@ function EventsSection({ invitationID, ETag, onChanged, product, focus, onExit }
       action={
         formMode === null &&
         events.length < copy.max && (
-          <Button variant="light" color="pink" radius="md" leftSection={<IconPlus size={16} />} onClick={() => setFormMode('new')}>
+          <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setFormMode('new')}>
             {copy.add}
           </Button>
         )
@@ -721,6 +669,7 @@ function EventsSection({ invitationID, ETag, onChanged, product, focus, onExit }
           {actionError}
         </Alert>
       )}
+      {receptions.length > 1 && formMode === null && <TwoPlaces />}
       {!loading && events.length === 0 && formMode === null && (
         <Text c="dimmed" fz="sm">
           {copy.empty}
@@ -751,10 +700,10 @@ function EventsSection({ invitationID, ETag, onChanged, product, focus, onExit }
                 )}
               </div>
               <Group gap={4} wrap="nowrap">
-                <Button size="xs" variant="subtle" color="dark" disabled={editing} onClick={() => setFormMode(ev)}>
+                <Button size="sm" variant="subtle" color="dark" disabled={editing} onClick={() => setFormMode(ev)}>
                   Sửa
                 </Button>
-                <Button size="xs" variant="subtle" color="red" onClick={() => void remove(ev)}>
+                <Button size="sm" variant="subtle" color="red" onClick={() => void remove(ev)}>
                   Xóa
                 </Button>
               </Group>
@@ -769,6 +718,7 @@ function EventsSection({ invitationID, ETag, onChanged, product, focus, onExit }
           ETag={ETag}
           product={product}
           initial={formMode === 'new' ? undefined : formMode}
+          otherReception={receptions.some((ev) => formMode === 'new' || ev.ID !== formMode.ID)}
           onCancel={() => (onExit ? onExit() : setFormMode(null))}
           onSaved={async () => {
             if (!onExit) setFormMode(null);
@@ -780,7 +730,15 @@ function EventsSection({ invitationID, ETag, onChanged, product, focus, onExit }
     </Section>
   );
 }
-function EventForm({ invitationID, ETag, product, initial, onCancel, onSaved }: { invitationID: string; ETag: string | null; product: Product; initial?: EventDTO; onCancel: () => void; onSaved: () => Promise<void> }) {
+function TwoPlaces() {
+  const { value: prices } = usePrices();
+  return (
+    <Alert color="orange" variant="light" data-keep title="Hai Nhà Đãi Tiệc Hai Nơi?">
+      Mỗi Thiệp Chỉ Có Một Bản Đồ, Theo Tiệc Sau Cùng. Đăng Xong, Bạn Làm Thêm Thiệp Cho Nhà Kia Chỉ {creditText(prices.secondWedding)}
+    </Alert>
+  );
+}
+function EventForm({ invitationID, ETag, product, initial, otherReception, onCancel, onSaved }: { invitationID: string; ETag: string | null; product: Product; initial?: EventDTO; otherReception: boolean; onCancel: () => void; onSaved: () => Promise<void> }) {
   const allowed = eventTypesOf(product.key);
   const wedding = product.key === 'wedding';
   const [eventType, setEventType] = useState<EventType>(initial?.eventType ?? (wedding ? 'reception' : allowed[0]));
@@ -842,6 +800,7 @@ function EventForm({ invitationID, ETag, product, initial, onCancel, onSaved }: 
               {error}
             </Alert>
           )}
+          {otherReception && eventType === 'reception' && <TwoPlaces />}
           <Stack gap="md" data-field="event:name">
             {wedding ? (
               <SimpleGrid cols={{ base: 1, sm: 2 }}>
@@ -868,20 +827,27 @@ function EventForm({ invitationID, ETag, product, initial, onCancel, onSaved }: 
             <TextInput label="Tên Địa Điểm" maxLength={200} value={venue} error={errors.venue} onChange={(e) => setVenue(e.currentTarget.value)} />
             <TextInput label="Địa Chỉ" description="Bắt Buộc Khi Đăng Thiệp" maxLength={500} value={address} error={errors.address} onChange={(e) => setAddress(e.currentTarget.value)} />
             <TextInput
-              label="Link Google Maps (Không Bắt Buộc)"
-              description="Nút Chỉ Đường Sẽ Mở Link Này; Để Trống Sẽ Tìm Theo Địa Chỉ"
-              placeholder="https://maps.app.goo.gl/..."
+              label="Link Nhúng Google Maps (Không Bắt Buộc)"
+              description="Trong Google Maps, Chọn Chia Sẻ → Nhúng Bản Đồ → Sao Chép HTML Rồi Dán Vào Đây. Để Trống Để Dùng Địa Chỉ."
+              placeholder="https://www.google.com/maps/embed?pb=..."
               maxLength={2048}
               value={mapsURL}
               error={errors.mapsURL}
               onChange={(e) => setMapsURL(e.currentTarget.value)}
+              onPaste={(e) => {
+                const code = e.clipboardData.getData('text').trim();
+                const src = /^<iframe\s[^>]*?\ssrc=(["'])(https:\/\/www\.google\.com\/maps\/embed\?[^"']+)\1/i.exec(code)?.[2];
+                if (!src) return;
+                e.preventDefault();
+                setMapsURL(src.replace(/&amp;/g, '&'));
+              }}
             />
           </Stack>
           <Group justify="flex-end" data-keep>
             <Button variant="subtle" color="gray" onClick={() => void cancel()}>
               Hủy
             </Button>
-            <Button type="submit" color="pink" loading={saving} disabled={!noErrors(...Object.values(errors)) || saving}>
+            <Button type="submit" loading={saving} disabled={!noErrors(...Object.values(errors)) || saving}>
               {initial ? 'Lưu' : eventCopy(product).add}
             </Button>
           </Group>
@@ -912,7 +878,7 @@ function ScheduleSection({ invitation, ETag, onChanged, report, product }: Secti
       field="schedule"
       title={product.key === 'wedding' ? 'Lịch Trình Ngày Cưới' : 'Lịch Trình Bữa Tiệc'}
       action={
-        <Button variant="light" color="pink" radius="md" leftSection={<IconPlus size={16} />} disabled={items.length >= maxSchedule} onClick={() => setItems((xs) => [...xs, { time: '', title: '' }])}>
+        <Button variant="light" leftSection={<IconPlus size={16} />} disabled={items.length >= maxSchedule} onClick={() => setItems((xs) => [...xs, { time: '', title: '' }])}>
           Thêm Mục
         </Button>
       }
@@ -924,10 +890,10 @@ function ScheduleSection({ invitation, ETag, onChanged, report, product }: Secti
         <Group key={i} align="flex-start" wrap="nowrap" gap="xs">
           <TimePicker aria-label="Giờ" format="24h" withDropdown minutesStep={5} w={110} value={it.time} error={errors[i]?.time} onChange={(time) => update(i, { time })} />
           <TextInput aria-label="Hoạt Động" placeholder="Khai Tiệc" maxLength={100} style={{ flex: 1 }} value={it.title} error={errors[i]?.title} onChange={(e) => update(i, { title: e.currentTarget.value })} />
-          <Button size="xs" variant="subtle" color="gray" mt={4} disabled={i === 0} onClick={() => move(i, -1)}>
+          <Button size="sm" variant="subtle" color="gray" mt={4} disabled={i === 0} onClick={() => move(i, -1)}>
             Lên
           </Button>
-          <Button size="xs" variant="subtle" color="gray" mt={4} disabled={i === items.length - 1} onClick={() => move(i, 1)}>
+          <Button size="sm" variant="subtle" color="gray" mt={4} disabled={i === items.length - 1} onClick={() => move(i, 1)}>
             Xuống
           </Button>
           <ActionIcon variant="subtle" color="red" mt={6} aria-label="Xóa Mục" onClick={() => setItems((xs) => xs.filter((_, idx) => idx !== i))}>
@@ -972,7 +938,7 @@ function DressCodeSection({ invitation, ETag, onChanged, report, placeholder }: 
           ))}
         </SimpleGrid>
         <Group>
-          <Button variant="light" color="pink" radius="md" leftSection={<IconPlus size={16} />} disabled={colors.length >= maxDressColors} onClick={() => setColors((xs) => [...xs, '#9C3459'])}>
+          <Button variant="light" leftSection={<IconPlus size={16} />} disabled={colors.length >= maxDressColors} onClick={() => setColors((xs) => [...xs, '#9C3459'])}>
             Thêm Màu
           </Button>
         </Group>
@@ -1010,13 +976,13 @@ function WordingSection({ invitation, ETag, onChanged, report, defaults, labels,
         Ô Để Trống Sẽ Dùng Lời Mặc Định Của Mẫu (Chữ Mờ Trong Ô)
       </Text>
       <div data-field="countdown">
-        <Switch color="pink" label={countdownLabels[invitation.product] ?? 'Hiện Đếm Ngược Đến Lời Hẹn'} checked={countdown} onChange={(e) => setCountdown(e.currentTarget.checked)} />
+        <Switch label={countdownLabels[invitation.product] ?? 'Hiện Đếm Ngược Đến Lời Hẹn'} checked={countdown} onChange={(e) => setCountdown(e.currentTarget.checked)} />
         {onEditDate && (
           <Stack gap="xs" mt="sm" align="flex-start">
             <Text fz="sm" c="dimmed">
               Số Ngày, Giờ, Phút & Giây Tự Tính Theo Ngày & Giờ Của Sự Kiện
             </Text>
-            <Button size="xs" variant="light" color="pink" onClick={onEditDate}>
+            <Button size="sm" variant="light" onClick={onEditDate}>
               Đổi Ngày & Giờ
             </Button>
           </Stack>
@@ -1045,15 +1011,14 @@ function WordingSection({ invitation, ETag, onChanged, report, defaults, labels,
   );
 }
 type SlotField = 'coverMediaID' | 'groomPhotoMediaID' | 'bridePhotoMediaID' | 'musicMediaID';
-const slots: { field: SlotField; label: string; accept: string; audio?: boolean }[] = [
+const slots: { field: SlotField; label: string; accept: string }[] = [
   { field: 'coverMediaID', label: 'Ảnh Bìa', accept: imageAccept },
   { field: 'groomPhotoMediaID', label: 'Ảnh Chú Rể', accept: imageAccept },
   { field: 'bridePhotoMediaID', label: 'Ảnh Cô Dâu', accept: imageAccept },
-  { field: 'musicMediaID', label: 'Nhạc Nền (1 File MP3)', accept: 'audio/mpeg,.mp3', audio: true },
 ];
 function MediaSection({ invitation, ETag, onChanged, media, reloadMedia }: Omit<SectionProps, 'report'> & { media: MediaDTO[]; reloadMedia: () => Promise<unknown> }) {
   const confirm = useConfirm();
-  const shown = invitation.product === 'wedding' ? slots : slots.filter((slot) => slot.field === 'coverMediaID' || slot.field === 'musicMediaID');
+  const shown = invitation.product === 'wedding' ? slots : slots.filter((slot) => slot.field === 'coverMediaID');
   const [busy, setBusy] = useState<SlotField | null>(null);
   const [error, setError] = useState<string | null>(null);
   const byID = new Map(media.map((m) => [m.ID, m]));
@@ -1072,13 +1037,23 @@ function MediaSection({ invitation, ETag, onChanged, media, reloadMedia }: Omit<
   const replace = (slot: (typeof slots)[number], file: File) =>
     run(slot.field, async () => {
       const previous = invitation[slot.field];
-      let tag = ETag;
-      if (previous && slot.audio) tag = (await mediaService.remove(invitation.ID, previous)).ETag ?? tag;
-      const uploaded = await uploadMedia(invitation.ID, file, slot.audio ? undefined : (previous ?? undefined));
-      await invitationService.update(invitation.ID, { [slot.field]: uploaded.ID }, tag);
-      if (previous && !slot.audio) await mediaService.remove(invitation.ID, previous);
+      const uploaded = await uploadMedia(invitation.ID, file, previous ?? undefined);
+      await invitationService.update(invitation.ID, { [slot.field]: uploaded.ID }, ETag);
+      if (previous) await mediaService.remove(invitation.ID, previous);
     });
-  const clear = (slot: (typeof slots)[number]) => run(slot.field, () => mediaService.remove(invitation.ID, invitation[slot.field] ?? ''));
+  const replaceMusic = (file: File) =>
+    run('musicMediaID', async () => {
+      const previous = invitation.musicMediaID;
+      const tag = previous ? ((await mediaService.remove(invitation.ID, previous)).ETag ?? ETag) : ETag;
+      const uploaded = await uploadMedia(invitation.ID, file);
+      await invitationService.update(invitation.ID, { musicMediaID: uploaded.ID, musicSongID: null }, tag);
+    });
+  const chooseSong = (musicSongID: string | null) => run('musicMediaID', () => invitationService.update(invitation.ID, { musicSongID }, ETag));
+  const clear = (field: SlotField) => run(field, () => mediaService.remove(invitation.ID, invitation[field] ?? ''));
+  const removeMusic = async (kind: 'song' | 'file') => {
+    if (kind === 'song') await chooseSong(null);
+    else if (await confirm({ title: 'Xóa Nhạc Nền?', message: 'File Nhạc Sẽ Bị Gỡ Khỏi Thiệp Và Không Khôi Phục Được', confirmLabel: 'Xóa', color: 'red' })) await clear('musicMediaID');
+  };
   return (
     <Section title="Ảnh Chính & Nhạc">
       {error && (
@@ -1094,26 +1069,22 @@ function MediaSection({ invitation, ETag, onChanged, media, reloadMedia }: Omit<
               <Stack gap="sm">
                 <Text fw={600}>{slot.label}</Text>
                 {current ? (
-                  slot.audio ? (
-                    <audio controls src={current.URL} style={{ width: '100%' }} />
-                  ) : (
-                    <img src={current.URL} alt={slot.label} style={{ width: '100%', maxHeight: 220, objectFit: 'cover', borderRadius: 8 }} />
-                  )
+                  <img src={current.URL} alt={slot.label} style={{ width: '100%', maxHeight: 220, objectFit: 'cover', borderRadius: 8 }} />
                 ) : (
                   <Text fz="sm" c="dimmed">
-                    {slot.audio ? 'Chưa Có' : 'Chưa Có: Mẫu Sẽ Dùng Ảnh Trong Album'}
+                    Chưa Có: Mẫu Sẽ Dùng Ảnh Trong Album
                   </Text>
                 )}
                 <Group gap="xs">
                   <FileButton accept={slot.accept} onChange={(file) => file && void replace(slot, file)}>
                     {(props) => (
-                      <Button {...props} size="xs" variant="light" color="pink" loading={busy === slot.field} disabled={busy !== null && busy !== slot.field}>
+                      <Button {...props} size="sm" variant="light" loading={busy === slot.field} disabled={busy !== null && busy !== slot.field}>
                         {current ? 'Đổi' : 'Tải Lên'}
                       </Button>
                     )}
                   </FileButton>
                   {current && (
-                    <Button size="xs" variant="subtle" color="red" disabled={busy !== null} onClick={async () => (await confirm({ title: `Xóa ${slot.label}?`, message: 'File Này Sẽ Bị Gỡ Khỏi Thiệp & Không Khôi Phục Được', confirmLabel: 'Xóa', color: 'red' })) && void clear(slot)}>
+                    <Button size="sm" variant="subtle" color="red" disabled={busy !== null} onClick={async () => (await confirm({ title: `Xóa ${slot.label}?`, message: 'File Này Sẽ Bị Gỡ Khỏi Thiệp & Không Khôi Phục Được', confirmLabel: 'Xóa', color: 'red' })) && void clear(slot.field)}>
                       Xóa
                     </Button>
                   )}
@@ -1122,6 +1093,7 @@ function MediaSection({ invitation, ETag, onChanged, media, reloadMedia }: Omit<
             </Card>
           );
         })}
+        <MusicSlot field="media:musicMediaID" songID={invitation.musicSongID ?? null} fileURL={byID.get(invitation.musicMediaID ?? '')?.URL ?? null} busy={busy === 'musicMediaID'} disabled={busy !== null && busy !== 'musicMediaID'} onSong={(ID) => void chooseSong(ID)} onFile={(file) => void replaceMusic(file)} onRemove={(kind) => void removeMusic(kind)} />
       </SimpleGrid>
     </Section>
   );
@@ -1178,7 +1150,7 @@ function GallerySection({ invitation, onChanged, media, reloadMedia, children }:
           for (const file of files.slice(0, room)) await uploadMedia(invitation.ID, file);
         })}>
           {(props) => (
-            <Button {...props} variant="light" color="pink" radius="md" leftSection={<IconPlus size={16} />} loading={busy} disabled={busy || room === 0}>
+            <Button {...props} variant="light" leftSection={<IconPlus size={16} />} loading={busy} disabled={busy || room === 0}>
               Thêm Ảnh
             </Button>
           )}
@@ -1251,57 +1223,80 @@ function applyDraft(inv: PublicInvitationDTO, draft: Draft): PublicInvitationDTO
   const cleaned = Object.fromEntries(Object.entries(merged).filter((e): e is [string, string] => typeof e[1] === 'string' && !(switched && e[0].startsWith('T'))));
   return { ...inv, templateKey: templateKey ?? inv.templateKey, content: { ...inv.content, ...rest, texts: cleaned } };
 }
-function LivePreview({ invitationID, version, draft, onPick, active, missing }: { invitationID: string; version: number; draft: Draft; onPick: (target: string) => void; active: string | null; missing: number }) {
+type Failed = { key: string; value: string | null; message: string };
+type TypingState = { card: CardTyping; typed: Typed; target: string | null; last: string | null; lines: boolean; saving: boolean; failed: Failed | null; retry: () => void; drop: () => void; onFresh: () => void };
+function LivePreview({ invitationID, version, draft, onPick, active, missing, typing }: { invitationID: string; version: number; draft: Draft; onPick: (target: string) => void; active: string | null; missing: number; typing: TypingState }) {
   const { data, error } = useLoader(fetchPreview, invitationID, version);
   const [editing, setEditing] = useState(true);
   const { ref, width, height } = useElementSize();
-  const inv = useMemo(() => (data ? applyDraft(data, draft) : null), [data, draft]);
+  const { typed, onFresh, last, failed } = typing;
+  useEffect(() => {
+    if (data) onFresh();
+  }, [data, onFresh]);
+  const inv = useMemo(() => (data ? applyDraft(withTyped(data, typed), draft) : null), [data, draft, typed]);
   const scale = width ? Math.min(1, width / phoneWidth) : 1;
+  const status = typing.target ? (typing.lines ? 'Đang Gõ · Chạm Ra Ngoài Để Xong' : 'Đang Gõ · Enter Để Xong') : typing.saving ? 'Đang Lưu…' : last && !failed ? 'Đã Lưu' : 'Chạm Vào Chữ Để Gõ Thẳng';
   return (
-    <Card withBorder radius="md" padding="sm" style={{ position: 'sticky', top: 16 }}>
-      <Group justify="space-between" mb={6} gap="xs">
-        <Group gap={8}>
-          <Text fw={600}>Thiệp Của Bạn</Text>
-          <Badge color={missing ? 'pink' : 'gray'} variant="light">
-            {missing ? `Còn Thiếu ${missing} Mục` : 'Đủ Thông Tin Để Đăng'}
-          </Badge>
-        </Group>
+    <div className={styles.preview}>
+      <Group justify="space-between" gap="xs" wrap="nowrap">
+        <Heading title="Thiệp Của Bạn" />
+        <Button component="a" href={`${routes.invitationPreview}/${invitationID}`} target="_blank" rel="noopener noreferrer" variant="subtle" size="sm" rightSection={<IconArrowUpRight size={16} />}>
+          Xem Trước
+        </Button>
       </Group>
-      <Group justify="space-between" mb="xs" gap="xs">
-        <Switch size="xs" color="pink" label="Chạm Để Sửa" checked={editing} onChange={(e) => setEditing(e.currentTarget.checked)} />
-        {editing && (
-          <Group gap={12}>
-            <Text fz="xs" className={styles.legend} data-kind="edit">
-              Chạm Để Sửa
-            </Text>
-            <Text fz="xs" className={styles.legend} data-kind="missing">
-              Còn Thiếu
-            </Text>
-            <Text fz="xs" className={styles.legend} data-kind="empty">
-              Đang Để Trống
-            </Text>
-          </Group>
+      <Group justify="space-between" gap="xs">
+        <Switch label="Sửa Trên Thiệp" checked={editing} onChange={(e) => setEditing(e.currentTarget.checked)} />
+        {missing > 0 && (
+          <Badge color="pink" variant="light">
+            <Swap text={`Còn Thiếu ${missing} Mục`} />
+          </Badge>
         )}
       </Group>
-      <div ref={ref} style={{ height: 'min(84dvh, 900px)', overflow: 'hidden', display: 'flex', justifyContent: 'center' }}>
+      {editing && (
+        <div className={styles.status} role="status">
+          <span>{status}</span>
+          {last && (
+            <Button variant="subtle" size="sm" onClick={() => onPick(last)}>
+              Thêm Tùy Chọn
+            </Button>
+          )}
+        </div>
+      )}
+      {failed && (
+        <Alert color="red">
+          <Stack gap={8}>
+            {failed.message}
+            <Group gap={8}>
+              <Button size="sm" onClick={typing.retry}>
+                Lưu Lại
+              </Button>
+              <Button size="sm" variant="subtle" onClick={typing.drop}>
+                Bỏ Chữ Này
+              </Button>
+            </Group>
+          </Stack>
+        </Alert>
+      )}
+      <div ref={ref} className={styles.phone}>
         {error ? (
           <Alert color="red">{getErrorMessage(error)}</Alert>
         ) : inv ? (
-          <div style={{ width: phoneWidth, height: height / scale, transform: `scale(${scale})`, transformOrigin: 'top center', flex: 'none', border: '1px solid var(--cdLine)', borderRadius: 16, overflow: 'hidden' }}>
-            <InvitationRender inv={inv} watermark={inv.watermark} contained onPick={editing ? onPick : undefined} active={editing ? active : null} />
+          <div className={styles.soft} style={{ width: phoneWidth, height: height / scale, transform: `scale(${scale})`, transformOrigin: 'top center', flex: 'none', border: '1px solid var(--cdLine)', borderRadius: 16, overflow: 'hidden' }}>
+            <InvitationRender inv={inv} watermark={inv.watermark} contained onPick={editing ? onPick : undefined} active={editing ? active : null} typing={typing.card} />
           </div>
         ) : (
           <Skeleton h="100%" radius="md" />
         )}
       </div>
-    </Card>
+    </div>
   );
 }
 type Kind = 'couple' | 'celebrant' | 'card' | 'events' | 'media' | 'captions' | 'schedule' | 'dress' | 'texts';
 type Spot = { kind: Kind; target: string; nonce: number };
 type Required = { target: string; label: string; filled: boolean };
 function kindOf(target: string): Kind {
-  const head = target.split(':')[0];
+  const [head, part] = target.split(':');
+  if (head === 'all') return part as Kind;
   if (head === 'person') return 'couple';
   if (head === 'celebrant' || head === 'card' || head === 'media' || head === 'schedule' || head === 'dress') return head;
   if (head === 'event') return 'events';
@@ -1312,12 +1307,14 @@ function kindOf(target: string): Kind {
 const draftKeys: Record<Kind, (keyof Draft)[]> = { couple: ['couple'], celebrant: ['celebrant'], card: ['card'], events: [], media: ['photoCaptions'], captions: ['photoCaptions'], schedule: ['schedule'], dress: ['dressColors', 'texts'], texts: ['texts', 'showCountdown'] };
 const mediaSlots: Record<string, SlotField> = { Cover: 'coverMediaID', GroomPhoto: 'groomPhotoMediaID', BridePhoto: 'bridePhotoMediaID', Music: 'musicMediaID' };
 const mediaTitles: Record<string, string> = { Cover: 'Ảnh Bìa', GroomPhoto: 'Ảnh Chú Rể', BridePhoto: 'Ảnh Cô Dâu', Music: 'Nhạc Nền' };
-function extrasOf(product: Product): { target: string; label: string }[] {
-  const guests = product.audience === 'guests' ? [{ target: 'schedule', label: 'Lịch Trình' }, { target: 'dress:colors', label: 'Màu Trang Phục' }] : [];
-  return [{ target: 'media:Music', label: 'Nhạc Nền' }, { target: 'media', label: 'Album Ảnh' }, ...guests, ...(product.luckyMoney ? [] : [product.photoCaptions ? { target: 'caption', label: 'Chú Thích Ảnh' } : { target: 'countdown', label: 'Đếm Ngược' }])];
+const allTitles: Record<Kind, string> = { couple: 'Cô Dâu & Chú Rể', celebrant: 'Người Được Mừng', card: 'Người Gửi & Lời Nhắn', events: 'Ngày, Giờ & Địa Điểm', media: 'Ảnh & Nhạc', captions: 'Chú Thích Ảnh', schedule: 'Lịch Trình', dress: 'Trang Phục', texts: 'Lời Trên Thiệp' };
+function partsOf(product: Product): Kind[] {
+  const main: Kind = product.key === 'wedding' ? 'couple' : product.key === 'birthday' ? 'celebrant' : 'card';
+  return [main, ...(product.audience === 'guests' ? (['events'] as const) : []), 'media', 'texts', ...(product.audience === 'guests' ? (['schedule', 'dress'] as const) : []), ...(product.photoCaptions && !product.luckyMoney ? (['captions'] as const) : [])];
 }
 function titleOf(target: string, product: Product, events: EventDTO[]) {
   const [head, part] = target.split(':');
+  if (head === 'all') return allTitles[part as Kind];
   if (head === 'person') return part === 'groom' ? 'Chú Rể' : 'Cô Dâu';
   if (head === 'celebrant') return 'Người Được Mừng';
   if (head === 'card') return 'Người Gửi & Lời Nhắn';
@@ -1355,6 +1352,7 @@ function requiredOf(product: Product, invitation: InvitationDTO, events: EventDT
 }
 function soloKey(target: string) {
   const [head, part, name] = target.split(':');
+  if (head === 'all') return null;
   const key = head === 'event' ? `event:${name ?? 'date'}` : head === 'media' ? `media:${mediaSlots[part] ?? 'gallery'}` : target === 'dress' ? 'text:DressNote' : target;
   return /^[\w:-]+$/.test(key) ? key : null;
 }
@@ -1380,51 +1378,49 @@ function focusField(target: string) {
 }
 function InfoCard({ icon, color, title, children }: { icon: ReactNode; color: string; title: string; children: ReactNode }) {
   return (
-    <Card withBorder radius="md" padding="lg">
+    <Panel>
       <Group gap="sm" wrap="nowrap" align="flex-start">
         <ThemeIcon color={color} variant="light" radius="xl" size="lg">
           {icon}
         </ThemeIcon>
         <Stack gap={6} style={{ minWidth: 0 }}>
-          <Text fw={600}>{title}</Text>
+          <Heading title={title} />
           {children}
         </Stack>
       </Group>
-    </Card>
+    </Panel>
   );
 }
-function Checklist({ required, onPick }: { required: Required[]; onPick: (target: string) => void }) {
+function Checklist({ required, onPick, children }: { required: Required[]; onPick: (target: string) => void; children?: ReactNode }) {
   const missing = required.filter((item) => !item.filled);
   const filled = required.filter((item) => item.filled);
   const buttons = (items: Required[], variant: 'light' | 'outline') => (
     <Group gap={6} mt={4}>
-      {items.map((item) => (
-        <Button key={item.target} size="xs" variant={variant} color="red" radius="xl" onClick={() => onPick(item.target)}>
-          {item.label}
-        </Button>
-      ))}
+      <Chips>
+        {items.map((item) => (
+          <Chip key={item.target}>
+            <Button size="sm" variant={variant} color="orange" onClick={() => onPick(item.target)}>
+              {item.label}
+            </Button>
+          </Chip>
+        ))}
+      </Chips>
     </Group>
   );
   if (!missing.length) {
     return (
-      <InfoCard icon={<IconCheck size={20} />} color="green" title="Đã Đủ Thông Tin Để Đăng">
-        <Text fz="sm" c="dimmed">
-          Bạn Vẫn Có Thể Chạm Vào Thiệp Hoặc Bấm Vào Từng Mục Dưới Đây Để Sửa Lại
-        </Text>
-        {buttons(filled, 'outline')}
+      <InfoCard icon={<DrawnCheck />} color="green" title="Đã Đủ Thông Tin Để Đăng">
+        {children ?? buttons(filled, 'outline')}
       </InfoCard>
     );
   }
   return (
-    <InfoCard icon={<IconAlertTriangle size={20} />} color="red" title={`Còn Thiếu ${missing.length} Mục Trước Khi Đăng`}>
-      <Text fz="sm" c="dimmed">
-        Bấm Vào Từng Mục Dưới Đây Để Điền
-      </Text>
+    <InfoCard icon={<IconAlertTriangle size={20} />} color="orange" title={`Còn Thiếu ${missing.length} Mục Trước Khi Đăng`}>
       {buttons(missing, 'light')}
       {filled.length > 0 && (
         <>
           <Text fz="sm" c="dimmed" mt="xs">
-            Đã Điền, Bấm Để Sửa Lại
+            Đã Điền
           </Text>
           {buttons(filled, 'outline')}
         </>
@@ -1432,7 +1428,7 @@ function Checklist({ required, onPick }: { required: Required[]; onPick: (target
     </InfoCard>
   );
 }
-export default function InvitationEditPage({ params }: { params: Promise<{ ID: string }> }) {
+function InvitationEdit({ params }: { params: Promise<{ ID: string }> }) {
   const { ID } = use(params);
   const router = useRouter();
   const invitationCall = useLoader(fetchInvitation, ID);
@@ -1441,16 +1437,27 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const [draft, setDraft] = useState<Draft>({});
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [needCredits, setNeedCredits] = useState(false);
+  const [checkout, setCheckout] = useState<{ balance: number; cost: number; note: string } | null>(null);
   const creditsCall = useLoader(fetchCredits);
+  const costCall = useLoader(fetchCost, ID, version);
   const { value: prices, refresh: refreshPrices } = usePrices();
   const eventsCall = useLoader(fetchEventsAt, ID, version);
   const [spot, setSpot] = useState<Spot | null>(null);
   const [luckyReady, setLuckyReady] = useState<boolean | null>(null);
   const confirm = useConfirm();
+  const sheetTransition = useSheetTransition();
   const { refreshUser } = useAuth();
   const [pageDirty, markPage] = useDirtySet(ignoreDirty);
   const [drawerDirty, markDrawer] = useDirtySet(markPage);
+  const [typed, setTyped] = useState<Typed>({});
+  const [typing, setTyping] = useState<{ target: string | null; last: string | null; lines: boolean }>({ target: null, last: null, lines: false });
+  const [saving, setSaving] = useState(0);
+  const [failed, setFailed] = useState<Failed | null>(null);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const tag = useRef<string | null>(null);
+  const savedKeys = useRef(new Set<string>());
+  const cardType = useRef<Pick<CardTyping, 'start' | 'commit'> | null>(null);
+  const asked = useRef(false);
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => {
       if (pageDirty.current.size) e.preventDefault();
@@ -1465,9 +1472,33 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const meta = useDesignMeta(invitation?.templateKey ?? '');
   const reloadInvitation = invitationCall.reload;
   const onChanged = useCallback(async () => {
-    await reloadInvitation();
+    const fresh = await reloadInvitation();
+    if (fresh) tag.current = fresh.ETag;
     setVersion((v) => v + 1);
   }, [reloadInvitation]);
+  useEffect(() => {
+    tag.current = ETag;
+  }, [ETag]);
+  useEffect(() => markPage('typing', saving > 0 || !!failed), [markPage, saving, failed]);
+  const onFresh = useCallback(() => {
+    const keys = savedKeys.current;
+    if (!keys.size) return;
+    savedKeys.current = new Set();
+    setTyped((all) => Object.fromEntries(Object.entries(all).filter(([key]) => !keys.has(key))));
+  }, []);
+  const [card] = useState<CardTyping>(() => ({
+    start: (target, shown) => cardType.current?.start(target, shown) ?? null,
+    commit: (spot, value) => cardType.current?.commit(spot, value),
+    onTarget: (target, lines) => setTyping((now) => ({ target, last: target ?? now.last, lines })),
+  }));
+  const toggleRef = useRef<() => void>(() => undefined);
+  const readyToAsk = !!invitation && !!eventsCall.data && !!costCall.data && (invitation.product !== 'tetLucky' || luckyReady !== null);
+  useEffect(() => {
+    if (!readyToAsk || asked.current || !new URLSearchParams(window.location.search).has('publish')) return;
+    asked.current = true;
+    window.history.replaceState(window.history.state, '', window.location.pathname);
+    toggleRef.current();
+  }, [readyToAsk]);
   if (!invitation && invitationCall.error instanceof APIError && invitationCall.error.status === 404) return <NotFoundPage />;
   if (!invitation) {
     return (
@@ -1486,18 +1517,17 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const unlocked = invitation.unlockedAt !== null;
   const credits = creditsCall.data;
   const product = productByKey[invitation.product];
-  const cost = prices.costs[product.key];
+  const cost = costCall.data?.cost ?? prices.costs[product.key];
+  const secondOffer = costCall.data?.secondOffer ?? null;
   const lockText = product.key === 'wedding' ? 'Họ Tên & Tên Gọi Của Cô Dâu, Chú Rể' : product.key === 'birthday' ? 'Họ Tên & Tên Gọi Của Người Được Mừng Sinh Nhật' : 'Tên Người Gửi & Người Nhận';
   const act = async (fn: () => Promise<unknown>, after: () => unknown) => {
     setBusy(true);
     setActionError(null);
-    setNeedCredits(false);
     try {
       await fn();
       await after();
     } catch (err) {
-      setNeedCredits(err instanceof APIError && err.code === 'insufficientCredits');
-      if (err instanceof APIError && err.code === 'priceChanged') void refreshPrices();
+      if (err instanceof APIError && err.code === 'priceChanged') void Promise.all([refreshPrices(), costCall.reload()]);
       setActionError(saveErrorMessage(err));
     } finally {
       setBusy(false);
@@ -1509,6 +1539,50 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
   const events = eventsCall.data ?? [];
   const mainEvent = [...events].reverse().find((ev) => ev.eventType === 'reception') ?? events[events.length - 1];
   const dateSpot = eventsCall.data ? `event:${mainEvent?.ID ?? 'new'}:date` : null;
+  const inTurn = (work: () => Promise<unknown>): Promise<string | null> => {
+    const turn = queue.current.then(async () => {
+      try {
+        await work();
+        await onChanged();
+        return null;
+      } catch (err) {
+        return saveErrorMessage(err);
+      }
+    });
+    queue.current = turn;
+    return turn;
+  };
+  const saveContent = (content: ContentPatch) => inTurn(() => invitationService.update(invitation.ID, { content }, tag.current));
+  const saveTyped = async (key: string, value: string | null) => {
+    const [head, eventID, part] = key.split(':');
+    savedKeys.current.delete(key);
+    setTyped((all) => ({ ...all, [key]: value }));
+    setFailed(null);
+    setSaving((count) => count + 1);
+    const message = await inTurn(async () => {
+      if (head === 'event') await eventService.update(invitation.ID, eventID, { [part]: value }, tag.current);
+      else await invitationService.update(invitation.ID, { content: typedPatch(key, value) }, tag.current);
+      savedKeys.current.add(key);
+    });
+    setSaving((count) => count - 1);
+    if (message) setFailed({ key, value, message });
+  };
+  const dropTyped = () => {
+    if (!failed) return;
+    setTyped((all) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== failed.key)));
+    setFailed(null);
+  };
+  cardType.current = {
+    start: (target, shown) => (spot || !eventsCall.data ? null : spotOf(target, shown, invitation, events, typed)),
+    commit: ({ key }, text) => {
+      const value = typedValue(key, text);
+      const message = typedError(key, text);
+      if (message) {
+        setTyped((all) => ({ ...all, [key]: text }));
+        setFailed({ key, value: text, message });
+      } else if (value !== (key in typed ? typed[key] : storedValue(key, invitation, events))) void saveTyped(key, value);
+    },
+  };
   const dropDraft = (kind: Kind) =>
     setDraft((d) => {
       const next = { ...d };
@@ -1517,8 +1591,10 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
     });
   const leaveOK = async () => !drawerDirty.current.size || (await confirm(discardOptions));
   const openSpot = async (target: string) => {
-    if (target === 'luckyMoney') return document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target === 'luckyMoney' || target.startsWith('guestbook:')) return (document.getElementById(target) ?? document.getElementById('guestbook:wishes'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const kind = kindOf(target);
+    await queue.current;
+    setTyping({ target: null, last: null, lines: false });
     if (spot && (spot.kind !== kind || kind === 'events') && !(await leaveOK())) return;
     if (spot && spot.kind !== kind) dropDraft(spot.kind);
     setSpot((current) => ({ kind, target, nonce: (current?.nonce ?? 0) + 1 }));
@@ -1528,33 +1604,71 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
     if (spot) dropDraft(spot.kind);
     setSpot(null);
   };
+  const publishNow = (price: number) => void act(() => invitationService.publish(invitation.ID, unlocked ? null : price), () => Promise.all([onChanged(), creditsCall.reload(), refreshUser()]));
+  const onFunded = () => {
+    setCheckout(null);
+    publishNow(checkout?.cost ?? cost);
+  };
+  const createSecond = async () => {
+    setBusy(true);
+    setActionError(null);
+    try {
+      const { data } = await invitationService.create({ product: 'wedding', templateKey: invitation.templateKey, content: { couple: invitation.content.couple } });
+      router.push(`${routes.invitations}/${data.ID}`);
+    } catch (err) {
+      setActionError(saveErrorMessage(err));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      setBusy(false);
+    }
+  };
   const togglePublish = async () => {
     if (published) {
-      if (await confirm({ title: 'Gỡ Đăng Thiệp?', message: 'Khách Sẽ Không Mở Được Thiệp Cho Đến Khi Bạn Đăng Lại. Đăng Lại Không Tốn Thêm V', confirmLabel: 'Gỡ Đăng', color: 'red' })) void act(() => invitationService.unpublish(invitation.ID), onChanged);
+      if (await confirm({ title: 'Gỡ Đăng Thiệp?', message: 'Khách Sẽ Không Mở Được Thiệp. Đăng Lại Không Tốn Thêm Tiền', confirmLabel: 'Gỡ Đăng', color: 'red' })) void act(() => invitationService.unpublish(invitation.ID), onChanged);
       return;
     }
     if (missing?.length) {
-      await confirm({ title: 'Thiệp Còn Thiếu Thông Tin', message: `Còn ${missing.length} Chỗ Bắt Buộc Chưa Điền. Hãy Bấm Vào Từng Mục Trong Danh Sách Còn Thiếu Để Điền Rồi Đăng Lại Nhé`, confirmLabel: 'Đã Hiểu', notice: true });
+      if (await confirm({ title: `Còn Thiếu ${missing.length} Mục`, message: `Điền Nốt Là Đăng Được: ${missing.map((item) => item.label).join(', ')}`, confirmLabel: 'Điền Ngay' })) void openSpot(missing[0].target);
       return;
     }
-    if (!unlocked && !(await confirm({ title: `Đăng Thiệp Với ${cost} V?`, message: `Đăng Thiệp Này Sẽ Dùng ${cost} V, Chỉ Trừ Một Lần. Gỡ Đăng & Đăng Lại Sau Này Không Tốn Thêm\n\nSau Khi Đăng, ${lockText} Sẽ Được Khóa, Không Đổi Được Nữa. Hãy Kiểm Tra Kỹ Trước Khi Tiếp Tục\n\n${retentionNote}`, confirmLabel: `Đăng Thiệp · ${cost} V` }))) return;
-    void act(() => invitationService.publish(invitation.ID, unlocked ? null : cost), () => Promise.all([onChanged(), creditsCall.reload(), refreshUser()]));
+    let price = cost;
+    let note = '';
+    if (!unlocked) {
+      setBusy(true);
+      const [freshBalance, freshCost] = await Promise.all([creditsCall.reload(), costCall.reload()]);
+      const balance = freshBalance ?? credits;
+      price = freshCost?.cost ?? cost;
+      if (freshCost?.isSecond) note = `Thiệp Cưới Thứ Hai Giảm Từ ${creditText(freshCost.fullCost)}. `;
+      if (freshCost?.isReferral) note = `Mã Giới Thiệu Giảm Từ ${creditText(freshCost.fullCost)}. `;
+      setBusy(false);
+      if (balance !== null && balance < price) {
+        setActionError(null);
+        setCheckout({ balance, cost: price, note });
+        return;
+      }
+    }
+    if (!unlocked && !(await confirm({ title: `Đăng Thiệp Với ${creditText(price)}?`, message: `${note}Trừ Vào Số Dư, Chỉ Trả Một Lần\n\nSau Khi Đăng, ${lockText} Sẽ Được Khóa, Hãy Kiểm Tra Kỹ\n\n${retentionNoteOf(product)}`, confirmLabel: `Đăng Thiệp · ${creditText(price)}` }))) return;
+    publishNow(price);
   };
+  toggleRef.current = () => {
+    if (!published) void togglePublish();
+  };
+  const publishLabel = published ? 'Gỡ Đăng' : unlocked ? 'Đăng Lại' : `Đăng Thiệp · ${creditText(cost)}`;
   const media = mediaCall.data ?? [];
   const shared = { invitation, ETag, onChanged, report };
   const solo = spot ? soloKey(spot.target) : null;
   return (
     <DirtyContext value={markPage}>
-    <Container size="xl" py="xl">
+    <div className={styles.page}>
       <ActiveProduct product={product.key} />
       <Button component={Link} href={routes.invitations} variant="subtle" leftSection={<IconArrowLeft size={16} />} mb="md">
         Thiệp Của Tôi
       </Button>
-      <Group justify="space-between" align="flex-start" mb="lg">
+      <Group justify="space-between" align="flex-start" mb="lg" className={styles.enter}>
         <div>
           <Title order={2}>{invitation.title || 'Thiệp Chưa Đặt Tên'}</Title>
           <Group gap="xs" mt={4}>
-            <Badge color={published ? 'green' : 'gray'} variant="light">
+            <Badge key={published ? 'on' : 'off'} className={styles.pop} color={published ? 'green' : 'gray'} variant="light">
               {published ? 'Đã Đăng' : 'Chưa Đăng'}
             </Badge>
             <Text fz="sm" c="dimmed">
@@ -1562,127 +1676,134 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
             </Text>
           </Group>
         </div>
-        <Group gap="xs">
-          <Button component="a" href={`${routes.invitationPreview}/${invitation.ID}`} target="_blank" rel="noopener noreferrer" variant="light" color="pink" radius="md">
-            Xem Toàn Màn Hình
-          </Button>
-          <Button
-            variant={published ? 'outline' : 'filled'}
-            color={published ? 'gray' : 'pink'}
-            radius="md"
-            loading={busy}
-            onClick={() => void togglePublish()}
-          >
-            {published ? 'Gỡ Đăng' : unlocked ? 'Đăng Lại' : `Đăng Thiệp · ${cost} V`}
-          </Button>
-        </Group>
+        <Button variant={published ? 'outline' : 'filled'} color={published ? 'gray' : 'pink'} loading={busy} onClick={() => void togglePublish()}>
+          {publishLabel}
+        </Button>
       </Group>
       {invitation.expiresAt && (
         <Alert color="orange" variant="light" mb="md">
-          Thiệp Có Hiệu Lực Đến Hết Ngày {formatDay(invitation.expiresAt)}. Sau Thời Điểm Này, Thiệp Cùng Toàn Bộ Ảnh & Nhạc Sẽ Tự Động Bị Xóa & Không Khôi Phục Được
+          Thiệp Có Hiệu Lực Đến Hết Ngày {formatDay(invitation.expiresAt)}. Sau Ngày Này, Thiệp, Ảnh & Nhạc Sẽ Tự Động Bị Xóa. Muốn Giữ Vĩnh Viễn, Hãy <Link href={routes.contact}>Liên Hệ Chúng Tôi</Link>
         </Alert>
       )}
-      {!unlocked && (
-        <Text fz="sm" c="dimmed" mb="md">
-          {retentionNote}. Bản Xem Trước Có Watermark. Đăng Thiệp Dùng {cost} V Một Lần Để Gỡ Watermark & Chia Sẻ{credits !== null ? ` · Bạn Đang Có ${credits} V` : ''}.{' '}
-          {credits !== null && credits < cost && (
-            <Link href={buyPath(packFor(prices.packs, cost - credits).key)} style={{ color: 'var(--cdRose)' }}>
-              Mua V
-            </Link>
-          )}
-        </Text>
-      )}
-      {actionError && (
-        <Alert color="red" mb="md">
-          {actionError}
-          {needCredits && (
-            <Group gap="xs" mt="sm">
-              {prices.packs.filter((pack) => credits === null || pack.credits >= cost - credits).map((pack) => (
-                <Button key={pack.key} component={Link} href={buyPath(pack.key)} size="xs" color="pink" radius="xl" variant="light">
-                  Mua {pack.credits} V
-                </Button>
-              ))}
-            </Group>
-          )}
+      {invitation.isPermanent && (
+        <Alert color="green" variant="light" mb="md">
+          Thiệp Này Được Giữ Vĩnh Viễn, Không Tự Động Bị Xóa
         </Alert>
       )}
-      <Grid gap="xl">
-        <Grid.Col span={{ base: 12, md: 6 }}>
-          <LivePreview invitationID={invitation.ID} version={version} draft={draft} onPick={(target) => void openSpot(target)} active={spot?.target ?? null} missing={missing?.length ?? 0} />
-        </Grid.Col>
-        <Grid.Col span={{ base: 12, md: 6 }}>
-          <Stack gap="xl">
-            <InfoCard icon={<IconHandFinger size={20} />} color="pink" title="Chạm Thẳng Vào Thiệp Để Sửa">
-              <Text fz="sm" c="dimmed">
-                Mỗi Chỗ Có Viền Trên Thiệp Đều Sửa Được: Tên, Ngày Giờ, Địa Điểm, Lời Chúc & Ảnh, Kể Cả Những Mục Này. Nhạc Nền Là Nút Tròn Ở Góc Dưới Thiệp
-              </Text>
-              <Group gap={6} mt={4}>
-                {extrasOf(product).map((item) => (
-                  <Badge key={item.target} size="lg" variant="light" color="pink" radius="xl">
-                    {item.label}
-                  </Badge>
+      <Notice show={!!actionError} tone="red" mb="md">{actionError}</Notice>
+      <div className={styles.board}>
+        <div className={styles.enter} data-order="1">
+          <LivePreview
+            invitationID={invitation.ID}
+            version={version}
+            draft={draft}
+            onPick={(target) => void openSpot(target)}
+            active={spot?.target ?? null}
+            missing={missing?.length ?? 0}
+            typing={{ card, typed, ...typing, saving: saving > 0, failed, retry: () => failed && !typedError(failed.key, failed.value ?? '') && void saveTyped(failed.key, typedValue(failed.key, failed.value ?? '')), drop: dropTyped, onFresh }}
+          />
+        </div>
+        <div className={`${styles.side} ${styles.enter}`} data-order="2">
+          <div className={styles.stack}>
+            {required && !(published && !missing?.length) && (
+              <Phase name={missing?.length ? 'missing' : 'ready'}>
+                <Checklist required={required} onPick={(target) => void openSpot(target)}>
+                  {!published && (
+                    <Button loading={busy} onClick={() => void togglePublish()}>
+                      {publishLabel}
+                    </Button>
+                  )}
+                </Checklist>
+              </Phase>
+            )}
+            <Panel title="Sửa Theo Từng Phần">
+              <Group gap={8}>
+                {partsOf(product).map((kind) => (
+                  <Button key={kind} variant="light" onClick={() => void openSpot(`all:${kind}`)}>
+                    {allTitles[kind]}
+                  </Button>
                 ))}
               </Group>
-            </InfoCard>
-            {required && <Checklist required={required} onPick={(target) => void openSpot(target)} />}
-            {published && <SharePanel slug={invitation.slug} product={product} />}
-            {unlocked && <ViewsPanel invitationID={invitation.ID} single={product.audience === 'single' && !product.luckyMoney} />}
-            {product.luckyMoney && (
-              <>
-                <LuckyMoneySection invitationID={invitation.ID} slug={invitation.slug} published={published} onReady={setLuckyReady} markDirty={markPage} />
-                <Divider />
-              </>
+            </Panel>
+            {published && eventsCall.data && (
+              <Appear>
+                <Panel>
+                <SharePanel
+                  slug={invitation.slug}
+                  revision={invitation.revision}
+                  product={product}
+                  events={events}
+                  unlockedAt={invitation.unlockedAt}
+                  guests={product.audience === 'guests' && <InviteSection invitationID={invitation.ID} slug={invitation.slug} revision={invitation.revision} bySide={hasSideLinks(product, invitation.unlockedAt, events)} hasPhoto={media.some((m) => m.kind === 'image')} />}
+                />
+                </Panel>
+              </Appear>
             )}
-            <GeneralSection {...shared} product={product} />
+            {published && secondOffer !== null && <SecondCard price={secondOffer} fullPrice={costCall.data?.fullCost ?? prices.costs.wedding} busy={busy} onCreate={() => void createSecond()} />}
+            {unlocked && (
+              <Panel>
+                <ViewsPanel invitationID={invitation.ID} single={product.audience === 'single' && !product.luckyMoney} />
+              </Panel>
+            )}
+            <Panel>
+              <GeneralSection {...shared} product={product} />
+            </Panel>
+          </div>
+          <div className={styles.stack}>
+            {product.luckyMoney && (
+              <Panel>
+                <LuckyMoneySection invitationID={invitation.ID} slug={invitation.slug} published={published} onReady={setLuckyReady} markDirty={markPage} />
+              </Panel>
+            )}
+            {product.key === 'wedding' && <GuestbookSections invitation={invitation} save={saveContent} markDirty={markPage} />}
             {product.key !== 'wedding' && !product.luckyMoney && (
-              <>
-                <Divider />
+              <Panel>
                 <ThemeSection {...shared} />
-              </>
+              </Panel>
             )}
             {!!meta?.modules.length && (
-              <>
-                <Divider />
+              <Panel>
                 <ModulesSection key={invitation.templateKey} invitation={invitation} ETag={ETag} onChanged={onChanged} choices={meta.modules} />
-              </>
+              </Panel>
             )}
             {product.audience === 'single' && (
-              <>
-                <Divider />
+              <Panel>
                 <SecretSection invitation={invitation} ETag={ETag} onChanged={onChanged} lock={!!meta?.lock} />
-              </>
+              </Panel>
             )}
-            <Divider />
+            <Panel quiet>
             <Group justify="space-between">
               <Text fz="sm" c="dimmed">
                 Xóa Thiệp Sẽ Không Khôi Phục Được
               </Text>
-              <Button color="red" variant="subtle" loading={busy} onClick={async () => (await confirm({ title: 'Xóa Thiệp Này?', message: 'Thiệp Cùng Toàn Bộ Sự Kiện, Ảnh & Nhạc Sẽ Bị Xóa Vĩnh Viễn, Không Khôi Phục Được. V Đã Dùng Không Được Hoàn Lại', confirmLabel: 'Xóa Vĩnh Viễn', color: 'red' })) && void act(() => invitationService.remove(invitation.ID), () => router.replace(routes.invitations))}>
+              <Button color="red" variant="light" loading={busy} onClick={async () => (await confirm({ title: 'Xóa Thiệp Này?', message: 'Thiệp, Ảnh & Nhạc Sẽ Bị Xóa Vĩnh Viễn. Tiền Đã Dùng Không Được Hoàn Lại', confirmLabel: 'Xóa Vĩnh Viễn', color: 'red' })) && void act(() => invitationService.remove(invitation.ID), () => router.replace(routes.invitations))}>
                 Xóa Thiệp
               </Button>
             </Group>
-          </Stack>
-        </Grid.Col>
-      </Grid>
+            </Panel>
+          </div>
+        </div>
+      </div>
+      <Modal opened={checkout !== null} onClose={() => setCheckout(null)} title="Đăng Thiệp" size="lg" closeOnClickOutside={false} transitionProps={sheetTransition}>
+        {checkout && <Checkout cost={checkout.cost} balance={checkout.balance} note={checkout.note} lockText={`${lockText} Sẽ Được Khóa, Hãy Kiểm Tra Kỹ. ${retentionNoteOf(product)}`} onFunded={onFunded} />}
+      </Modal>
       <Modal
         opened={!!spot}
         onClose={() => void closeSpot()}
         title={spot ? titleOf(spot.target, product, eventsCall.data ?? []) : ''}
         size="lg"
-        radius="lg"
-        centered
         returnFocus={false}
-        overlayProps={{ backgroundOpacity: 0.3 }}
+        transitionProps={sheetTransition}
         scrollAreaComponent={ScrollArea.Autosize}
       >
         {spot && (
-          <div data-solo={solo ? '' : undefined}>
+          <div className={styles.sheet} data-solo={solo ? '' : undefined}>
             {solo && <style>{soloCSS(solo)}</style>}
             <DirtyContext value={markDrawer}>
               {spot.kind === 'couple' && <CoupleSection {...shared} />}
               {spot.kind === 'celebrant' && <CelebrantSection {...shared} />}
               {spot.kind === 'card' && <CardSection {...shared} product={product} />}
-              {spot.kind === 'events' && <EventsSection invitationID={invitation.ID} ETag={ETag} onChanged={onChanged} product={product} focus={spot.target.startsWith('event:') ? `${spot.target.split(':')[1]}#${spot.nonce}` : undefined} onExit={() => setSpot(null)} />}
+              {spot.kind === 'events' && <EventsSection invitationID={invitation.ID} ETag={ETag} onChanged={onChanged} product={product} focus={spot.target.startsWith('event:') ? `${spot.target.split(':')[1]}#${spot.nonce}` : undefined} onExit={spot.target.startsWith('event:') ? () => setSpot(null) : undefined} />}
               {spot.kind === 'media' && (
                 <Stack gap="xl">
                   <MediaSection invitation={invitation} ETag={ETag} onChanged={onChanged} media={media} reloadMedia={mediaCall.reload} />
@@ -1700,7 +1821,14 @@ export default function InvitationEditPage({ params }: { params: Promise<{ ID: s
           </div>
         )}
       </Modal>
-    </Container>
+    </div>
     </DirtyContext>
+  );
+}
+export default function InvitationEditPage(props: { params: Promise<{ ID: string }> }) {
+  return (
+    <MotionRoot>
+      <InvitationEdit {...props} />
+    </MotionRoot>
   );
 }

@@ -1,6 +1,6 @@
 .page { max-width: var(--cdWrap); margin: 0 auto; padding: 72px var(--cdGutter) 128px; }
 .head { max-width: 720px; margin-bottom: 56px; }
-.eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: var(--cdMuted); }
+.eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: var(--cdTrack); color: var(--cdMuted); }
 .rule { width: 44px; height: 1px; background: var(--cdRose); }
 .title { margin-top: 18px; font: italic 500 clamp(42px, 5.2vw, 68px)/1.02 var(--cdFontDisplay); color: var(--cdWine); text-wrap: balance; }
 .title em { font-style: italic; font-weight: 500; color: var(--cdRose); }
@@ -9,7 +9,7 @@
 .channels { list-style: none; margin: 0; padding: 0; }
 .channel { padding: 22px 0; border-top: 1px solid var(--cdLine); }
 .channel:last-child { border-bottom: 1px solid var(--cdLine); }
-.channelLabel { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--cdMuted); }
+.channelLabel { font-size: 13px; font-weight: 600; letter-spacing: var(--cdTrack); color: var(--cdMuted); }
 .channelValue { margin-top: 8px; font: 600 26px/1.2 var(--cdFontDisplay); }
 .channelNote { margin-top: 4px; font-size: 14px; color: var(--cdInkSoft); }
 .form { display: flex; flex-direction: column; gap: 20px; padding: 36px; border-radius: 28px; background: var(--cdSurface); border: 1px solid var(--cdLine); }
@@ -32,4 +32,8 @@
   .page { padding: 48px var(--cdGutter) 96px; }
   .head { margin-bottom: 36px; }
   .channelValue { font-size: 22px; }
+}
+@media (max-width: 760px) {
+  .title { font-size: 34px; line-height: 1.1; }
+  .lead { margin-top: 12px; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
 }

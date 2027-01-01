@@ -8,6 +8,7 @@
   --cdInkRGB: 58, 18, 32;
   --cdInkSoft: #5e2c3b;
   --cdMuted: #66303f;
+  --cdDanger: #b91c1c;
   --cdRose: #9c3459;
   --cdRoseRGB: 156, 52, 89;
   --cdWine: #5b1730;
@@ -17,11 +18,12 @@
   --cdHeroFallback: #8a2846;
   --cdFontDisplay: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --cdFontBody: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --cdWrap: 1240px;
+  --cdWrap: clamp(1240px, 88vw, 2200px);
   --cdGutter: 24px;
+  --cdTrack: 0.18em;
   --cdEase: cubic-bezier(0.2, 0.7, 0.2, 1);
   --cdSurfaceRGB: 248, 226, 230;
-  --cdSurface: rgba(var(--cdSurfaceRGB), 0.72);
+  --cdSurface: rgba(var(--cdSurfaceRGB), 0.94);
   --cdSurfaceSolid: #f6dde1;
   --cdTintRGB: 255, 247, 249;
   --cdBackdrop: url("/media/backgroundWedding.webp") right top / cover no-repeat;
@@ -206,9 +208,39 @@
 .mantine-Paper-root {
   background: var(--cdSurface);
 }
-.mantine-Input-input,
+.mantine-Input-input {
+  background: rgba(var(--cdTintRGB), 0.94);
+  border-color: rgba(var(--cdInkRGB), 0.24);
+}
 .mantine-PasswordInput-innerInput {
-  background: var(--cdSurface);
+  background: none;
+}
+.mantine-InputWrapper-label {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.mantine-InputWrapper-description {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.mantine-Modal-header.mantine-Modal-header {
+  min-height: 0;
+  padding-bottom: 0;
+  background: var(--cdSurfaceSolid);
+}
+.mantine-Modal-title {
+  font: 600 26px/1.2 var(--cdFontDisplay);
+  font-variant-numeric: lining-nums;
+  color: var(--cdInk);
+}
+.mantine-Modal-body.mantine-Modal-body {
+  padding-top: 12px;
+  line-height: 1.5;
+}
+.mantine-Modal-close {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
 }
 .mantine-Menu-dropdown,
 .mantine-Popover-dropdown,
@@ -235,7 +267,11 @@ body::before {
   pointer-events: none;
   background: linear-gradient(rgba(var(--cdBlushRGB), 0.6), rgba(var(--cdBlushRGB), 0.6)), var(--cdBackdrop);
 }
+@media (max-width: 1240px) {
+  html[data-menu-open] { overflow: hidden; }
+}
 @media (max-width: 760px) {
+  :root { --cdTrack: 0.04em; }
   body::before {
     background-position: 22% top;
   }
@@ -319,14 +355,14 @@ p {
   --mantine-color-red-7: color-mix(in srgb, var(--cdRose) 50%, var(--cdWine));
   --mantine-color-red-8: var(--cdWine);
   --mantine-color-red-9: color-mix(in srgb, var(--cdWine) 80%, #000);
-  --mantine-color-red-filled: var(--cdWine);
-  --mantine-color-red-filled-hover: color-mix(in srgb, var(--cdWine) 86%, #000);
-  --mantine-color-red-light: rgba(var(--cdRoseRGB), 0.12);
-  --mantine-color-red-light-hover: rgba(var(--cdRoseRGB), 0.2);
-  --mantine-color-red-light-color: var(--cdWine);
-  --mantine-color-red-outline: var(--cdWine);
-  --mantine-color-red-outline-hover: rgba(var(--cdRoseRGB), 0.12);
-  --mantine-color-red-text: var(--cdWine);
+  --mantine-color-red-filled: var(--cdDanger);
+  --mantine-color-red-filled-hover: color-mix(in srgb, var(--cdDanger) 86%, #000);
+  --mantine-color-red-light: color-mix(in srgb, var(--cdDanger) 10%, transparent);
+  --mantine-color-red-light-hover: color-mix(in srgb, var(--cdDanger) 16%, transparent);
+  --mantine-color-red-light-color: var(--cdDanger);
+  --mantine-color-red-outline: var(--cdDanger);
+  --mantine-color-red-outline-hover: color-mix(in srgb, var(--cdDanger) 10%, transparent);
+  --mantine-color-red-text: var(--cdDanger);
   --mantine-color-orange-0: color-mix(in srgb, var(--cdRose) 6%, #fff);
   --mantine-color-orange-1: color-mix(in srgb, var(--cdRose) 12%, #fff);
   --mantine-color-orange-2: color-mix(in srgb, var(--cdRose) 22%, #fff);
@@ -446,6 +482,12 @@ button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"]
 }
 button:disabled, [data-disabled], [aria-disabled="true"] {
   cursor: not-allowed;
+}
+.mantine-Button-root[data-size="md"] {
+  min-height: 44px;
+}
+@media (pointer: coarse) {
+  .mantine-Button-root { min-height: 44px; }
 }
 .mantine-Button-root.mantine-Button-root {
   border-radius: 999px;

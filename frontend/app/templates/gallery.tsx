@@ -1,9 +1,13 @@
 'use client';
-import { type MouseEvent, type ReactElement, useCallback, useEffect, useRef, useState } from 'react';
-import { type TemplateInfo, categoryLabels, demoPath, previewPath } from './catalog';
-import type { ProductKey } from '@/app/_lib/products';
+import { type MouseEvent, type ReactElement, type ReactNode, type SyntheticEvent, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { details, flight, lift, move, onceInView, rise, sheetIn, sketch } from '@/app/_lib/motion';
+import { type TemplateInfo, categoryLabels, demoPath, labelsOf, looksIn, previewPath } from './catalog';
+import { MotionRoot, RevealFallback } from '@/app/_components/Motion';
+import { type ProductKey, productByKey } from '@/app/_lib/products';
+import { writeParams } from './Filter';
 import UI from '@/app/_components/shared.module.css';
 import { TemplateView } from './kit/TemplateView';
+import { m, useReducedMotion } from 'motion/react';
 import styles from './page.module.css';
 import Link from 'next/link';
 import QRCode from 'qrcode';
@@ -20,13 +24,13 @@ const iconProps = {
   'aria-hidden': true,
 } as const;
 const icons: Record<FeatureIcon, ReactElement> = {
-  pin: (<svg {...iconProps}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>),
-  QR: (<svg {...iconProps}><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h2v2M20 14v6h-6v-2M17 17h1" /></svg>),
-  photo: (<svg {...iconProps}><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-8 8" /></svg>),
-  music: (<svg {...iconProps}><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>),
-  lock: (<svg {...iconProps}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>),
-  letter: (<svg {...iconProps}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>),
-  clock: (<svg {...iconProps}><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>),
+  pin: (<svg {...iconProps}><m.path variants={sketch} d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><m.circle variants={sketch} cx="12" cy="9.5" r="2.5" /></svg>),
+  QR: (<svg {...iconProps}><m.rect variants={sketch} x="4" y="4" width="6" height="6" rx="1" /><m.rect variants={sketch} x="14" y="4" width="6" height="6" rx="1" /><m.rect variants={sketch} x="4" y="14" width="6" height="6" rx="1" /><m.path variants={sketch} d="M14 14h2v2M20 14v6h-6v-2M17 17h1" /></svg>),
+  photo: (<svg {...iconProps}><m.rect variants={sketch} x="3" y="5" width="18" height="14" rx="2" /><m.circle variants={sketch} cx="9" cy="10" r="1.8" /><m.path variants={sketch} d="M21 16l-5-5-8 8" /></svg>),
+  music: (<svg {...iconProps}><m.path variants={sketch} d="M9 18V5l11-2v13" /><m.circle variants={sketch} cx="6" cy="18" r="3" /><m.circle variants={sketch} cx="17" cy="16" r="3" /></svg>),
+  lock: (<svg {...iconProps}><m.rect variants={sketch} x="5" y="11" width="14" height="9" rx="2" /><m.path variants={sketch} d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>),
+  letter: (<svg {...iconProps}><m.rect variants={sketch} x="3" y="5" width="18" height="14" rx="2" /><m.path variants={sketch} d="M3 7l9 6 9-6" /></svg>),
+  clock: (<svg {...iconProps}><m.circle variants={sketch} cx="12" cy="12" r="8" /><m.path variants={sketch} d="M12 8v4l3 2" /></svg>),
 };
 type Feature = { icon: FeatureIcon; title: string };
 const weddingFeatures: Feature[] = [
@@ -48,6 +52,33 @@ const cardFeatures: Feature[] = [
   { icon: 'music', title: 'Nhạc Nền' },
 ];
 const featuresOf = (product: ProductKey) => (product === 'wedding' ? weddingFeatures : product === 'birthday' ? birthdayFeatures : cardFeatures);
+const waiting = new Set<() => void>();
+let resting = true;
+function mountNext() {
+  const [next] = waiting;
+  if (!next) {
+    resting = true;
+    return;
+  }
+  resting = false;
+  waiting.delete(next);
+  next();
+  const later = () => window.setTimeout(mountNext, 40);
+  if ('requestIdleCallback' in window) window.requestIdleCallback(later, { timeout: 500 });
+  else later();
+}
+function queueMount(run: () => void) {
+  waiting.add(run);
+  if (resting) mountNext();
+  return () => {
+    waiting.delete(run);
+  };
+}
+function hideScrollbar(win: Window) {
+  const style = win.document.createElement('style');
+  style.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';
+  win.document.head.append(style);
+}
 function LiveThumb({ entry }: { entry: TemplateInfo }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -56,10 +87,19 @@ function LiveThumb({ entry }: { entry: TemplateInfo }) {
     const element = ref.current;
     if (!element) return;
     const sizer = new ResizeObserver(([item]) => setScale(item.contentRect.width / liveWidth));
-    const seen = new IntersectionObserver(([item]) => setNear(item.isIntersecting), { rootMargin: '480px 0px' });
+    let cancel = () => {};
+    const seen = new IntersectionObserver(
+      ([item]) => {
+        cancel();
+        if (item.isIntersecting) cancel = queueMount(() => setNear(true));
+        else setNear(false);
+      },
+      { rootMargin: '480px 0px' },
+    );
     sizer.observe(element);
     seen.observe(element);
     return () => {
+      cancel();
       sizer.disconnect();
       seen.disconnect();
     };
@@ -68,7 +108,7 @@ function LiveThumb({ entry }: { entry: TemplateInfo }) {
     <div ref={ref} className={styles.live} inert>
       {near && scale > 0 && (
         <div className={styles.liveFrame} style={{ transform: `scale(${scale})` }}>
-          <TemplateView templateKey={entry.key} data={null} title={entry.name} />
+          <TemplateView templateKey={entry.key} data={null} title={entry.name} onReady={hideScrollbar} />
         </div>
       )}
     </div>
@@ -81,26 +121,56 @@ export function Heart({ className }: { className?: string }) {
     </svg>
   );
 }
+const hasPoster = (entry: TemplateInfo) => entry.product === 'wedding' || entry.key === 'TetSkyLantern' || entry.key === 'TetSpringFair';
 export function Thumb({ entry }: { entry: TemplateInfo }) {
-  return <div className={styles.thumb}>{entry.product === 'wedding' ? <img src={previewPath(entry.key)} alt={entry.name} loading="lazy" /> : <LiveThumb entry={entry} />}</div>;
+  return <div className={styles.thumb}>{hasPoster(entry) ? <img src={previewPath(entry.key)} alt={entry.name} loading="lazy" /> : <LiveThumb entry={entry} />}</div>;
 }
 const liveWidth = 390;
 const scrollSpeed = 0.06;
-function setTemplateParam(key: string | null) {
-  const pageURL = new URL(window.location.href);
-  if (key) pageURL.searchParams.set('template', key);
-  else pageURL.searchParams.delete('template');
-  window.history.replaceState(window.history.state, '', pageURL);
+type Origin = { left: number; top: number; width: number };
+type Path = { x: number; y: number; scale: number };
+type Exit = { path: Path | null };
+const melt = { duration: 0.14, delay: 0.24 };
+const atRest: Path = { x: 0, y: 0, scale: 1 };
+function foldInto(origin: Origin, place: Origin): Path {
+  return { x: origin.left - place.left, y: origin.top - place.top, scale: origin.width / place.width };
 }
-function Preview({ entry }: { entry: TemplateInfo }) {
+function spotOf(card: Element | null): Origin | null {
+  const thumb = card?.querySelector(`.${styles.thumb}`);
+  if (!thumb || thumb.querySelector('img')?.complete === false) return null;
+  const { left, top, width, bottom } = thumb.getBoundingClientRect();
+  return width > 0 && bottom > 0 && top < window.innerHeight ? { left, top, width } : null;
+}
+function Preview({ entry, origin, back, onLanded }: { entry: TemplateInfo; origin: Origin | null; back: Path | null; onLanded: () => void }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [path, setPath] = useState<Path | null>(null);
+  const [ready, setReady] = useState(!origin);
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!origin || !box) return;
+    const place = box.getBoundingClientRect();
+    if (!place.width) {
+      setReady(true);
+      onLanded();
+      return;
+    }
+    setPath(foldInto(origin, place));
+    const landed = window.setTimeout(() => {
+      setReady(true);
+      onLanded();
+    }, 620);
+    return () => window.clearTimeout(landed);
+  }, [origin, onLanded]);
   const [win, setWin] = useState<Window | null>(null);
   const loaded = !!win;
+  const returning = !!back;
+  const view = useMemo(() => <TemplateView templateKey={entry.key} data={null} title={`Xem Trước ${entry.name}`} onReady={setWin} />, [entry]);
+  useEffect(() => {
+    if (win) hideScrollbar(win);
+  }, [win]);
   useEffect(() => {
     const doc = win?.document;
-    if (!win || !doc) return;
-    const style = doc.createElement('style');
-    style.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';
-    doc.head.append(style);
+    if (!win || !doc || returning) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
     let raf = 0;
@@ -138,73 +208,84 @@ function Preview({ entry }: { entry: TemplateInfo }) {
       cancelAnimationFrame(raf);
       events.forEach((type) => doc.removeEventListener(type, hold));
     };
-  }, [win]);
+  }, [win, returning]);
   return (
-    <div className={styles.preview}>
-      {entry.product === 'wedding' && <img className={styles.previewPoster} src={previewPath(entry.key)} alt="" aria-hidden="true" data-hidden={loaded} />}
-      <TemplateView templateKey={entry.key} data={null} title={`Xem Trước ${entry.name}`} onReady={setWin} />
-    </div>
+    <m.div key={path ? 'flying' : 'still'} ref={boxRef} className={styles.preview} initial={path ?? false} animate={back ? { ...back, opacity: 0 } : atRest} transition={back ? { ...move.land, opacity: melt } : flight}>
+      {hasPoster(entry) ? (
+        <img className={styles.previewPoster} src={previewPath(entry.key)} alt="" aria-hidden="true" data-hidden={loaded && !back} />
+      ) : (
+        <span className={styles.previewWait} aria-hidden="true" data-hidden={loaded}>
+          <Heart />
+        </span>
+      )}
+      {ready && view}
+    </m.div>
   );
 }
 function QRBlock({ templateKey }: { templateKey: string }) {
   const [QR, setQR] = useState('');
   useEffect(() => {
     let alive = true;
-    QRCode.toDataURL(new URL(demoPath(templateKey), window.location.origin).href, { margin: 1, width: 232, color: { dark: '#3a1220', light: '#ffffff' } })
-      .then((dataURL) => {
-        if (alive) setQR(dataURL);
-      })
-      .catch(() => {});
+    const afterFlight = window.setTimeout(() => {
+      QRCode.toDataURL(new URL(demoPath(templateKey), window.location.origin).href, { margin: 1, width: 232, color: { dark: '#3a1220', light: '#ffffff' } })
+        .then((dataURL) => {
+          if (alive) setQR(dataURL);
+        })
+        .catch(() => {});
+    }, 700);
     return () => {
       alive = false;
+      window.clearTimeout(afterFlight);
     };
   }, [templateKey]);
   return (
     <div className={styles.QRRow}>
-      {QR ? <img src={QR} alt="Mã QR Xem Thiệp Trên Điện Thoại" width={104} height={104} /> : <span className={styles.QRSlot} aria-hidden="true" />}
+      {QR ? <img className={styles.QRIn} src={QR} alt="Mã QR Xem Thiệp Trên Điện Thoại" width={104} height={104} /> : <span className={styles.QRSlot} aria-hidden="true" />}
       <p>Quét Mã Để Xem Thiệp Ngay Trên Điện Thoại Của Bạn.</p>
     </div>
   );
 }
-function DialogBody({ entry, onClose }: { entry: TemplateInfo; onClose: () => void }) {
+function DialogBody({ entry, origin, exit, onClose }: { entry: TemplateInfo; origin: Origin | null; exit: Exit | null; onClose: () => void }) {
+  const [flying, setFlying] = useState(!!origin);
+  const onLanded = useCallback(() => setFlying(false), []);
+  const back = exit?.path ?? null;
   return (
-    <div className={styles.sheet}>
-      <button type="button" className={styles.close} onClick={onClose} aria-label="Đóng">
+    <m.div className={`${styles.sheet} ${flying || back ? styles.sheetFlying : ''}`} data-back={back ? '' : undefined} initial={false} animate={exit && !back ? { opacity: 0, y: 14, scale: 0.98 } : { opacity: 1, y: 0, scale: 1 }} transition={move.leave}>
+      <m.div className={styles.sheetBack} aria-hidden="true" variants={sheetIn} initial="hidden" animate={back ? 'hidden' : 'shown'} />
+      <m.button type="button" className={styles.close} onClick={onClose} aria-label="Đóng" whileTap={{ scale: 0.9 }}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
-      </button>
-      <Preview key={entry.key} entry={entry} />
-      <div className={styles.info}>
-        {categoryLabels[entry.category] && (
-          <p className={styles.eyebrow}>
-            <span className={styles.rule} aria-hidden="true" />
-            {categoryLabels[entry.category]}
-          </p>
-        )}
-        <h2 id="templateDialogTitle" className={styles.dialogTitle}>{entry.name}</h2>
-        {entry.description && <p className={styles.desc}>{entry.description}</p>}
-        {entry.tags.length > 0 && (
-          <ul className={styles.tags}>
-            {entry.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-        )}
-        <h3 className={styles.featTitle}>Trên Tấm Thiệp Của Bạn</h3>
-        <ul className={styles.features}>
+      </m.button>
+      <Preview key={entry.key} entry={entry} origin={origin} back={back} onLanded={onLanded} />
+      <m.div className={styles.info} variants={details} initial="hidden" animate="shown">
+        <m.p className={styles.eyebrow} variants={rise}>
+          <span className={styles.rule} aria-hidden="true" />
+          {productByKey[entry.product].name}
+        </m.p>
+        <m.h2 id="templateDialogTitle" className={styles.dialogTitle} variants={rise}>{entry.name}</m.h2>
+        {entry.description && <m.p className={styles.desc} variants={rise}>{entry.description}</m.p>}
+        <m.ul className={styles.tags} variants={rise}>
+          {labelsOf(entry).map((label) => (
+            <li key={label}>{label}</li>
+          ))}
+        </m.ul>
+        <m.h3 className={styles.featTitle} variants={rise}>Trên Tấm Thiệp Của Bạn</m.h3>
+        <m.ul className={styles.features} variants={details}>
           {featuresOf(entry.product).map((f) => (
-            <li key={f.title}>
+            <m.li key={f.title} variants={rise}>
               {icons[f.icon]}
               <span>{f.title}</span>
-            </li>
+            </m.li>
           ))}
-        </ul>
-        <QRBlock templateKey={entry.key} />
+        </m.ul>
+        <m.div variants={rise}>
+          <QRBlock templateKey={entry.key} />
+        </m.div>
         <div className={styles.actions}>
           <Link href={`/createInvitation?template=${entry.key}`} className={`${UI.btn} ${UI.primary} ${styles.action}`}>
             Tạo Thiệp Với Mẫu Này
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg className={UI.arrow} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </Link>
@@ -212,52 +293,128 @@ function DialogBody({ entry, onClose }: { entry: TemplateInfo; onClose: () => vo
             Xem Toàn Màn Hình
           </a>
         </div>
-      </div>
-    </div>
+      </m.div>
+    </m.div>
   );
 }
-export function TemplatePicker({ entries, selected, onSelect }: { entries: TemplateInfo[]; selected: string | null; onSelect: (key: string) => void }) {
+type Spot = { x: number; y: number; width: number; height: number };
+export function ChipRow({ label, active, children }: { label: string; active: string; children: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  const spotRef = useRef<Spot | null>(null);
+  const [marker, setMarker] = useState<{ from: Spot; at: Spot } | null>(null);
+  const findSpot = useCallback((): Spot | null => {
+    const chip = ref.current?.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]');
+    if (!chip) return null;
+    return { x: chip.offsetLeft, y: chip.offsetTop + chip.offsetHeight - 2, width: chip.offsetWidth, height: 2 };
+  }, []);
+  useLayoutEffect(() => {
+    const row = ref.current;
+    const last = spotRef.current;
+    const at = findSpot();
+    spotRef.current = at;
+    if (!row || !at) return;
+    row.scrollTo({ left: at.x - (row.clientWidth - at.width) / 2, behavior: last ? 'smooth' : 'auto' });
+    if (last && (last.x !== at.x || last.y !== at.y)) setMarker((now) => ({ from: now?.from ?? last, at }));
+  }, [active, findSpot]);
+  useEffect(() => {
+    const reset = () => {
+      setMarker(null);
+      spotRef.current = findSpot();
+    };
+    window.addEventListener('resize', reset);
+    return () => window.removeEventListener('resize', reset);
+  }, [findSpot]);
+  return (
+    <MotionRoot>
+      <nav ref={ref} className={`${styles.tabs} ${marker ? styles.gliding : ''}`} aria-label={label}>
+        {marker && <m.span className={styles.marker} aria-hidden="true" initial={marker.from} animate={marker.at} transition={move.glide} />}
+        {children}
+      </nav>
+    </MotionRoot>
+  );
+}
+const noTypes: string[] = [];
+function looksShown(entry: TemplateInfo, types: string[]) {
+  const rank = (look: string) => (types.includes(look) ? 0 : look === entry.category ? 1 : 2);
+  return looksIn(entry).sort((a, b) => rank(a) - rank(b)).slice(0, 2).map((look) => categoryLabels[look]);
+}
+function CardBody({ entry, action, types, on = false }: { entry: TemplateInfo; action: string; types: string[]; on?: boolean }) {
+  const [motif, ...rest] = entry.name.replace(/^Thiệp Cưới (?=\S)/, '').split(/ [-–] /);
+  const extra = rest.join(' ');
+  const detail = extra.length > 14 ? extra : [extra, ...looksShown(entry, types)].filter(Boolean).join(' · ');
+  return (
+    <>
+      <Thumb entry={entry} />
+      {(entry.hot || entry.featured) && <span className={styles.hot}>{entry.hot ? 'Hot' : 'Nổi Bật'}</span>}
+      <span className={styles.meta}>
+        <span className={styles.name}>{motif}</span>
+        {detail && <span className={styles.cat}>{detail}</span>}
+        <span className={styles.go} aria-hidden="true">
+          {action}
+          <svg className={on ? undefined : styles.goArrow} width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            {on ? <m.path d="M5 12.5l4.5 4.5L19 7.5" variants={sketch} initial="hidden" animate="shown" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
+          </svg>
+        </span>
+      </span>
+    </>
+  );
+}
+const PickCard = memo(function PickCard({ entry, on, types, onSelect }: { entry: TemplateInfo; on: boolean; types: string[]; onSelect: (key: string) => void }) {
+  return (
+    <button type="button" id={`pick${entry.key}`} className={`${styles.card} ${styles.pick} ${on ? styles.cardOn : ''}`} aria-pressed={on} title={entry.name} onClick={() => onSelect(entry.key)}>
+      <CardBody entry={entry} action={on ? 'Đã Chọn' : 'Chọn Mẫu'} types={types} on={on} />
+    </button>
+  );
+});
+export function TemplatePicker({ entries, selected, types = noTypes, onSelect }: { entries: TemplateInfo[]; selected: string | null; types?: string[]; onSelect: (key: string) => void }) {
   return (
     <ul className={styles.grid}>
-      {entries.map((e) => {
-        const [motif, ...rest] = e.name.split(' - ');
-        const detail = [rest.join(' - '), categoryLabels[e.category]].filter(Boolean).join(' · ');
-        const on = selected === e.key;
-        return (
-          <li key={e.key}>
-            <button type="button" id={`pick${e.key}`} className={`${styles.card} ${styles.pick} ${on ? styles.cardOn : ''}`} aria-pressed={on} title={e.name} onClick={() => onSelect(e.key)}>
-              <Thumb entry={e} />
-              <span className={styles.meta}>
-                <span className={styles.metaText}>
-                  {(e.hot || e.featured) && <span className={styles.hot}>{e.hot ? 'Hot' : 'Nổi Bật'}</span>}
-                  <span className={styles.name}>{motif}</span>
-                  {detail && (
-                    <span className={styles.cat}>
-                      <Heart className={styles.catHeart} />
-                      <span className={styles.catText}>{detail}</span>
-                    </span>
-                  )}
-                </span>
-                <span className={styles.go} aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    {on ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
-                  </svg>
-                </span>
-              </span>
-            </button>
-          </li>
-        );
-      })}
+      {entries.map((e, i) => (
+        <GridItem key={e.key} index={i}>
+          <PickCard entry={e} on={selected === e.key} types={types} onSelect={onSelect} />
+        </GridItem>
+      ))}
     </ul>
   );
 }
-export function TemplateGallery({ entries, initial }: { entries: TemplateInfo[]; initial: TemplateInfo | null }) {
+const eagerCards = 8;
+function GridItem({ index, children }: { index: number; children: ReactNode }) {
+  const [eager] = useState(index < eagerCards);
+  if (eager) return <li className={styles.enter} style={{ animationDelay: `${Math.min(index, eagerCards) * 45}ms` }}>{children}</li>;
+  return (
+    <m.li data-reveal variants={lift} initial="hidden" whileInView="shown" viewport={onceInView}>
+      {children}
+    </m.li>
+  );
+}
+type OpenEntry = (event: MouseEvent<HTMLAnchorElement>, entry: TemplateInfo) => void;
+const Grid = memo(function Grid({ entries, types, onOpen }: { entries: TemplateInfo[]; types: string[]; onOpen: OpenEntry }) {
+  return (
+    <ul className={styles.grid}>
+      {entries.map((e, i) => (
+        <GridItem key={e.key} index={i}>
+          <a className={styles.card} href={demoPath(e.key)} onClick={(event) => onOpen(event, e)} aria-haspopup="dialog" title={e.name}>
+            <CardBody entry={e} action="Xem Mẫu" types={types} />
+          </a>
+        </GridItem>
+      ))}
+    </ul>
+  );
+});
+type GalleryProps = { entries: TemplateInfo[]; initial: TemplateInfo | null; types?: string[] };
+function Stage({ entries, initial, types = noTypes }: GalleryProps) {
   const [current, setCurrent] = useState<TemplateInfo | null>(initial);
+  const [origin, setOrigin] = useState<Origin | null>(null);
+  const [exit, setExit] = useState<Exit | null>(null);
+  const cardRef = useRef<Element | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const leaveRef = useRef(0);
+  const reduced = useReducedMotion();
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (current && !dialog.open) dialog.showModal();
+    else if (current) dialog.querySelector('button')?.focus();
     if (!current && dialog.open) dialog.close();
   }, [current]);
   useEffect(() => {
@@ -269,59 +426,66 @@ export function TemplateGallery({ entries, initial }: { entries: TemplateInfo[];
       root.style.overflow = previous;
     };
   }, [current]);
+  useEffect(() => () => window.clearTimeout(leaveRef.current), []);
+  const leave = useCallback(() => {
+    if (leaveRef.current) return;
+    const spot = reduced ? null : spotOf(cardRef.current);
+    const box = dialogRef.current?.querySelector<HTMLElement>(`.${styles.preview}`);
+    const sheet = box?.parentElement;
+    let path: Path | null = null;
+    if (spot && box && sheet && !sheet.scrollTop) {
+      const frame = sheet.getBoundingClientRect();
+      path = foldInto(spot, { left: frame.left + box.offsetLeft, top: frame.top + box.offsetTop, width: box.offsetWidth });
+    }
+    setExit({ path });
+    leaveRef.current = window.setTimeout(() => dialogRef.current?.close(), path ? 400 : 170);
+  }, [reduced]);
+  const onCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
+    event.preventDefault();
+    leave();
+  };
   const onClosed = useCallback(() => {
+    window.clearTimeout(leaveRef.current);
+    leaveRef.current = 0;
+    setExit(null);
+    cardRef.current = null;
+    setOrigin(null);
     setCurrent(null);
-    setTemplateParam(null);
+    writeParams({ template: '' });
   }, []);
-  const openEntry = (event: MouseEvent<HTMLAnchorElement>, entry: TemplateInfo) => {
+  const openEntry = useCallback<OpenEntry>((event, entry) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    cardRef.current = event.currentTarget;
+    setOrigin(reduced ? null : spotOf(event.currentTarget));
+    dialogRef.current?.showModal();
     setCurrent(entry);
-    setTemplateParam(entry.key);
-  };
+    writeParams({ template: entry.key });
+  }, [reduced]);
   return (
     <>
-      <ul className={styles.grid}>
-        {entries.map((e) => {
-          const [motif, ...rest] = e.name.split(' - ');
-          const detail = [rest.join(' - '), categoryLabels[e.category]].filter(Boolean).join(' · ');
-          return (
-            <li key={e.key}>
-              <a className={styles.card} href={demoPath(e.key)} onClick={(event) => openEntry(event, e)} aria-haspopup="dialog" title={e.name}>
-                <Thumb entry={e} />
-                <span className={styles.meta}>
-                  <span className={styles.metaText}>
-                    {(e.hot || e.featured) && <span className={styles.hot}>{e.hot ? 'Hot' : 'Nổi Bật'}</span>}
-                    <span className={styles.name}>{motif}</span>
-                    {detail && (
-                      <span className={styles.cat}>
-                        <Heart className={styles.catHeart} />
-                        <span className={styles.catText}>{detail}</span>
-                      </span>
-                    )}
-                  </span>
-                  <span className={styles.go} aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <Grid entries={entries} types={types} onOpen={openEntry} />
       <dialog
         ref={dialogRef}
         className={styles.dialog}
         aria-labelledby="templateDialogTitle"
+        data-leaving={exit ? (exit.path ? 'flight' : 'fade') : undefined}
+        onCancel={onCancel}
         onClose={onClosed}
         onClick={(event) => {
-          if (event.target === event.currentTarget) dialogRef.current?.close();
+          if (event.target === event.currentTarget) leave();
         }}
       >
-        {current && <DialogBody entry={current} onClose={() => dialogRef.current?.close()} />}
+        {current && <DialogBody entry={current} origin={origin} exit={exit} onClose={leave} />}
       </dialog>
     </>
+  );
+}
+export function TemplateGallery(props: GalleryProps) {
+  return (
+    <MotionRoot>
+      <RevealFallback />
+      <Stage {...props} />
+    </MotionRoot>
   );
 }

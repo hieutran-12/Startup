@@ -1,7 +1,8 @@
 'use client';
-import { type CardData, type CardMeta, calendarLink, daysSince, formatDay, mapLink, paragraphs, shortDay, startOf, timeLeft } from './kit';
+import { type CardData, type CardMeta, calendarLink, daysSince, formatDay, paragraphs, place, shortDay, startOf, timeLeft } from './kit';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Event, type MarkState, mark } from '../kit/Fill';
+import { LocationMap } from '../kit/LocationMap';
 type Hero = 'arch' | 'frame' | 'polaroid' | 'envelope' | 'badge' | 'split' | 'stamp' | 'ticket' | 'oval' | 'offset' | 'scallop' | 'diamond' | 'ring' | 'tape' | 'hexagon' | 'blob' | 'film' | 'heart' | 'stack' | 'gate';
 type Art = { hero: ReactNode; divider: ReactNode; closing: ReactNode; fall?: ReactNode; corner?: ReactNode; placeholder?: ReactNode };
 export type DesignProps = { data: CardData | null };
@@ -44,7 +45,6 @@ function Countdown({ target, now }: { target: number; now: number }) {
   );
 }
 function EventCard({ event, title, edit, required }: { event: Event; title: string; edit: boolean; required: boolean }) {
-  const map = mapLink(event);
   const calendar = calendarLink(event, title);
   const target = (part: string) => `event:${event.ID || 'new'}:${part}`;
   const field = (part: string, value: string, placeholder: string, state: MarkState) => (edit ? mark(target(part), value || placeholder, value ? undefined : state) : value);
@@ -56,18 +56,12 @@ function EventCard({ event, title, edit, required }: { event: Event; title: stri
       {(event.time || edit) && <p className="eventTime">{field('time', event.time, 'Chọn Giờ', need)}</p>}
       {(event.venue || edit) && <p className="venue">{field('venue', event.venue, 'Tên Địa Điểm', 'empty')}</p>}
       {(event.address || edit) && <p className="address">{field('address', event.address, 'Địa Chỉ', need)}</p>}
-      {(map || calendar) && (
+      <LocationMap address={place(event)} mapsURL={event.mapsURL} />
+      {calendar && (
         <div className="actions">
-          {map && (
-            <a className="action" href={map} target="_blank" rel="noopener noreferrer">
-              Chỉ Đường
-            </a>
-          )}
-          {calendar && (
-            <a className="action ghost" href={calendar} target="_blank" rel="noopener noreferrer">
-              Lưu Vào Lịch
-            </a>
-          )}
+          <a className="action ghost" href={calendar} target="_blank" rel="noopener noreferrer">
+            Lưu Vào Lịch
+          </a>
         </div>
       )}
     </article>

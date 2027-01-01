@@ -1,6 +1,7 @@
 'use client';
 import { IconCalendarHeart, IconClock, IconMapPinFilled, IconPlayerPauseFilled, IconPlayerPlayFilled, IconSparkles2 } from '@tabler/icons-react';
-import { type CardData, type CardMeta, calendarLink, mapLink, startOf, timeLeft } from '../kit';
+import { type CardData, type CardMeta, calendarLink, place, startOf, timeLeft } from '../kit';
+import { LocationMap, mapSource } from '../../kit/LocationMap';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { useStill, useTimers, useWords } from '../journey/hooks';
 import type { Event, MarkState } from '../../kit/Fill';
@@ -165,7 +166,8 @@ export function Invite({ data, meta }: { data: CardData | null; meta: CardMeta }
     ref.current?.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
   };
   const gallery = d.cover ? [d.cover, ...d.photos] : d.photos;
-  const map = mapLink(main);
+  const where = place(main);
+  const hasMap = !!mapSource(where, main.mapsURL);
   const calendar = calendarLink(main, `Sinh Nhật ${name}`);
   return (
     <main className="dr" ref={ref} data-board={edit || undefined}>
@@ -294,19 +296,16 @@ export function Invite({ data, meta }: { data: CardData | null; meta: CardMeta }
               <IconMapPinFilled aria-hidden="true" /> {event(main, 'venue', main.venue || main.address, 'Tên Địa Điểm', 'empty')}
             </h2>
             <p className="dr-address">{event(main, 'address', main.address, 'Địa Chỉ', 'missing')}</p>
-            <p className="dr-actions">
-              {map && (
-                <a href={map} target="_blank" rel="noopener noreferrer">
-                  {t('T7')}
-                </a>
-              )}
-              {calendar && (
+            {hasMap && <h3>{say('T7')}</h3>}
+            <LocationMap address={where} mapsURL={main.mapsURL} />
+            {calendar && (
+              <p className="dr-actions">
                 <a href={calendar} target="_blank" rel="noopener noreferrer">
                   <IconCalendarHeart aria-hidden="true" /> Lưu vào lịch
                 </a>
-              )}
-            </p>
-            {edit && <p className="dr-italic">{say('T7')}</p>}
+              </p>
+            )}
+            {edit && !hasMap && <p className="dr-italic">{say('T7')}</p>}
             {(d.countdown || edit) && !Number.isNaN(target) && (
               <div data-edit={edit ? 'countdown' : undefined} data-empty={edit && !d.countdown ? '' : undefined}>
                 <Countdown target={target} />
@@ -320,13 +319,7 @@ export function Invite({ data, meta }: { data: CardData | null; meta: CardMeta }
                 </p>
                 <p>{event(e, 'venue', e.venue, 'Tên Địa Điểm', 'empty')}</p>
                 <p>{event(e, 'address', e.address, 'Địa Chỉ', 'missing')}</p>
-                {mapLink(e) && (
-                  <p className="dr-actions">
-                    <a href={mapLink(e)} target="_blank" rel="noopener noreferrer">
-                      {t('T7')}
-                    </a>
-                  </p>
-                )}
+                <LocationMap address={place(e)} mapsURL={e.mapsURL} />
               </div>
             ))}
             <div className="dr-rules dr-house" data-reveal>

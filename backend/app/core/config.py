@@ -29,6 +29,7 @@ class Settings(BaseSettings):
   sepayBank: str
   sepayAccountNumber: str
   sepayAccountName: str
+  sepayAPIToken: str = ""
   AWSRegion: str
   dynamoTable: str
   s3Bucket: str

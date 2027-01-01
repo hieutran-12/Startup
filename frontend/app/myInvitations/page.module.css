@@ -1,0 +1,2 @@
+.page { max-width: var(--cdWrap); margin: 0 auto; padding: 40px var(--cdGutter) 72px; }
+.cards.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }

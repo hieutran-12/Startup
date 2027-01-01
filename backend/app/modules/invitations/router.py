@@ -1,4 +1,4 @@
-from app.modules.invitations.schemas import InvitationCreate, InvitationResponse, InvitationUpdate, PublicInvitationResponse, RecipientSide, SecretAnswer, SecretUpdate, ViewsResponse
+from app.modules.invitations.schemas import CostResponse, InvitationCreate, InvitationResponse, InvitationUpdate, PublicInvitationResponse, RecipientSide, SecretAnswer, SecretUpdate, ViewsResponse, GuestCreate, GuestListCreate, GuestResponse
 from app.core.rateLimit import countView, countVisit, limitCreateUser, limitSecretAnswer
 from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
 from app.modules.invitations.models import Invitation
@@ -13,6 +13,7 @@ router = APIRouter(prefix="/invitations", tags=["invitations"])
 publicRouter = APIRouter(prefix="/public", tags=["public"])
 StorageDep = Annotated[Storage, Depends(getStorage)]
 Side = Annotated[Choice(RecipientSide) | None, Query()]
+GuestCode = Annotated[str | None, Query(alias="to", max_length=20)]
 def respond(response: Response, invitation: Invitation) -> InvitationResponse:
   response.headers["ETag"] = ETag(invitation.revision)
   return service.toResponse(invitation)
@@ -31,6 +32,10 @@ def updateInvitation(invitationID: uuid.UUID, data: InvitationUpdate, user: Curr
 @router.post("/{invitationID}/publish", response_model=InvitationResponse)
 def publishInvitation(invitationID: uuid.UUID, user: CurrentUser, response: Response, cost: Annotated[int | None, Query(ge=1)] = None) -> InvitationResponse:
   return respond(response, service.publish(user, str(invitationID), cost))
+@router.get("/{invitationID}/cost", response_model=CostResponse)
+def invitationCost(invitationID: uuid.UUID, user: CurrentUser, response: Response) -> CostResponse:
+  response.headers["Cache-Control"] = "no-store"
+  return service.getCost(user, str(invitationID))
 @router.post("/{invitationID}/unpublish", response_model=InvitationResponse)
 def unpublishInvitation(invitationID: uuid.UUID, user: CurrentUser, response: Response) -> InvitationResponse:
   return respond(response, service.unpublish(user, str(invitationID)))
@@ -47,14 +52,29 @@ def deleteInvitation(invitationID: uuid.UUID, user: CurrentUser, storage: Storag
 def invitationViews(invitationID: uuid.UUID, user: CurrentUser, response: Response) -> ViewsResponse:
   response.headers["Cache-Control"] = "no-store"
   return service.getViews(user, str(invitationID))
+@router.get("/{invitationID}/guests", response_model=list[GuestResponse])
+def listGuests(invitationID: uuid.UUID, user: CurrentUser) -> list[GuestResponse]:
+  return service.listGuests(user, str(invitationID))
+@router.post("/{invitationID}/guests", response_model=list[GuestResponse], status_code=status.HTTP_201_CREATED)
+def addGuest(invitationID: uuid.UUID, data: GuestCreate, user: CurrentUser) -> list[GuestResponse]:
+  return service.addGuest(user, str(invitationID), data)
+@router.post("/{invitationID}/guests/list", response_model=list[GuestResponse], status_code=status.HTTP_201_CREATED)
+def addGuests(invitationID: uuid.UUID, data: GuestListCreate, user: CurrentUser) -> list[GuestResponse]:
+  return service.addGuests(user, str(invitationID), data)
+@router.delete("/{invitationID}/guests/{code}", response_model=list[GuestResponse])
+def removeGuest(invitationID: uuid.UUID, code: Annotated[str, Path(max_length=20)], user: CurrentUser) -> list[GuestResponse]:
+  return service.removeGuest(user, str(invitationID), code)
 @router.get("/{invitationID}/preview", response_model=PublicInvitationResponse)
 def previewInvitation(invitationID: uuid.UUID, user: CurrentUser, storage: StorageDep, response: Response, side: Side = None) -> PublicInvitationResponse:
   response.headers["Cache-Control"] = "no-store"
   return service.getPreview(user, str(invitationID), side, storage)
 @publicRouter.get("/invitations/{slug}", response_model=PublicInvitationResponse)
-def publicInvitation(slug: Annotated[str, Path(max_length=60)], response: Response, storage: StorageDep, side: Side = None) -> PublicInvitationResponse:
+def publicInvitation(slug: Annotated[str, Path(max_length=60)], response: Response, storage: StorageDep, side: Side = None, guest: GuestCode = None) -> PublicInvitationResponse:
   response.headers["Cache-Control"] = "no-store"
-  return service.getPublic(slug, side, storage)
+  return service.getPublic(slug, side, storage, guest)
+@publicRouter.get("/invitations/{slug}/share.jpg", response_class=Response)
+def shareImage(slug: Annotated[str, Path(max_length=60)], storage: StorageDep, side: Side = None, guest: GuestCode = None) -> Response:
+  return Response(service.getShareImage(slug, side, guest, storage), media_type="image/jpeg", headers={"Cache-Control": "public, max-age=3600"})
 @publicRouter.post("/invitations/{slug}/open", response_model=PublicInvitationResponse)
 def openInvitation(slug: Annotated[str, Path(max_length=60)], data: SecretAnswer, request: Request, response: Response, storage: StorageDep) -> PublicInvitationResponse:
   limitSecretAnswer(request, slug)

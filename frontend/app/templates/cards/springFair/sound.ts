@@ -1,0 +1,10 @@
+import { tone } from '../luckyGoat/sound';
+export { buzz, ringCoin, ringPrize } from '../luckyGoat/sound';
+type Note = [frequency: number, at: number, peak: number, length: number];
+const pentatonic = [587, 659, 784, 880, 988, 1175, 1319];
+const run = (notes: number[], step: number, peak: number, length: number) => notes.map((note, i) => [note, i * step, peak, length] as Note);
+export const rattleSound = (win: Window, power: number) => tone(win, Array.from({ length: 3 }, (_, i) => [1500 + Math.random() * 1500, i * 0.022, 0.012 + power * 0.016, 0.045] as Note));
+export const stickSound = (win: Window) => tone(win, [[2100, 0, 0.05, 0.06], [1600, 0.05, 0.04, 0.09], ...run([784, 988, 1319, 1568], 0.07, 0.035, 0.6).map(([f, at, p, l]) => [f, at + 0.12, p, l] as Note)]);
+export const paperSound = (win: Window) => tone(win, Array.from({ length: 9 }, (_, i) => [2600 + Math.random() * 1800, i * 0.035, 0.007, 0.05] as Note));
+export const drumSound = (win: Window) => tone(win, [[118, 0, 0.17, 0.26], [82, 0.01, 0.15, 0.34], [118, 0.24, 0.13, 0.2], [118, 0.36, 0.15, 0.24]]);
+export const fairTune = (win: Window) => tone(win, run([0, 2, 4, 5, 4, 2, 4].map((i) => pentatonic[i]), 0.12, 0.028, 0.5));

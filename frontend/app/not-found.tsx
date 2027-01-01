@@ -1,8 +1,9 @@
-import { NotFoundPage, PublicLayout } from '@/app/_components/shared';
+import { LazyPublicLayout } from '@/app/_components/LazyLayout';
+import { NotFoundPage } from '@/app/_components/shared';
 export default function NotFound() {
   return (
-    <PublicLayout>
+    <LazyPublicLayout>
       <NotFoundPage />
-    </PublicLayout>
+    </LazyPublicLayout>
   );
 }

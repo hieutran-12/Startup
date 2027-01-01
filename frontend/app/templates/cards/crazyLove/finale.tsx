@@ -91,7 +91,7 @@ export function HeartLock({ w, still, next }: ScreenProps) {
           <button type="submit" className="jn-button cl-button" disabled={busy || open || (!answer.trim() && !w.edit)} data-busy="">
             {busy ? 'Đang Thử...' : w.say('T43')}
           </button>
-          {lock?.trial && <p className="cl-note">Bản Xem Thử: Nhập Gì Cũng Mở Được.</p>}
+          {lock?.trial && <p className="cl-note">Bản Xem Thử: Nhập Gì Cũng Mở Được</p>}
           <EditList w={w} name="T44" />
         </form>
       )}

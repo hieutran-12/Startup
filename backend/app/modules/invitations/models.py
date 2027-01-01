@@ -1,10 +1,12 @@
 from app.core.db import Record, invitationKey, UTCNow
+from app.modules.products.registry import productOf
+from app.core.stats import localZone
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import UTC, date, datetime, time
 from typing import Any
 import calendar
-retentionMonths = 6
 expiryIndex = "expiry"
+maxEventDelayMonths = 24
 def addMonths(moment: datetime, months: int) -> datetime:
   index = moment.month - 1 + months
   year, month = moment.year + index // 12, index % 12 + 1
@@ -26,9 +28,11 @@ class Invitation(Record):
   groomPhotoMediaID: str | None = None
   bridePhotoMediaID: str | None = None
   musicMediaID: str | None = None
+  musicSongID: str | None = None
   eventDate: date | None = None
   secretQuestion: str | None = None
   secretAnswerHash: str | None = None
+  isPermanent: bool = False
   createdAt: datetime = field(default_factory=UTCNow)
   updatedAt: datetime = field(default_factory=UTCNow)
   def dbKeys(self) -> dict[str, Any]:
@@ -41,7 +45,13 @@ class Invitation(Record):
     return self.unlockedAt is not None
   @property
   def expiresAt(self) -> datetime | None:
-    return addMonths(self.unlockedAt, retentionMonths) if self.unlockedAt else None
+    if self.unlockedAt is None or self.isPermanent:
+      return None
+    product = productOf(self.product)
+    start = self.unlockedAt
+    if product.retentionFromEvent and self.eventDate:
+      start = max(start, min(datetime.combine(self.eventDate, time(), localZone), addMonths(start, maxEventDelayMonths)))
+    return addMonths(start, product.retentionMonths).astimezone(UTC)
   @property
   def isExpired(self) -> bool:
     return self.expiresAt is not None and self.expiresAt <= UTCNow()

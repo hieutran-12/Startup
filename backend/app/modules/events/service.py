@@ -41,11 +41,11 @@ def columnValues(data: EventFields) -> dict[str, Any]:
 def commitWrite(invitation: Invitation, events: list[Event], operation: dict[str, Any]) -> None:
   events = sortEvents(events)
   invitationService.checkStillPublishable(invitation, events)
-  expected = invitation.revision
+  expected, expiresAt = invitation.revision, invitation.expiresAt
   invitation.eventDate = invitationService.earliestDate(events)
   invitation.revision += 1
   try:
-    dynamo.transact([invitationService.saveOp(invitation, expected), operation])
+    dynamo.transact([invitationService.saveOp(invitation, expected), operation, *invitationService.shiftExpiryOps(invitation, expiresAt)])
   except ConditionFailed as exc:
     raise revisionConflict() from exc
 def create(owner: User, invitationID: str, data: EventFields, ifMatch: str) -> tuple[Invitation, Event]:

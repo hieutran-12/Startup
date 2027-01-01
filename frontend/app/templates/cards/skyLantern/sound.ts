@@ -1,0 +1,10 @@
+import { tone } from '../luckyGoat/sound';
+export { buzz, ringCoin, ringPrize } from '../luckyGoat/sound';
+type Note = [frequency: number, at: number, peak: number, length: number];
+const run = (notes: number[], step: number, peak: number, length: number) => notes.map((note, i) => [note, i * step, peak, length] as Note);
+export const lampSound = (win: Window) => tone(win, run([392, 440, 523, 587, 659, 784, 880], 0.19, 0.03, 1.1));
+export const tagSound = (win: Window) => tone(win, [[988, 0, 0.035, 0.12], [1319, 0.06, 0.028, 0.4]]);
+export const emberSound = (win: Window, glow: number) => tone(win, [[1700 + Math.random() * 1600, 0, 0.006 + glow * 0.008, 0.035], [2300 + Math.random() * 1500, 0.04, 0.005 + glow * 0.006, 0.03]]);
+export const glowSound = (win: Window) => tone(win, run([523, 659, 784, 1047], 0.1, 0.032, 0.9));
+export const riseSound = (win: Window) => tone(win, run([294, 330, 392, 440, 494, 587, 659, 784, 880, 988, 1175], 0.24, 0.026, 1.5));
+export const catchSound = (win: Window, step: number) => tone(win, run([659, 784, 988].map((note) => note * 2 ** (step / 12)), 0.07, 0.034, 0.7));

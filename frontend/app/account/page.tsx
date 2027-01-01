@@ -1,10 +1,11 @@
 'use client';
-import { type UserDTO, PasswordRules, authService, getErrorMessage, isPasswordValid, normalizeUsername, useAuth, useCallAPI, usernameError } from '@/app/_components/shared';
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import { type UserDTO, PasswordRules, authService, getErrorMessage, isPasswordValid, normalizeUsername, routes, useAuth, useCallAPI, usernameError } from '@/app/_components/shared';
+import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { Button, PasswordInput, Skeleton, TextInput } from '@mantine/core';
 import { formatDay } from '@/app/invitation/API';
-import { CreditsSection } from './Credits';
+import { creditText } from './packs';
 import styles from './page.module.css';
+import Link from 'next/link';
 const fetchMe = (signal: AbortSignal): Promise<UserDTO> => authService.me(signal).then((r) => r.data);
 function Row({ label, value }: { label: string; value: ReactNode }) {
   return (
@@ -36,7 +37,7 @@ function UsernameForm({ profile, onSaved }: { profile: UserDTO; onSaved: (DTO: U
       <TextInput label="Tên Đăng Nhập" autoComplete="username" autoCapitalize="none" maxLength={30} value={username} error={error} onChange={(e) => { setUsername(e.currentTarget.value); setDone(false); }} />
       {getErrorMessage(save.error) && <p className={styles.error}>{getErrorMessage(save.error)}</p>}
       {done && <p className={styles.ok}>Đã Đổi Tên Đăng Nhập</p>}
-      <Button type="submit" color="pink" radius="xl" loading={save.loading} disabled={!changed || !!error || !username.trim()} className={styles.action}>
+      <Button type="submit" loading={save.loading} disabled={!changed || !!error || !username.trim()} className={styles.action}>
         Lưu Tên Đăng Nhập
       </Button>
     </form>
@@ -72,7 +73,7 @@ function PasswordForm({ profile, onSaved }: { profile: UserDTO; onSaved: () => v
       <PasswordInput label="Nhập Lại Mật Khẩu Mới" autoComplete="new-password" maxLength={128} value={confirm} error={mismatch ? 'Mật Khẩu Nhập Lại Chưa Khớp' : undefined} onChange={(e) => setConfirm(e.currentTarget.value)} />
       {getErrorMessage(save.error) && <p className={styles.error}>{getErrorMessage(save.error)}</p>}
       {done && <p className={styles.ok}>Đã Lưu Mật Khẩu</p>}
-      <Button type="submit" color="pink" radius="xl" loading={save.loading} disabled={!canSubmit} className={styles.action}>
+      <Button type="submit" loading={save.loading} disabled={!canSubmit} className={styles.action}>
         {profile.hasPassword ? 'Đổi Mật Khẩu' : 'Đặt Mật Khẩu'}
       </Button>
     </form>
@@ -82,13 +83,16 @@ export default function AccountPage() {
   const { setProfile } = useAuth();
   const profile = useCallAPI(fetchMe);
   const [DTO, setDTO] = useState<UserDTO | null>(null);
+  const { run } = profile;
+  const loadProfile = useCallback(async () => {
+    const d = await run();
+    if (!d) return;
+    setDTO(d);
+    setProfile(d);
+  }, [run, setProfile]);
   useEffect(() => {
-    void profile.run().then((d) => {
-      if (!d) return;
-      setDTO(d);
-      setProfile(d);
-    });
-  }, [profile.run, setProfile]);
+    void loadProfile();
+  }, [loadProfile]);
   const onUsername = (next: UserDTO) => {
     setDTO(next);
     setProfile(next);
@@ -99,13 +103,13 @@ export default function AccountPage() {
       {profile.loading && !DTO && <Skeleton height={180} radius="xl" />}
       {getErrorMessage(profile.error) && <p className={styles.error}>{getErrorMessage(profile.error)}</p>}
       {DTO && (
-        <>
+        <div className={styles.columns}>
           <section className={styles.card}>
             <Row label="Tên Đăng Nhập" value={DTO.username} />
             <Row label="Email" value={DTO.email} />
             <Row label="Ngày Tham Gia" value={formatDay(DTO.createdAt)} />
+            <Row label="Số Dư" value={<Link href={routes.wallet} className={styles.link}>{creditText(DTO.credits)} · Mở Ví</Link>} />
           </section>
-          <CreditsSection profile={DTO} />
           <section className={styles.card}>
             <UsernameForm profile={DTO} onSaved={onUsername} />
           </section>
@@ -119,7 +123,7 @@ export default function AccountPage() {
               <PasswordForm profile={DTO} onSaved={() => setDTO({ ...DTO, hasPassword: true })} />
             )}
           </section>
-        </>
+        </div>
       )}
     </div>
   );

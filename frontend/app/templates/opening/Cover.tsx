@@ -11,6 +11,7 @@ export type CoverProps = {
   phase: Phase;
   groom: string;
   bride: string;
+  guestName?: string;
   date: string;
   ambient: Ambient[];
   burst: Burst[];
@@ -31,7 +32,7 @@ function CardImage({ img, still }: { img: CoverImage; still?: boolean }) {
 }
 const firstFamily = (s: string) => (s.split(',')[0] ?? '').trim().replace(/^["']|["']$/g, '');
 const quirk = (fam: string): CSSProperties => (firstFamily(fam) === 'Handjet' ? { textRendering: 'geometricPrecision', WebkitTextStroke: '0.5px currentColor' } : {});
-export function Cover({ config, phase, groom, bride, date, ambient, burst, still, autoFocus = true, onOpen }: CoverProps) {
+export function Cover({ config, phase, groom, bride, guestName, date, ambient, burst, still, autoFocus = true, onOpen }: CoverProps) {
   const t = config.theme;
   const f = config.fonts;
   const seal = config.seal;
@@ -74,7 +75,7 @@ export function Cover({ config, phase, groom, bride, date, ambient, burst, still
       data-cdo={phase}
       role="dialog"
       aria-modal="true"
-      aria-label="Thiệp mời"
+      aria-label="Thiệp Mời"
     >
       {t.glass && <div className="cdo-glass" style={{ backdropFilter: t.glass.blur, WebkitBackdropFilter: t.glass.blur, background: t.glass.tint }} />}
       {ambient.length > 0 && (
@@ -210,6 +211,7 @@ export function Cover({ config, phase, groom, bride, date, ambient, burst, still
                 <p className="cdo-greet" style={{ color: t.textSecondary, fontFamily: f.accent }}>
                   <span dir="auto">{greeting}</span>
                 </p>
+                {guestName && <p className="cdo-guest" dir="auto" style={{ color: t.textPrimary, fontFamily: f.accent }}>{guestName}</p>}
               </div>
               <a
                 ref={btn}

@@ -1,14 +1,16 @@
 'use client';
-import { IconApps, IconCake, IconCoin, IconChristmasTree, IconConfetti, IconFlower, IconGift, IconHeart, IconLogout, IconPlant2, IconRings, IconSchool, IconShieldLock, IconSparkles, IconUser } from '@tabler/icons-react';
-import { type Product, type ProductKey, createPath, isProductKey, productByKey, productFromPath, productStorageKey, products, templatesPath, weddingPaths } from '@/app/_lib/products';
+import { IconCake, IconChristmasTree, IconConfetti, IconFlower, IconGift, IconHeart, IconPlant2, IconRings, IconSchool, IconSparkles } from '@tabler/icons-react';
+import { type ProductKey, isProductKey, productByKey, productFromPath, productStorageKey, products, weddingPaths } from '@/app/_lib/products';
 import { type FormEvent, type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Button, Group, MantineProvider, Menu, Modal, PasswordInput, Stack, Text, TextInput, createTheme } from '@mantine/core';
+import { Button, Group, MantineProvider, Menu, Modal, PasswordInput, Stack, Switch, Text, TextInput, createTheme } from '@mantine/core';
 import { type Prices, type PricesDTO, defaultPrices, toPrices } from '@/app/_lib/prices';
+import { captureReferral, clearReferral, readReferral, referralRules, withReferral } from '@/app/_lib/referral';
+import { type InApp, chromeIntent, detectInApp } from '@/app/_lib/inApp';
 import { type TemplateOrder, emptyOrder, toOrder } from '@/app/templates/catalog';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import UI from './shared.module.css';
 import Link from 'next/link';
-const brandName = 'Vows';
+export const brandName = 'Vows';
 export const routes = {
   home: '/',
   templates: '/templates',
@@ -17,6 +19,7 @@ export const routes = {
   create: '/createInvitation',
   account: '/account',
   buyCredits: '/buyCredits',
+  wallet: '/wallet',
   admin: '/admin',
   invitations: '/myInvitations',
   invitationPreview: '/invitationPreview',
@@ -27,48 +30,6 @@ export const routes = {
   privacy: '/privacy',
   contact: '/contact',
 } as const;
-type NavLink = { label: string; to: string };
-type NavGroup = { title: string; links: NavLink[] };
-const weddingNav: NavLink[] = [
-  { label: 'Mẫu Thiệp', to: routes.templates },
-  { label: 'Tính Năng', to: '/#features' },
-  { label: 'Cách Tạo', to: '/#howItWorks' },
-  { label: 'Bảng Giá', to: routes.pricing },
-  { label: 'Cẩm Nang Cưới', to: routes.weddingGuide },
-];
-function navFor(product: Product | undefined): NavLink[] {
-  if (!product || product.key === 'wedding') return weddingNav;
-  return [
-    { label: 'Mẫu Thiệp', to: templatesPath(product.key) },
-    { label: 'Tính Năng', to: `${product.path}#features` },
-    { label: 'Cách Tạo', to: `${product.path}#howItWorks` },
-    { label: 'Bảng Giá', to: routes.pricing },
-  ];
-}
-function footerFor(product: Product | undefined): NavGroup[] {
-  const wedding = !product || product.key === 'wedding';
-  const home = wedding ? '/' : product.path;
-  return [
-    { title: 'Thiệp Theo Dịp', links: products.map((item) => ({ label: item.name, to: item.path })) },
-    {
-      title: 'Sản Phẩm',
-      links: [
-        { label: 'Mẫu Thiệp', to: wedding ? routes.templates : templatesPath(product.key) },
-        { label: 'Tính Năng', to: `${home}#features` },
-        { label: 'Bảng Giá', to: routes.pricing },
-      ],
-    },
-    {
-      title: 'Hỗ Trợ',
-      links: [
-        ...(wedding ? [{ label: 'Cẩm Nang Cưới', to: routes.weddingGuide }, { label: 'Hướng Dẫn', to: routes.guide }] : []),
-        { label: 'Liên Hệ', to: routes.contact },
-        { label: 'Điều Khoản Sử Dụng', to: routes.terms },
-        { label: 'Chính Sách Bảo Mật', to: routes.privacy },
-      ],
-    },
-  ];
-}
 const productIcons: Record<ProductKey, typeof IconRings> = { wedding: IconRings, birthday: IconCake, christmas: IconChristmasTree, lunarNewYear: IconSparkles, womensDay: IconFlower, vietnameseWomensDay: IconPlant2, valentine: IconHeart, teachersDay: IconSchool, birthdayWish: IconGift, tetLucky: IconConfetti };
 const productListeners = new Set<() => void>();
 let activeProduct: ProductKey | null = null;
@@ -95,7 +56,7 @@ export function ActiveProduct({ product }: { product: ProductKey }) {
   useEffect(() => setActiveProduct(product), [product]);
   return null;
 }
-function useHeaderProduct(pathname: string) {
+export function useHeaderProduct(pathname: string) {
   const routeProduct = currentProduct(pathname);
   const remembered = useSyncExternalStore(subscribeProduct, readActiveProduct, () => null);
   useEffect(() => {
@@ -140,35 +101,47 @@ function setSessionExpiredHandler(handler: (() => void) | null) {
 function APIURL(path: string) {
   return `${APIBase}${path}`;
 }
+const sessionLockName = 'vowsSession';
+const sessionLockWaitMs = 10000;
+const rotatedRetryDelays = [300, 800, 1600];
+async function withSessionLock<T>(run: () => Promise<T>): Promise<T> {
+  let started = false;
+  try {
+    return await navigator.locks.request(sessionLockName, { signal: AbortSignal.timeout(sessionLockWaitMs) }, () => {
+      started = true;
+      return run();
+    });
+  } catch (err) {
+    if (started) throw err;
+  }
+  return run();
+}
+async function renewSession(path: string): Promise<boolean> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(APIURL(path), { method: 'POST', credentials: 'include', keepalive: true });
+    if (res.status === 200) {
+      const body = (await res.json()) as { accessToken: string };
+      setAccessToken(body.accessToken);
+      return true;
+    }
+    if (res.status !== 401 || attempt >= rotatedRetryDelays.length) return false;
+    const { code } = await readError(res);
+    if (code !== 'refreshTokenRotated') return false;
+    const delay = rotatedRetryDelays[attempt] * (0.5 + Math.random());
+    await new Promise((resolve) => window.setTimeout(resolve, delay));
+  }
+}
 let refreshing: Promise<boolean> | null = null;
 function refreshSession(): Promise<boolean> {
-  if (!refreshing) {
-    refreshing = (async () => {
-      try {
-        const res = await fetch(APIURL('/auth/refresh'), { method: 'POST', credentials: 'include' });
-        if (!res.ok) return false;
-        const body = (await res.json()) as { accessToken: string };
-        setAccessToken(body.accessToken);
-        return true;
-      } catch {
-        return false;
-      }
-    })().finally(() => {
+  refreshing ??= withSessionLock(() => renewSession('/auth/refresh'))
+    .catch(() => false)
+    .finally(() => {
       refreshing = null;
     });
-  }
   return refreshing;
 }
-async function restoreSession(): Promise<boolean> {
-  try {
-    const res = await fetch(APIURL('/auth/restore'), { method: 'POST', credentials: 'include' });
-    if (res.status !== 200) return false;
-    const body = (await res.json()) as { accessToken: string };
-    setAccessToken(body.accessToken);
-    return true;
-  } catch {
-    return false;
-  }
+function restoreSession(): Promise<boolean> {
+  return withSessionLock(() => renewSession('/auth/restore')).catch(() => false);
 }
 const fallbackMessage = 'Có Lỗi Xảy Ra, Thử Lại Sau';
 async function readError(res: Response): Promise<APIError> {
@@ -229,7 +202,7 @@ export function useCallAPI<TArgs extends unknown[], TData>(fn: (signal: AbortSig
 }
 export type UserDTO = { ID: string; email: string; username: string; hasPassword: boolean; isAdmin: boolean; credits: number; createdAt: string };
 type AuthTokenResponse = { accessToken: string; expiresIn: number; user: UserDTO };
-type RegisterBody = { username: string; email: string; password: string; code: string };
+type RegisterBody = { username: string; email: string; password: string; code: string; referralCode?: string };
 type LoginBody = { account: string; password: string };
 type ResetBody = { email: string; code: string; password: string };
 type PasswordChangeBody = { currentPassword?: string; newPassword: string };
@@ -239,7 +212,7 @@ export const authService = {
   passwordCode: (email: string) => request<void>('/auth/passwordCode', { method: 'POST', body: { email }, auth: false }),
   resetPassword: (body: ResetBody) => request<AuthTokenResponse>('/auth/passwordReset', { method: 'POST', body, auth: false }),
   login: (body: LoginBody) => request<AuthTokenResponse>('/auth/login', { method: 'POST', body, auth: false }),
-  logout: () => request<void>('/auth/logout', { method: 'POST', auth: false }),
+  logout: () => withSessionLock(() => request<void>('/auth/logout', { method: 'POST', auth: false })),
   me: (signal?: AbortSignal) => request<UserDTO>('/me', { signal }),
   updateUsername: (username: string) => request<UserDTO>('/me', { method: 'PATCH', body: { username } }),
   changePassword: (body: PasswordChangeBody) =>
@@ -248,7 +221,20 @@ export const authService = {
       return result;
     }),
 };
-const theme = createTheme({ primaryColor: 'pink', fontFamily: 'var(--cdFontBody)', defaultRadius: 'md', cursorType: 'pointer', components: { Button: Button.extend({ defaultProps: { size: 'md' } }), Menu: Menu.extend({ defaultProps: { radius: 'lg', shadow: 'md' } }) } });
+const fields = ['TextInput', 'Textarea', 'Select', 'PasswordInput', 'NumberInput', 'ColorInput', 'DateInput', 'DatePickerInput', 'TimePicker'];
+const theme = createTheme({
+  primaryColor: 'pink',
+  fontFamily: 'var(--cdFontBody)',
+  defaultRadius: 'md',
+  cursorType: 'pointer',
+  components: {
+    ...Object.fromEntries(fields.map((name) => [name, { defaultProps: { size: 'md', radius: 'md' } }])),
+    Button: Button.extend({ defaultProps: { size: 'md', color: 'pink' } }),
+    Switch: Switch.extend({ defaultProps: { size: 'md', color: 'pink' } }),
+    Menu: Menu.extend({ defaultProps: { radius: 'lg', shadow: 'md' } }),
+    Modal: Modal.extend({ defaultProps: { centered: true, radius: 20, padding: 24, overlayProps: { backgroundOpacity: 0.4 } } }),
+  },
+});
 function checkPassword(password: string) {
   return [
     { label: 'Ít Nhất 8 Ký Tự', ok: password.length >= 8 },
@@ -334,7 +320,7 @@ function EmailCodeFields({ email, onEmail, code, onCode, sender }: { email: stri
 }
 const textFieldClassNames = { label: UI.mtLabel, input: UI.mtInput };
 const passwordFieldClassNames = { label: UI.mtLabel, input: `${UI.mtInput} ${UI.mtPassword}` };
-type AuthMode = 'login' | 'register' | 'forgot';
+export type AuthMode = 'login' | 'register' | 'forgot';
 type AuthUser = { ID: string; name: string; email: string; isAdmin: boolean; credits: number };
 const toUser = (DTO: UserDTO): AuthUser => ({ ID: DTO.ID, email: DTO.email, name: DTO.username, isAdmin: DTO.isAdmin, credits: DTO.credits });
 const OAuthErrorMessages: Record<string, string> = {
@@ -374,6 +360,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
   const afterAuthRef = useRef<(() => void) | null>(null);
   const restoredRef = useRef(false);
   useEffect(() => {
+    captureReferral();
     setOAuthError(readOAuthError());
   }, []);
   useEffect(() => {
@@ -427,7 +414,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
     [finishAuth],
   );
   const login = useCallback((body: LoginBody) => signIn(authService.login(body)), [signIn]);
-  const register = useCallback((body: RegisterBody) => signIn(authService.register(body)), [signIn]);
+  const register = useCallback((body: RegisterBody) => signIn(authService.register(body).then((result) => { clearReferral(); return result; })), [signIn]);
   const resetPassword = useCallback((body: ResetBody) => signIn(authService.resetPassword(body)), [signIn]);
   const setProfile = useCallback((DTO: UserDTO) => setUser(toUser(DTO)), []);
   const refreshUser = useCallback(async () => {
@@ -455,15 +442,47 @@ function currentNextPath(): string {
   if (pathname === routes.login || pathname === routes.register) return routes.home;
   return `${pathname}${search}`;
 }
+function InAppNotice({ inApp }: { inApp: InApp }) {
+  const [copied, setCopied] = useState(false);
+  const [link, setLink] = useState('');
+  useEffect(() => setLink(withReferral(window.location.href)), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <div className={UI.inApp} role="note">
+      <p>
+        Bạn Đang Mở Web Trong {inApp.name}. Google Có Thể Không Cho Đăng Nhập Ở Đây, Hãy Mở Bằng {inApp.isAndroid ? 'Chrome' : 'Safari'} Hoặc Dùng Email & Mật Khẩu
+      </p>
+      {inApp.isAndroid ? (
+        <a className={UI.socialBtn} href={link ? chromeIntent(link) : undefined}>Mở Bằng Chrome</a>
+      ) : (
+        <>
+          <button type="button" className={UI.socialBtn} onClick={() => void copy()}>{copied ? 'Đã Chép Link' : 'Sao Chép Link'}</button>
+          <p>{copied ? 'Mở Safari Rồi Dán Link Vào Thanh Địa Chỉ' : 'Hoặc Bấm Nút Menu Của Ứng Dụng Rồi Chọn Mở Bằng Trình Duyệt'}</p>
+        </>
+      )}
+    </div>
+  );
+}
 function GoogleSignIn() {
+  const [inApp, setInApp] = useState<InApp | null>(null);
+  useEffect(() => setInApp(detectInApp(navigator.userAgent)), []);
   const { OAuthError } = useAuth();
   const startGoogleLogin = () => {
     const next = encodeURIComponent(currentNextPath());
-    window.location.href = `${APIBase}/auth/google/authorize?next=${next}`;
+    const code = readReferral();
+    window.location.href = `${APIBase}/auth/google/authorize?next=${next}${code ? `&ref=${code}` : ''}`;
   };
   return (
     <>
       <div className={UI.divider}>Hoặc</div>
+      {inApp && <InAppNotice inApp={inApp} />}
       {OAuthError && <p className={UI.error}>{OAuthError}</p>}
       <div className={UI.social}>
         <button type="button" className={UI.socialBtn} onClick={startGoogleLogin}>
@@ -528,17 +547,20 @@ function RegisterForm({ onSwitch }: { onSwitch: () => void }) {
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [referral, setReferral] = useState(readReferral);
+  const [invited] = useState(() => !!referral);
   const nameError = usernameError(username);
   const mismatch = confirm.length > 0 && confirm !== password;
   const canSubmit = !!username.trim() && !nameError && !!email.trim() && code.length === 6 && isPasswordValid(password) && !mismatch && confirm.length > 0 && !submit.loading;
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!canSubmit) return;
-    void submit.run({ username: normalizeUsername(username), email: email.trim(), password, code });
+    void submit.run({ username: normalizeUsername(username), email: email.trim(), password, code, referralCode: referral.trim() || undefined });
   };
   return (
     <div className={UI.body}>
       <h2 className={UI.title}>Đăng Ký</h2>
+      {invited && <p className={UI.subtitle}>Bạn Được Mời & Giảm {referralRules.discount}% Khi Đăng Thiệp Cưới Đầu Tiên</p>}
       <form className={UI.form} onSubmit={onSubmit}>
         <TextInput
           classNames={textFieldClassNames}
@@ -572,6 +594,7 @@ function RegisterForm({ onSwitch }: { onSwitch: () => void }) {
           onChange={(e) => setConfirm(e.currentTarget.value)}
         />
         {mismatch && <p className={UI.error}>Mật Khẩu Nhập Lại Chưa Khớp</p>}
+        <TextInput classNames={textFieldClassNames} label="Mã Giới Thiệu (Nếu Có)" autoComplete="off" autoCapitalize="characters" maxLength={6} value={referral} onChange={(e) => setReferral(e.currentTarget.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
         {getErrorMessage(submit.error) && <p className={UI.error}>{getErrorMessage(submit.error)}</p>}
         <button type="submit" className={`${UI.btn} ${UI.primary} ${UI.submit}`} disabled={!canSubmit}>
           {submit.loading ? 'Đang Tạo Tài Khoản...' : 'Đăng Ký'}
@@ -656,6 +679,7 @@ function AuthModal() {
       classNames={{ content: UI.content }}
       styles={{
         inner: { overflowY: 'hidden' },
+        body: { padding: 0 },
         content: { background: 'var(--cdSurfaceSolid)', position: 'relative' },
         header: { position: 'absolute', top: 0, right: 0, zIndex: 1, background: 'transparent', padding: '16px 16px 0', minHeight: 0 },
       }}
@@ -668,35 +692,6 @@ function AuthModal() {
         <LoginForm onSwitch={() => switchAuth('register')} onForgot={() => switchAuth('forgot')} />
       )}
     </Modal>
-  );
-}
-function UserMenu() {
-  const { user, logout } = useAuth();
-  const router = useRouter();
-  if (!user) return null;
-  return (
-    <Menu position="bottom-end" width={240} offset={12}>
-      <Menu.Target>
-        <button type="button" className={UI.userBtn} aria-label="Menu Tài Khoản">
-          <IconUser size={20} stroke={1.6} aria-hidden="true" />
-        </button>
-      </Menu.Target>
-      <Menu.Dropdown>
-        <Menu.Label>{user.name}</Menu.Label>
-        <Menu.Item leftSection={<IconUser size={16} />} onClick={() => router.push(routes.account)}>
-          Tài Khoản
-        </Menu.Item>
-        {user.isAdmin && (
-          <Menu.Item leftSection={<IconShieldLock size={16} />} onClick={() => router.push(routes.admin)}>
-            Quản Trị
-          </Menu.Item>
-        )}
-        <Menu.Divider />
-        <Menu.Item leftSection={<IconLogout size={16} />} onClick={() => void logout()}>
-          Đăng Xuất
-        </Menu.Item>
-      </Menu.Dropdown>
-    </Menu>
   );
 }
 const gatePoints = ['Bấm Lưu Sau Mỗi Phần Bạn Chỉnh', 'Xem Thử Thiệp Trước Khi Đăng', 'Gửi Cho Khách Mời Bằng Đường Dẫn Hoặc Mã QR'];
@@ -767,243 +762,8 @@ export function BrandSplash() {
     </div>
   );
 }
-function NavItem({ to, className, children, onClick, current }: { to: string; className: string; children: ReactNode; onClick?: () => void; current?: boolean }) {
-  const aria = current ? 'page' : undefined;
-  if (to.includes('#')) {
-    return <a className={className} href={to} onClick={onClick}>{children}</a>;
-  }
-  return <Link className={className} href={to} onClick={onClick} aria-current={aria}>{children}</Link>;
-}
-function Arrow() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 function currentProduct(pathname: string) {
   return productFromPath(pathname) ?? (weddingPaths.includes(pathname) ? products[0] : undefined);
-}
-function ProductSwitcher({ current }: { current: Product | undefined }) {
-  const { costs } = usePrices().value;
-  return (
-    <Menu position="bottom-start" width={300} offset={12} classNames={{ item: UI.switcherItem }}>
-      <Menu.Target>
-        <button type="button" className={UI.switcher} aria-label="Chọn Loại Thiệp">
-          <IconApps size={20} stroke={1.6} aria-hidden="true" />
-          <span className={UI.switcherLabel}>{current?.short ?? 'Các Loại Thiệp'}</span>
-        </button>
-      </Menu.Target>
-      <Menu.Dropdown>
-        <Menu.Label>Thiệp Cho Mọi Dịp</Menu.Label>
-        {products.map((product) => (
-          <Menu.Item key={product.key} component={Link} href={product.path} aria-current={current?.key === product.key ? 'page' : undefined} leftSection={<ProductIcon product={product.key} />}>
-            <span className={UI.switcherName}>{product.name}</span>
-            <span className={UI.switcherNote}>
-              {product.forWhom} · {costs[product.key]} V
-            </span>
-          </Menu.Item>
-        ))}
-      </Menu.Dropdown>
-    </Menu>
-  );
-}
-export function SiteHeader({ variant = 'overlay' }: { variant?: 'overlay' | 'page' }) {
-  const { user, logout, openAuth } = useAuth();
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    const onDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (!menuRef.current?.contains(target) && !toggleRef.current?.contains(target)) setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onDown);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onDown);
-    };
-  }, [open]);
-  const close = () => setOpen(false);
-  const onLogout = () => {
-    close();
-    void logout();
-  };
-  const product = useHeaderProduct(pathname);
-  const nav = navFor(product);
-  useEffect(() => {
-    document.documentElement.dataset.product = product?.key ?? 'wedding';
-  }, [product]);
-  const isCurrent = (to: string) => {
-    const path = to.split('?')[0];
-    return !to.includes('#') && (pathname === path || pathname.startsWith(`${path}/`));
-  };
-  const createHref = createPath(product?.key ?? 'wedding');
-  return (
-    <header className={`${UI.header} ${variant === 'overlay' ? UI.overlay : UI.page}`}>
-      <div className={`${UI.wrap} ${UI.hdrInner}`}>
-        <nav className={UI.nav} aria-label="Điều Hướng Chính">
-          <div className={UI.brandRow}>
-            <Link href={routes.home} className={UI.hdrBrand} aria-label="Về Trang Chủ">
-              <BrandLogo />
-            </Link>
-            <ProductSwitcher current={product} />
-          </div>
-          <div className={UI.links}>
-            {nav.map((item) => (
-              <NavItem key={item.label} to={item.to} className={`${UI.navLink} ${isCurrent(item.to) ? UI.active : ''}`} current={isCurrent(item.to)}>
-                {item.label}
-              </NavItem>
-            ))}
-            {user && (
-              <NavItem to={routes.invitations} className={`${UI.navLink} ${isCurrent(routes.invitations) ? UI.active : ''}`} current={isCurrent(routes.invitations)}>
-                Thiệp Của Tôi
-              </NavItem>
-            )}
-          </div>
-          <div className={UI.actions}>
-            {user && (
-              <Link href={routes.buyCredits} className={UI.creditPill} aria-label={`Bạn Có ${user.credits} V, Mua Thêm`} title="Mua Thêm V">
-                <IconCoin size={18} stroke={1.6} aria-hidden="true" />
-                <span>
-                  {user.credits}
-                  <span className={UI.creditWord}> V</span>
-                </span>
-              </Link>
-            )}
-            {user ? (
-              <UserMenu />
-            ) : (
-              <button type="button" className={`${UI.login}`} onClick={() => openAuth('login')}>
-                Đăng Nhập
-              </button>
-            )}
-            <NavItem to={createHref} className={`${UI.btn} ${UI.primary} ${UI.sm} ${UI.CTA}`}>
-              Tạo Thiệp
-              <Arrow />
-            </NavItem>
-            <button
-              ref={toggleRef}
-              type="button"
-              className={UI.menuBtn}
-              aria-label={open ? 'Đóng Menu' : 'Mở Menu'}
-              aria-expanded={open}
-              aria-controls="mobileMenu"
-              onClick={() => setOpen((v) => !v)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
-              </svg>
-            </button>
-          </div>
-        </nav>
-        {open && (
-          <div ref={menuRef} id="mobileMenu" className={UI.mobileMenu}>
-            {nav.map((item, i) => (
-              <NavItem key={item.label} to={item.to} className={UI.mobileLink} onClick={close} current={isCurrent(item.to)}>
-                <span className={UI.num}>{String(i + 1).padStart(2, '0')}</span>
-                {item.label}
-              </NavItem>
-            ))}
-            <div className={UI.mobileDivider} />
-            <p className={UI.mobileHead}>Thiệp Cho Mọi Dịp</p>
-            <div className={UI.mobileProducts}>
-              {products.map((item) => (
-                <Link key={item.key} href={item.path} className={UI.mobileProduct} onClick={close} aria-current={product?.key === item.key ? 'page' : undefined}>
-                  <ProductIcon product={item.key} />
-                  {item.short}
-                </Link>
-              ))}
-            </div>
-            <div className={UI.mobileDivider} />
-            {user ? (
-              <>
-                <NavItem to={routes.invitations} className={UI.mobileLink} onClick={close}>
-                  Thiệp Của Tôi
-                </NavItem>
-                <NavItem to={routes.account} className={UI.mobileLink} onClick={close}>
-                  Tài Khoản
-                </NavItem>
-                {user.isAdmin && (
-                  <NavItem to={routes.admin} className={UI.mobileLink} onClick={close}>
-                    Quản Trị
-                  </NavItem>
-                )}
-                <button type="button" className={`${UI.mobileLink} ${UI.mobileBtn}`} onClick={onLogout}>
-                  Đăng Xuất
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className={`${UI.mobileLink} ${UI.mobileBtn}`}
-                onClick={() => {
-                  close();
-                  openAuth('login');
-                }}
-              >
-                Đăng Nhập
-              </button>
-            )}
-            <NavItem to={createHref} className={`${UI.btn} ${UI.primary} ${UI.mobileCTA}`} onClick={close}>
-              Tạo Thiệp
-              <Arrow />
-            </NavItem>
-          </div>
-        )}
-      </div>
-    </header>
-  );
-}
-export function SiteFooter() {
-  const product = useHeaderProduct(usePathname());
-  return (
-    <footer className={UI.footer}>
-      <div className={`${UI.wrap} ${UI.ftrInner}`}>
-        <div className={UI.row}>
-          <div className={UI.brandCol}>
-            <Link href={routes.home} className={UI.brandLink} aria-label="Về Trang Chủ">
-              <BrandLogo tone="rose" />
-            </Link>
-            <p className={UI.tagline}>Thiệp Online Cho Ngày Cưới, Sinh Nhật & Những Dịp Muốn Nói Lời Yêu Thương</p>
-          </div>
-          <div className={UI.navs}>
-            {footerFor(product).map((group) => (
-              <nav key={group.title} aria-label={group.title}>
-                <p className={UI.head}>{group.title}</p>
-                {group.links.map((link) =>
-                  link.to.includes('#') ? (
-                    <a key={link.label} href={link.to}>{link.label}</a>
-                  ) : (
-                    <Link key={link.label} href={link.to}>{link.label}</Link>
-                  ),
-                )}
-              </nav>
-            ))}
-          </div>
-        </div>
-        <p className={UI.copy}>© 2026 {brandName}</p>
-      </div>
-    </footer>
-  );
-}
-export function PublicLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <SiteHeader variant="page" />
-      <main>{children}</main>
-      <SiteFooter />
-    </>
-  );
 }
 function ErrorPage({ code, title, description, actions }: { code: string; title: string; description: string; actions: ReactNode }) {
   return (
@@ -1075,18 +835,16 @@ function ConfirmProvider({ children }: { children: ReactNode }) {
   return (
     <ConfirmContext value={confirm}>
       {children}
-      <Modal opened={opened} onClose={() => close(false)} onExitTransitionEnd={() => !resolver.current && setPending(null)} title={pending?.title} centered radius="lg" zIndex={500} closeOnClickOutside={!pending?.notice}>
-        <Stack gap="lg">
-          <Text fz="sm" component="div" style={{ whiteSpace: 'pre-line', lineHeight: 1.6 }}>
-            {pending?.message}
-          </Text>
-          <Group justify="flex-end" gap="sm">
+      <Modal opened={opened} onClose={() => close(false)} onExitTransitionEnd={() => !resolver.current && setPending(null)} title={pending?.title} zIndex={500} closeOnClickOutside={!pending?.notice}>
+        <Stack gap={24}>
+          <Stack gap={12}>{typeof pending?.message === 'string' ? pending.message.split('\n\n').map((part) => <p key={part}>{part}</p>) : pending?.message}</Stack>
+          <Group justify="flex-end" gap={12}>
             {!pending?.notice && (
-              <Button variant="default" radius="md" onClick={() => close(false)}>
+              <Button variant="default" onClick={() => close(false)}>
                 {pending?.cancelLabel ?? 'Hủy'}
               </Button>
             )}
-            <Button color={pending?.color ?? 'pink'} radius="md" onClick={() => close(true)}>
+            <Button color={pending?.color ?? 'pink'} onClick={() => close(true)}>
               {pending?.confirmLabel}
             </Button>
           </Group>
@@ -1095,7 +853,14 @@ function ConfirmProvider({ children }: { children: ReactNode }) {
     </ConfirmContext>
   );
 }
+export const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function useSteadyZoom() {
+  useEffect(() => {
+    if (isIOS()) document.querySelector('meta[name="viewport"]')?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1');
+  }, []);
+}
 export function Providers({ children }: { children: ReactNode }) {
+  useSteadyZoom();
   return (
     <MantineProvider theme={theme} defaultColorScheme="light">
       <ConfirmProvider>

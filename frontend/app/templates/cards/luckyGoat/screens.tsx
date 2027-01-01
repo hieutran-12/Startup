@@ -297,7 +297,7 @@ export function Shake({ w, still, next }: ScreenProps) {
               {w.d.sender && ` Từ ${w.d.sender}`}
             </p>
           )}
-          {opened && <p className="lg-note">{luck.demo ? 'Đây Là Bản Xem Thử, Số Tiền Chỉ Để Minh Họa.' : w.say('T18')}</p>}
+          {opened && <p className="lg-note">{luck.demo ? 'Đây Là Bản Xem Thử, Số Tiền Chỉ Để Minh Họa' : w.say('T18')}</p>}
           <button
             type="button"
             className="jn-button jn-ghost lg-again"

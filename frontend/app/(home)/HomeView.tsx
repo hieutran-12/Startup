@@ -1,8 +1,16 @@
 'use client';
-import { type ReactElement, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { routes, SiteFooter, SiteHeader } from '@/app/_components/shared';
+import { type ReactElement, type ReactNode, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { cascade, lift, numeral, onceInView, rule, settle, sketch, words } from '@/app/_lib/motion';
+import { LitText, MotionRoot, RevealFallback, Words } from '@/app/_components/Motion';
+import { SiteFooter, SiteHeader } from '@/app/_components/Site';
+import { creditText } from '@/app/account/packs';
+import { routes } from '@/app/_components/shared';
 import UI from '@/app/_components/shared.module.css';
 import styles from './page.module.css';
+import { m } from 'motion/react';
+import { TemplateDeck } from './TemplateDeck';
+import { HowToVideo } from './HowToVideo';
+import { Phones } from './Phones';
 import Link from 'next/link';
 const heroContent = {
   eyebrow: 'Thiệp Cưới Online',
@@ -10,19 +18,21 @@ const heroContent = {
   titleAfterBreak: 'Bắt Đầu',
   titleEm: 'Mãi Mãi',
   titleEnd: '.',
-  lead: 'Tạo Thiệp Cưới Online Trong Vài Phút. Chọn Mẫu, Kể Câu Chuyện Của Hai Bạn Rồi Gửi 1 Đường Link. Khách Mở Trên Điện Thoại Là Thấy Ngày Giờ, Lịch Trình & Đường Đi',
+  lead: 'Tạo Thiệp Cưới Online Trong Vài Phút. Chọn Mẫu, Thêm Ảnh Của Hai Bạn Rồi Gửi Khách 1 Đường Link',
   primaryCTA: 'Bắt Đầu Tạo Thiệp',
 } as const;
 const statementContent = {
   quote: 'Mỗi Chuyện Tình Có 1 Cánh Cổng Riêng. Tấm Thiệp Là Nơi Khách Mời Bước Qua Để Đến Với Hai Bạn',
-  body: 'Vows Gói Lời Mời, Lịch Trình, Chỉ Đường, Album & Nhạc Nền Vào 1 Đường Link. Khách Mở Trên Điện Thoại Là Xem Được, Không Cần Tải Ứng Dụng',
+  body: 'Lời Mời, Lịch Trình, Chỉ Đường, Album & Nhạc Nền Trong 1 Đường Link, Không Cần Tải Ứng Dụng',
 } as const;
+type HomeTemplate = { key: string; name: string; note: string };
+type HomeProps = { templates: HomeTemplate[]; count: number; cost: number };
 const stepsContent = {
   title: 'Ba Bước Để Gửi Lời Mời',
   items: [
-    { title: 'Chọn Mẫu Thiệp', body: 'Hơn 100 Mẫu Tối Giản, Cổ Điển Hay Hoa Lá. Đổi Mẫu Bất Cứ Lúc Nào, Nội Dung Vẫn Giữ Nguyên' },
+    { title: 'Chọn Mẫu Thiệp', body: 'Mẫu Tối Giản, Cổ Điển Hay Hoa Lá. Đổi Mẫu Bất Cứ Lúc Nào, Nội Dung Vẫn Giữ Nguyên' },
     { title: 'Kể Câu Chuyện Của Hai Bạn', body: 'Thêm Ảnh Cưới, Lời Mời, Giờ Làm Lễ & Đãi Tiệc, Xem Thử Ngay Khi Gõ' },
-    { title: 'Gửi 1 Đường Link', body: 'Gửi Đường Dẫn Hoặc Mã QR Qua Zalo, Messenger Hay Tin Nhắn. Có Link Riêng Cho Nhà Trai & Nhà Gái' },
+    { title: 'Gửi 1 Đường Link', body: 'Gửi Link Hoặc Mã QR Qua Zalo, Messenger. Có Thể Ghi Tên Từng Khách Lên Thiệp' },
   ],
 } as const;
 type FeatureIcon = 'check' | 'pin' | 'QR' | 'photo' | 'music' | 'book';
@@ -31,7 +41,7 @@ const featuresContent = {
   intro: 'Những Điều Khách Mời Hay Hỏi Nhất, Trả Lời Sẵn Ngay Trên Thiệp',
   items: [
     { icon: 'check', title: 'Lịch Trình Ngày Cưới', body: 'Giờ Đón Khách, Khai Tiệc & Từng Nghi Lễ, Kèm Đếm Ngược Đến Ngày Vui' },
-    { icon: 'pin', title: 'Chỉ Đường', body: 'Khách Bấm 1 Nút Là Mở Google Maps Đến Đúng Nơi Làm Lễ & Nhà Hàng' },
+    { icon: 'pin', title: 'Chỉ Đường', body: 'Khách Xem Địa Điểm Trên Google Maps Ngay Trong Thiệp' },
     { icon: 'QR', title: 'Chia Sẻ Bằng Mã QR', body: 'Mỗi Thiệp Có Mã QR Để In Hoặc Gửi, Khách Quét Là Mở Được Thiệp' },
     { icon: 'photo', title: 'Album Ảnh Cưới', body: 'Bộ Ảnh Của Hai Bạn, Vuốt Xem Mượt Trên Điện Thoại' },
     { icon: 'music', title: 'Nhạc Nền', body: 'Bài Hát Của Hai Bạn Vang Lên Khi Khách Chạm Vào Thiệp' },
@@ -161,12 +171,11 @@ function HeroSection() {
             <div className={`${styles.CTA} ${styles.ln} ${styles.l4}`}>
               <Link className={`${UI.btn} ${UI.primary}`} href={routes.create}>
                 {heroContent.primaryCTA}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+                <ArrowIcon />
               </Link>
             </div>
           </div>
+          <Phones shown={hero.stage === 'in'} />
         </div>
       </div>
       <div className={`${styles.skip} ${styles.introUI}`}>
@@ -207,53 +216,84 @@ const iconProps = {
   'aria-hidden': true,
 } as const;
 const icons: Record<FeatureIcon, ReactElement> = {
-  check: (<svg {...iconProps}><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5L16 9.5" /></svg>),
-  pin: (<svg {...iconProps}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>),
-  QR: (<svg {...iconProps}><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h2v2M20 14v6h-6v-2M17 17h1" /></svg>),
-  photo: (<svg {...iconProps}><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-8 8" /></svg>),
-  music: (<svg {...iconProps}><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>),
-  book: (<svg {...iconProps}><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" /><path d="M4 21V5M9 8h6M9 12h4" /></svg>),
+  check: (<svg {...iconProps}><m.circle cx="12" cy="12" r="9" variants={sketch} /><m.path d="M8 12.5l2.5 2.5L16 9.5" variants={sketch} /></svg>),
+  pin: (<svg {...iconProps}><m.path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" variants={sketch} /><m.circle cx="12" cy="9.5" r="2.5" variants={sketch} /></svg>),
+  QR: (<svg {...iconProps}><m.rect x="4" y="4" width="6" height="6" rx="1" variants={sketch} /><m.rect x="14" y="4" width="6" height="6" rx="1" variants={sketch} /><m.rect x="4" y="14" width="6" height="6" rx="1" variants={sketch} /><m.path d="M14 14h2v2M20 14v6h-6v-2M17 17h1" variants={sketch} /></svg>),
+  photo: (<svg {...iconProps}><m.rect x="3" y="5" width="18" height="14" rx="2" variants={sketch} /><m.circle cx="9" cy="10" r="1.8" variants={sketch} /><m.path d="M21 16l-5-5-8 8" variants={sketch} /></svg>),
+  music: (<svg {...iconProps}><m.path d="M9 18V5l11-2v13" variants={sketch} /><m.circle cx="6" cy="18" r="3" variants={sketch} /><m.circle cx="17" cy="16" r="3" variants={sketch} /></svg>),
+  book: (<svg {...iconProps}><m.path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" variants={sketch} /><m.path d="M4 21V5M9 8h6M9 12h4" variants={sketch} /></svg>),
 };
 const ArrowIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg className={UI.arrow} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+function Reveal({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <m.div className={className} data-reveal variants={cascade} initial="hidden" whileInView="shown" viewport={onceInView}>
+      {children}
+    </m.div>
+  );
+}
 function StatementSection() {
   return (
     <section className={styles.statement} id="statement">
-      <div className={`${UI.wrap} ${styles.statementRow} ${styles.sdRise}`}>
-        <p className={styles.quote}>{statementContent.quote}</p>
-        <p className={styles.body}>{statementContent.body}</p>
+      <div className={`${UI.wrap} ${styles.statementRow}`}>
+        <LitText className={styles.quote} text={statementContent.quote} />
+        <m.p className={styles.body} data-reveal variants={lift} initial="hidden" whileInView="shown" viewport={onceInView}>{statementContent.body}</m.p>
+      </div>
+    </section>
+  );
+}
+function SectionTitle({ text }: { text: string }) {
+  return (
+    <m.h2 className={styles.sectionTitle} data-reveal variants={words} initial="hidden" whileInView="shown" viewport={onceInView}>
+      <Words text={text} />
+    </m.h2>
+  );
+}
+function TemplatesSection({ templates, count, cost }: HomeProps) {
+  return (
+    <section className={styles.templates} id="templates">
+      <div className={UI.wrap}>
+        <div className={styles.templatesHead}>
+          <SectionTitle text="Xem Thử Vài Tấm Thiệp" />
+          <m.p className={styles.templatesLead} data-reveal variants={lift} initial="hidden" whileInView="shown" viewport={onceInView}>
+            Hơn {count} Mẫu Thiệp Cưới, Chạm Vào Để Xem Như Khách Mời Sẽ Thấy. {creditText(cost)} Mỗi Thiệp, Chỉ Trả Khi Đăng
+          </m.p>
+        </div>
+      </div>
+      <TemplateDeck templates={templates} />
+      <div className={UI.wrap}>
+        <div className={styles.templatesMore}>
+          <Link className={`${UI.btn} ${UI.primary}`} href={routes.templates}>
+            Xem Tất Cả Mẫu
+            <ArrowIcon />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 function StepsSection() {
   return (
-    <section className={styles.steps} id="howItWorks">
+    <section className={styles.steps}>
       <div className={`${UI.wrap} ${styles.stepsRow}`}>
-        <div className={`${styles.stepsMedia} ${styles.sdUp}`}>
-          <img
-            className={`${styles.arch} ${styles.archGate}`}
-            src={homeMedia.imageEnd}
-            alt="Cổng Vòm Phủ Hoa Hồng Dẫn Vào Khoảng Sáng"
-            loading="lazy"
-            width={420}
-            height={560}
-          />
+        <div className={styles.stepsMedia}>
+          <HowToVideo />
         </div>
-        <div className={styles.stepsContent}>
-          <h2 className={`${styles.sectionTitle} ${styles.sdRise}`}>{stepsContent.title}</h2>
+        <div className={styles.stepsContent} id="howItWorks">
+          <SectionTitle text={stepsContent.title} />
           <ol className={styles.stepList}>
             {stepsContent.items.map((item, i) => (
-              <li key={item.title} className={`${styles.step} ${styles.sdRise}`}>
-                <span className={styles.stepNum} aria-hidden="true">{i + 1}</span>
-                <div>
+              <m.li key={item.title} className={styles.step} data-reveal variants={cascade} initial="hidden" whileInView="shown" viewport={onceInView}>
+                <m.span className={styles.stepRule} aria-hidden="true" variants={rule} />
+                <m.span className={styles.stepNum} aria-hidden="true" variants={numeral}>{i + 1}</m.span>
+                <m.div variants={lift}>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
-                </div>
-              </li>
+                </m.div>
+              </m.li>
             ))}
           </ol>
         </div>
@@ -263,41 +303,46 @@ function StepsSection() {
 }
 function FeaturesSection() {
   return (
-    <section className={styles.features} id="features">
+    <section className={styles.features}>
       <div className={`${UI.wrap} ${styles.featuresRow}`}>
-        <div className={styles.featuresContent}>
-          <h2 className={`${styles.sectionTitle} ${styles.sdRise}`}>{featuresContent.title}</h2>
-          <p className={`${styles.featuresIntro} ${styles.sdRise}`}>{featuresContent.intro}</p>
+        <div className={styles.featuresContent} id="features">
+          <SectionTitle text={featuresContent.title} />
+          <m.p className={styles.featuresIntro} data-reveal variants={lift} initial="hidden" whileInView="shown" viewport={onceInView}>{featuresContent.intro}</m.p>
           <ul className={styles.featureList}>
             {featuresContent.items.map((item) => (
-              <li key={item.title} className={`${styles.feature} ${styles.sdRise}`}>
+              <m.li key={item.title} className={styles.feature} data-reveal variants={cascade} initial="hidden" whileInView="shown" viewport={onceInView}>
+                <m.span className={styles.stepRule} aria-hidden="true" variants={rule} />
                 {icons[item.icon]}
-                <div>
+                <m.div variants={lift}>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
-                </div>
-              </li>
+                </m.div>
+              </m.li>
             ))}
           </ul>
         </div>
-        <div className={styles.featuresMedia}>
-          <img
-            className={`${styles.arch} ${styles.archRoses} ${styles.sdUp}`}
-            src={homeMedia.imageEnd}
-            alt="Trụ Hoa Hồng Leo Bên Cổng"
-            loading="lazy"
-            width={334}
-            height={480}
-          />
-          <img
-            className={`${styles.arch} ${styles.archLight} ${styles.sdDown}`}
-            src={homeMedia.imageStart}
-            alt="Giàn Hoa Rủ Trong Khoảng Sáng Sau Cổng"
-            loading="lazy"
-            width={229}
-            height={310}
-          />
-        </div>
+        <Reveal className={styles.featuresMedia}>
+          <m.div className={styles.archLayer} variants={settle}>
+            <img
+              className={`${styles.arch} ${styles.archRoses} ${styles.sdUp}`}
+              src={homeMedia.imageEnd}
+              alt="Trụ Hoa Hồng Leo Bên Cổng"
+              loading="lazy"
+              width={334}
+              height={480}
+            />
+          </m.div>
+          <m.div className={styles.archLayer} variants={settle}>
+            <img
+              className={`${styles.arch} ${styles.archLight} ${styles.sdDown}`}
+              src={homeMedia.imageStart}
+              alt="Giàn Hoa Rủ Trong Khoảng Sáng Sau Cổng"
+              loading="lazy"
+              width={229}
+              height={310}
+            />
+          </m.div>
+        </Reveal>
       </div>
     </section>
   );
@@ -306,31 +351,40 @@ function CTASection() {
   return (
     <section className={styles.secsCTA} id="start">
       <img className={`${styles.secsCTAImg} ${styles.CTAImg}`} src={homeMedia.imageStart} alt="" aria-hidden="true" loading="lazy" />
-      <div className={`${styles.CTABody} ${styles.sdRise}`}>
-        <h2 className={styles.CTATitle}>
-          {CTAContent.titleBefore} <em>{CTAContent.titleEm}</em>
-          {CTAContent.titleEnd}
-        </h2>
-        <p>{CTAContent.body}</p>
-        <Link className={`${UI.btn} ${UI.primary}`} href={routes.create}>
-          {CTAContent.CTA}
-          <ArrowIcon />
-        </Link>
-      </div>
+      <Reveal className={styles.CTABody}>
+        <m.h2 className={styles.CTATitle} variants={words}>
+          <Words text={CTAContent.titleBefore} />{' '}
+          <span className={styles.keep}>
+            <em><Words text={CTAContent.titleEm} /></em>
+            <Words text={CTAContent.titleEnd} />
+          </span>
+        </m.h2>
+        <m.p variants={lift}>{CTAContent.body}</m.p>
+        <m.div variants={lift}>
+          <Link className={`${UI.btn} ${UI.primary}`} href={routes.create}>
+            {CTAContent.CTA}
+            <ArrowIcon />
+          </Link>
+        </m.div>
+      </Reveal>
     </section>
   );
 }
-export function HomeView() {
+export function HomeView(props: HomeProps) {
   return (
-    <div className={styles.page}>
-      <HeroSection />
-      <div className={styles.blendZone}>
-        <StatementSection />
-        <StepsSection />
-        <FeaturesSection />
+    <MotionRoot>
+      <div className={styles.page}>
+        <RevealFallback />
+        <HeroSection />
+        <div className={styles.blendZone}>
+          <StatementSection />
+          <TemplatesSection {...props} />
+          <StepsSection />
+          <FeaturesSection />
+        </div>
+        <CTASection />
+        <SiteFooter />
       </div>
-      <CTASection />
-      <SiteFooter />
-    </div>
+    </MotionRoot>
   );
 }

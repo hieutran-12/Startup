@@ -1,0 +1,55 @@
+.share { display: flex; flex-direction: column; gap: 14px; color: var(--cdInk); }
+.pane { display: flex; flex-direction: column; gap: 14px; animation: paneIn 0.35s var(--cdEase); }
+.pane[hidden] { display: none; }
+.lead { margin: 0; font-size: 14px; line-height: 1.55; color: var(--cdInkSoft); }
+.card { overflow: hidden; border: 1px solid var(--cdLine); border-radius: 20px; background: rgba(var(--cdTintRGB), 0.72); }
+.picture { margin: 0; }
+.picture img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; background: rgba(var(--cdInkRGB), 0.06); }
+.picture figcaption { padding: 10px 18px 0; font-size: 12.5px; line-height: 1.4; color: var(--cdMuted); }
+.address { padding: 6px 18px 0; }
+.address a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--cdInk); text-decoration: none; }
+.address a:hover { color: var(--cdRose); }
+.address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.address svg { flex: none; color: var(--cdRose); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 18px 18px; }
+.primary, .secondary, .small {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; cursor: pointer;
+  font: 600 15px/1 var(--cdFontBody); transition: background 0.2s ease, transform 0.2s ease;
+}
+.primary { flex: 1 1 150px; min-height: 50px; padding: 0 20px; border: 0; background: var(--cdWine); color: #fff; }
+.primary:active, .secondary:active, .small:active { transform: scale(0.98); }
+.primary[data-copied] { background: #2f6b4a; }
+.secondary { flex: 1 1 130px; min-height: 50px; padding: 0 20px; border: 1px solid rgba(var(--cdWineRGB), 0.4); background: none; color: var(--cdWine); }
+.secondary:hover { background: rgba(var(--cdWineRGB), 0.06); }
+.secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+.small { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid rgba(var(--cdWineRGB), 0.35); background: none; color: var(--cdWine); font-size: 14px; }
+.QR { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-top: 1px solid var(--cdLine); }
+.QR img, .QRBlank { flex: none; width: 112px; height: 112px; border-radius: 12px; background: #fff; }
+.QR strong { font-size: 15px; }
+.QR p { margin: 4px 0 2px; font-size: 13.5px; line-height: 1.5; color: var(--cdInkSoft); }
+.QR a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 14px; color: var(--cdWine); text-decoration: none; }
+.QR a:hover { color: var(--cdRose); }
+.sides { border-top: 1px solid var(--cdLine); border-bottom: 1px solid var(--cdLine); }
+.sides summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.sides summary::before { content: ''; width: 7px; height: 7px; margin: 0 12px 0 3px; border: solid var(--cdRose); border-width: 0 2px 2px 0; rotate: -45deg; transition: rotate 0.2s ease; }
+.sides[open] summary::before { rotate: 45deg; }
+.sides > p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--cdInkSoft); }
+.sides ul { margin: 0; padding: 0 0 8px; list-style: none; }
+.sides li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.sides li + li { border-top: 1px solid var(--cdLine); }
+.sides li div { min-width: 0; }
+.sides li strong { display: block; font-size: 14.5px; }
+.sides li span { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.sides li div span { color: var(--cdInkSoft); }
+.second { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 18px; border: 1px dashed rgba(var(--cdWineRGB), 0.45); border-radius: 20px; color: var(--cdInk); }
+.second h3 { margin: 0; font: 600 24px/1.15 var(--cdFontDisplay); }
+.second p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--cdInkSoft); }
+.second .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.price strong { font: 600 32px/1 var(--cdFontDisplay); color: var(--cdWine); }
+.second .secondary { flex: none; }
+.second .fine { margin: 0; font-size: 12.5px; color: var(--cdMuted); }
+.share button:focus-visible, .share a:focus-visible, .share summary:focus-visible, .second button:focus-visible { outline: 2px solid var(--cdWine); outline-offset: 2px; }
+@keyframes paneIn { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pane { animation: none; }
+}

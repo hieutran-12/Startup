@@ -1,33 +1,42 @@
 'use client';
-import { IconAlertCircle, IconArrowRight, IconCash, IconChartBar, IconChevronLeft, IconChevronRight, IconCoin, IconEye, IconHeart, IconHome, IconLayoutDashboard, IconLogout, IconReceipt2, IconSearch, IconShoppingBag, IconStar, IconUsers } from '@tabler/icons-react';
-import { ActionIcon, Alert, AppShell, Badge, Burger, Button, Card, Grid, Group, LoadingOverlay, Modal, NavLink, NumberInput, SegmentedControl, Select, SimpleGrid, Skeleton, Stack, Table, Text, TextInput, ThemeIcon, Title, Tooltip } from '@mantine/core';
+import { IconAlertCircle, IconArrowRight, IconCash, IconChartBar, IconChevronLeft, IconChevronRight, IconCoin, IconEye, IconHeart, IconBuildingBank, IconGift, IconHome, IconLayoutDashboard, IconLogout, IconMusic, IconReceipt2, IconSearch, IconShoppingBag, IconStar, IconUsers } from '@tabler/icons-react';
+import { CopyButton, ActionIcon, Alert, AppShell, Badge, Burger, Button, Card, Grid, Group, LoadingOverlay, Modal, NavLink, NumberInput, SegmentedControl, Select, SimpleGrid, Skeleton, Stack, Table, Text, TextInput, ThemeIcon, Title, Tooltip } from '@mantine/core';
 import { BrandLogo, NotFoundPage, getErrorMessage, request, useAuth, useCallAPI, useConfirm, usePrices } from '@/app/_components/shared';
-import { type CreditPack, type PackKey, creditPacks, formatVND } from '@/app/account/packs';
+import { type CreditPack, type PackKey, bonusOf, creditPacks, creditText, formatVND } from '@/app/account/packs';
+import { CreditInput } from '@/app/account/CreditInput';
 import { templateByKey, templatesOf, withFeatured } from '@/app/templates/catalog';
 import { type ProductKey, productByKey, products } from '@/app/_lib/products';
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { formatDateTime as formatTime } from '@/app/invitation/API';
 import { AreaChart, BarChart } from '@mantine/charts';
-import type { PricesDTO } from '@/app/_lib/prices';
+import { type PricesDTO, defaultPrices } from '@/app/_lib/prices';
 import { DatePickerInput } from '@mantine/dates';
 import { Thumb } from '@/app/templates/gallery';
+import { MusicTab } from './MusicTab';
 import { useDisclosure } from '@mantine/hooks';
 import styles from './page.module.css';
 import Link from 'next/link';
 import dayjs from 'dayjs';
 import 'dayjs/locale/vi';
-type OverviewDTO = { users: number; invitations: number; publishedInvitations: number; paidOrders: number; revenue: number; revenueThisMonth: number; pendingPayments: number; publishedByProduct: Record<string, number> };
+type OverviewDTO = { users: number; invitations: number; publishedInvitations: number; paidOrders: number; revenue: number; revenueThisMonth: number; pendingPayments: number; pendingWithdrawals?: number; publishedByProduct: Record<string, number> };
 type CountField = 'users' | 'orders' | 'pageViews' | 'visitors' | 'cardViews';
 type SeriesPoint = { day: string; revenue: number } & Record<CountField, number>;
 type TemplateStatsDTO = { keys: string[]; hidden: string[]; uses: Record<string, number> };
 type PaymentStatus = 'credited' | 'pending' | 'dismissed';
 type PaymentDTO = { sepayID: number; amount: number; content: string; orderCode: string | null; gateway: string | null; referenceCode: string | null; transactionDate: string | null; status: PaymentStatus; note: string | null; resolvedBy: string | null; resolvedAt: string | null; createdAt: string };
 type AdminUserDTO = { ID: string; email: string; username: string; credits: number; hasPassword: boolean; googleLinked: boolean; createdAt: string };
-type CreditEntryDTO = { ID: string; delta: number; balance: number; reason: 'purchase' | 'publish' | 'adjustment'; note: string | null; createdAt: string };
+type CreditEntryDTO = { ID: string; delta: number; balance: number; reason: 'purchase' | 'publish' | 'adjustment' | 'reward' | 'withdrawal'; note: string | null; createdAt: string };
 type OrderStatus = 'pending' | 'paid' | 'expired' | 'cancelled';
 type UserOrderDTO = { code: string; credits: number; amount: number; status: OrderStatus; createdAt: string };
 type AdminUserDetailDTO = AdminUserDTO & { invitations: number; entries: CreditEntryDTO[]; orders: UserOrderDTO[] };
 type AdminOrderDTO = { code: string; username: string | null; packKey: string; credits: number; amount: number; status: OrderStatus; createdAt: string; paidAt: string | null };
+type RewardStatus = 'pending' | 'approved' | 'cancelled';
+type AdminRewardDTO = { inviterID: string; friendID: string; inviter: string | null; friend: string | null; kind: 'first' | 'second'; paid: number; gold: number; status: RewardStatus; note: string | null; resolvedBy: string | null; createdAt: string; releaseAt: string };
+type WithdrawalStatus = 'pending' | 'paid' | 'rejected';
+type AdminWithdrawalDTO = { ID: string; userID: string; username: string | null; gold: number; amount: number; bank: string; accountNumber: string; accountName: string; status: WithdrawalStatus; note: string | null; resolvedBy: string | null; resolvedAt: string | null; createdAt: string };
+type PermanentDTO = { slug: string; title: string; isPermanent: boolean; expiresAt: string | null };
+type WithdrawalFilters = { show: WithdrawalStatus };
+type RewardFilters = { show: RewardStatus };
 type PageDTO<T> = { items: T[]; nextCursor: string | null };
 type Range = [string | null, string | null];
 type PaymentFilters = { show: PaymentStatus; range: Range };
@@ -37,6 +46,10 @@ const pageSize = 25;
 const queryOf = (params: Record<string, string | null>) => new URLSearchParams(Object.entries(params).filter((entry): entry is [string, string] => !!entry[1])).toString();
 const rangeParams = ([start, end]: Range) => ({ start: start ? dayjs(start).format('YYYY-MM-DD') : null, end: end ? dayjs(end).format('YYYY-MM-DD') : null });
 const adminService = {
+  rewards: (signal: AbortSignal, { show }: RewardFilters, cursor: string | null) => request<PageDTO<AdminRewardDTO>>(`/admin/rewards?${queryOf({ show, cursor })}`, { signal }).then((r) => r.data),
+  withdrawals: (signal: AbortSignal, { show }: WithdrawalFilters, cursor: string | null) => request<PageDTO<AdminWithdrawalDTO>>(`/admin/withdrawals?${queryOf({ show, cursor })}`, { signal }).then((r) => r.data),
+  resolveWithdrawal: (item: AdminWithdrawalDTO, action: 'paid' | 'reject', note: string) => request<void>(`/admin/withdrawals/${item.userID}/${item.ID}/${action}`, { method: 'POST', body: { note: note || null } }).then(() => true),
+  cancelReward: (reward: AdminRewardDTO, note: string) => request<void>(`/admin/rewards/${reward.inviterID}/${reward.friendID}/${reward.kind}/cancel`, { method: 'POST', body: { note } }).then(() => true),
   overview: (signal: AbortSignal) => request<OverviewDTO>('/admin/overview', { signal }).then((r) => r.data),
   templates: (signal: AbortSignal) => request<TemplateStatsDTO>('/admin/templates', { signal }).then((r) => r.data),
   setFeatured: (keys: string[]) => request<TemplateStatsDTO>('/admin/featuredTemplates', { method: 'PUT', body: { keys } }).then((r) => r.data),
@@ -50,11 +63,15 @@ const adminService = {
   users: (signal: AbortSignal, filters: UserFilters, cursor: string | null) => request<PageDTO<AdminUserDTO>>(`/admin/users?${queryOf({ query: filters.query, ...rangeParams(filters.range), cursor })}`, { signal }).then((r) => r.data),
   user: (signal: AbortSignal, ID: string) => request<AdminUserDetailDTO>(`/admin/users/${ID}`, { signal }).then((r) => r.data),
   adjustCredits: (ID: string, body: { delta: number; note: string }) => request<AdminUserDetailDTO>(`/admin/users/${ID}/credits`, { method: 'POST', body }).then((r) => r.data),
+  setPermanent: (slug: string, isPermanent: boolean) => request<PermanentDTO>(`/admin/invitations/${encodeURIComponent(slug)}/permanent`, { method: 'PUT', body: { isPermanent } }).then((r) => r.data),
   orders: (signal: AbortSignal, filters: OrderFilters, cursor: string | null) => request<PageDTO<AdminOrderDTO>>(`/admin/orders?${queryOf({ show: filters.show, code: filters.code, ...rangeParams(filters.range), cursor })}`, { signal }).then((r) => r.data),
 };
 const paymentLabels: Record<PaymentStatus, [string, string]> = { pending: ['Chờ Xử Lý', 'orange'], credited: ['Đã Cộng', 'green'], dismissed: ['Bỏ Qua', 'gray'] };
 const orderLabels: Record<OrderStatus, [string, string]> = { pending: ['Chờ Thanh Toán', 'orange'], paid: ['Đã Thanh Toán', 'green'], expired: ['Hết Hạn', 'gray'], cancelled: ['Đã Hủy', 'gray'] };
-const reasonLabels: Record<CreditEntryDTO['reason'], string> = { purchase: 'Mua V', publish: 'Đăng Thiệp', adjustment: 'Điều Chỉnh' };
+const withdrawalLabels: Record<WithdrawalStatus, [string, string]> = { pending: ['Chờ Chuyển Khoản', 'orange'], paid: ['Đã Chuyển', 'green'], rejected: ['Đã Từ Chối', 'gray'] };
+const rewardLabels: Record<RewardStatus, [string, string]> = { pending: ['Đang Chờ', 'orange'], approved: ['Đã Vào Ví', 'green'], cancelled: ['Đã Hủy', 'gray'] };
+const maxCredits = 1000000;
+const reasonLabels: Record<CreditEntryDTO['reason'], string> = { purchase: 'Nạp Tiền', publish: 'Đăng Thiệp', adjustment: 'Điều Chỉnh', reward: 'Thưởng Giới Thiệu', withdrawal: 'Rút Tiền Thưởng' };
 const guessCredits = (packs: CreditPack[], amount: number) => [...packs].sort((a, b) => b.amount - a.amount).find((pack) => amount >= pack.amount)?.credits ?? 0;
 function useLoad<A extends unknown[], T>(fn: (signal: AbortSignal, ...args: A) => Promise<T>, ...args: A) {
   const call = useCallAPI(fn);
@@ -276,7 +293,7 @@ function OverviewSection({ go, overview }: { go: (section: Section) => void; ove
                         <Table.Td>{formatTime(order.createdAt)}</Table.Td>
                         <Table.Td>{order.username ?? '—'}</Table.Td>
                         <Table.Td fw={600}>
-                          {order.credits} V · {formatVND(order.amount)}đ
+                          {creditText(order.credits)} · {formatVND(order.amount)}đ
                         </Table.Td>
                       </Table.Tr>
                     ))}
@@ -316,11 +333,11 @@ function CreditPaymentForm({ payment, onDone }: { payment: PaymentDTO; onDone: (
           {formatVND(payment.amount)}đ · {payment.content || 'Không Có Nội Dung'}
         </Text>
         <TextInput label="Tên Đăng Nhập Hoặc Email Người Nhận" value={account} onChange={(e) => setAccount(e.currentTarget.value)} autoFocus />
-        <NumberInput label="Số V" min={1} max={10000} value={credits} onChange={setCredits} allowDecimal={false} />
+        <CreditInput label="Số Tiền Cộng" min={1} max={maxCredits} value={credits} onChange={setCredits} />
         <TextInput label="Ghi Chú" maxLength={200} value={note} onChange={(e) => setNote(e.currentTarget.value)} />
         {getErrorMessage(save.error) && <Alert color="red">{getErrorMessage(save.error)}</Alert>}
         <Button type="submit" color="pink" loading={save.loading} disabled={!valid}>
-          Cộng V
+          Cộng Tiền
         </Button>
       </Stack>
     </form>
@@ -413,7 +430,7 @@ function PaymentsTab() {
                       {payment.status === 'pending' && (
                         <Group gap={6} wrap="nowrap">
                           <Button size="xs" color="pink" onClick={() => setAction({ kind: 'credit', payment })}>
-                            Cộng V
+                            Cộng Tiền
                           </Button>
                           <Button size="xs" variant="subtle" color="gray" onClick={() => setAction({ kind: 'dismiss', payment })}>
                             Bỏ Qua
@@ -429,7 +446,7 @@ function PaymentsTab() {
         )}
       </Loading>
       <Pager page={paged.page} hasNext={paged.hasNext} loading={paged.loading} onPrev={paged.prev} onNext={paged.next} />
-      <Modal opened={!!action} onClose={() => setAction(null)} title={action?.kind === 'credit' ? 'Cộng V Cho Giao Dịch' : 'Bỏ Qua Giao Dịch'} centered>
+      <Modal opened={!!action} onClose={() => setAction(null)} title={action?.kind === 'credit' ? 'Cộng Tiền Cho Giao Dịch' : 'Bỏ Qua Giao Dịch'} centered>
         {action?.kind === 'credit' && <CreditPaymentForm payment={action.payment} onDone={done} />}
         {action?.kind === 'dismiss' && <DismissPaymentForm payment={action.payment} onDone={done} />}
       </Modal>
@@ -445,7 +462,7 @@ function AdjustForm({ user, onSaved }: { user: AdminUserDetailDTO; onSaved: (DTO
   const valid = Number.isInteger(amount) && amount !== 0 && user.credits + amount >= 0 && note.trim().length > 0;
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!(await confirm({ title: amount > 0 ? `Cộng ${amount} V?` : `Trừ ${-amount} V?`, message: `Tài Khoản ${user.username} Sẽ Từ ${user.credits} Thành ${user.credits + amount} V\nLý Do: ${note.trim()}`, confirmLabel: 'Xác Nhận', color: amount > 0 ? 'pink' : 'red' }))) return;
+    if (!(await confirm({ title: amount > 0 ? `Cộng ${creditText(amount)}?` : `Trừ ${creditText(-amount)}?`, message: `Tài Khoản ${user.username} Sẽ Từ ${creditText(user.credits)} Thành ${creditText(user.credits + amount)}\nLý Do: ${note.trim()}`, confirmLabel: 'Xác Nhận', color: amount > 0 ? 'pink' : 'red' }))) return;
     const DTO = await save.run({ delta: amount, note: note.trim() });
     if (DTO) {
       setDelta('');
@@ -456,7 +473,7 @@ function AdjustForm({ user, onSaved }: { user: AdminUserDetailDTO; onSaved: (DTO
   return (
     <form onSubmit={(e) => void onSubmit(e)}>
       <Group align="flex-end" gap="sm" wrap="wrap">
-        <NumberInput label="Thêm / Bớt V" placeholder="Ví Dụ: 10 Hoặc -10" w={170} min={-10000} max={10000} allowDecimal={false} value={delta} onChange={setDelta} />
+        <CreditInput label="Thêm / Bớt Số Dư" placeholder="Ví Dụ: 29.000 Hoặc -29.000" w={220} min={-maxCredits} max={maxCredits} value={delta} onChange={setDelta} />
         <TextInput label="Lý Do" maxLength={200} style={{ flex: 1, minWidth: 200 }} value={note} onChange={(e) => setNote(e.currentTarget.value)} />
         <Button type="submit" color="pink" loading={save.loading} disabled={!valid}>
           Lưu
@@ -479,7 +496,7 @@ function UserDetail({ userID, onChanged }: { userID: string; onChanged: () => vo
   return (
     <Stack gap="lg">
       <SimpleGrid cols={{ base: 1, xs: 3 }}>
-        <Stat label="V" value={String(user.credits)} />
+        <Stat label="Số Dư" value={creditText(user.credits)} />
         <Stat label="Thiệp" value={String(user.invitations)} />
         <Stat label="Đăng Nhập" value={[user.hasPassword && 'Mật Khẩu', user.googleLinked && 'Google'].filter(Boolean).join(' + ') || '—'} />
       </SimpleGrid>
@@ -495,7 +512,7 @@ function UserDetail({ userID, onChanged }: { userID: string; onChanged: () => vo
       />
       <div>
         <Title order={5} mb="xs">
-          Lịch Sử V
+          Lịch Sử Số Dư
         </Title>
         {user.entries.length === 0 ? (
           <Text fz="sm" c="dimmed">
@@ -512,9 +529,9 @@ function UserDetail({ userID, onChanged }: { userID: string; onChanged: () => vo
                     {entry.note ? ` · ${entry.note}` : ''}
                   </Table.Td>
                   <Table.Td c={entry.delta > 0 ? 'green' : 'pink'} fw={600}>
-                    {entry.delta > 0 ? `+${entry.delta}` : entry.delta}
+                    {entry.delta > 0 ? '+' : ''}{creditText(entry.delta)}
                   </Table.Td>
-                  <Table.Td c="dimmed">Còn {entry.balance}</Table.Td>
+                  <Table.Td c="dimmed">Còn {creditText(entry.balance)}</Table.Td>
                 </Table.Tr>
               ))}
             </Table.Tbody>
@@ -537,7 +554,7 @@ function UserDetail({ userID, onChanged }: { userID: string; onChanged: () => vo
                   <Table.Td>{formatTime(order.createdAt)}</Table.Td>
                   <Table.Td>{order.code}</Table.Td>
                   <Table.Td>
-                    {order.credits} V · {formatVND(order.amount)}đ
+                    {creditText(order.credits)} · {formatVND(order.amount)}đ
                   </Table.Td>
                   <Table.Td>
                     <StatusBadge label={orderLabels[order.status]} />
@@ -551,6 +568,47 @@ function UserDetail({ userID, onChanged }: { userID: string; onChanged: () => vo
     </Stack>
   );
 }
+const slugOf = (link: string) => /invitation\/([^/?#\s]+)/.exec(link)?.[1] ?? link.trim();
+function PermanentForm() {
+  const [link, setLink] = useState('');
+  const save = useCallAPI((_signal: AbortSignal, slug: string, isPermanent: boolean) => adminService.setPermanent(slug, isPermanent));
+  const confirm = useConfirm();
+  const slug = slugOf(link);
+  const submit = async (isPermanent: boolean) => {
+    const title = isPermanent ? 'Giữ Thiệp Này Vĩnh Viễn?' : 'Trả Thiệp Về Thời Hạn Thường?';
+    const message = isPermanent ? `Thiệp ${slug} Sẽ Không Tự Động Bị Xóa` : `Thiệp ${slug} Sẽ Tự Động Bị Xóa Khi Hết Hạn`;
+    if (await confirm({ title, message, confirmLabel: 'Xác Nhận', color: isPermanent ? 'pink' : 'red' })) await save.run(slug, isPermanent);
+  };
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit(true);
+      }}
+    >
+      <Group align="flex-end" gap="sm">
+        <TextInput label="Giữ Thiệp Vĩnh Viễn" placeholder="Dán Link Thiệp Khách Gửi" style={{ flex: 1, minWidth: 240 }} maxLength={300} value={link} onChange={(e) => setLink(e.currentTarget.value)} />
+        <Button type="submit" color="pink" loading={save.loading} disabled={!slug}>
+          Giữ Vĩnh Viễn
+        </Button>
+        <Button variant="default" disabled={!slug || save.loading} onClick={() => void submit(false)}>
+          Bỏ
+        </Button>
+      </Group>
+      {save.error ? (
+        <Alert color="red" mt="sm">
+          {getErrorMessage(save.error)}
+        </Alert>
+      ) : (
+        save.data && (
+          <Alert color="green" mt="sm">
+            {save.data.title}: {save.data.isPermanent ? 'Đã Giữ Vĩnh Viễn' : `Có Hiệu Lực Đến ${save.data.expiresAt ? formatTime(save.data.expiresAt) : '—'}`}
+          </Alert>
+        )
+      )}
+    </form>
+  );
+}
 function UsersTab() {
   const [input, setInput] = useState('');
   const [filters, setFilters] = useState<UserFilters>({ query: '', range: [null, null] });
@@ -559,6 +617,7 @@ function UsersTab() {
   const { data, error, reload } = paged;
   return (
     <Stack gap="md">
+      <PermanentForm />
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -590,7 +649,7 @@ function UsersTab() {
                   <Table.Th w={48}>#</Table.Th>
                   <Table.Th>Tên Đăng Nhập</Table.Th>
                   <Table.Th>Email</Table.Th>
-                  <Table.Th>V</Table.Th>
+                  <Table.Th>Số Dư</Table.Th>
                   <Table.Th>Đăng Nhập</Table.Th>
                   <Table.Th>Tham Gia</Table.Th>
                   <Table.Th />
@@ -602,7 +661,7 @@ function UsersTab() {
                     <Table.Td c="dimmed">{paged.offset + index + 1}</Table.Td>
                     <Table.Td fw={500}>{user.username}</Table.Td>
                     <Table.Td>{user.email}</Table.Td>
-                    <Table.Td>{user.credits}</Table.Td>
+                    <Table.Td>{creditText(user.credits)}</Table.Td>
                     <Table.Td>{[user.hasPassword && 'Mật Khẩu', user.googleLinked && 'Google'].filter(Boolean).join(' + ') || '—'}</Table.Td>
                     <Table.Td>{formatTime(user.createdAt)}</Table.Td>
                     <Table.Td>
@@ -677,7 +736,7 @@ function OrdersTab() {
                     <Table.Td>{order.code}</Table.Td>
                     <Table.Td>{order.username ?? '—'}</Table.Td>
                     <Table.Td>
-                      {order.credits} V · {formatVND(order.amount)}đ
+                      {creditText(order.credits)} · {formatVND(order.amount)}đ
                     </Table.Td>
                     <Table.Td>
                       <StatusBadge label={orderLabels[order.status]} />
@@ -705,6 +764,254 @@ function OrdersTab() {
         </Group>
       )}
       <Pager page={paged.page} hasNext={paged.hasNext} loading={paged.loading} onPrev={paged.prev} onNext={paged.next} />
+    </Stack>
+  );
+}
+function CancelRewardForm({ reward, onDone }: { reward: AdminRewardDTO; onDone: () => void }) {
+  const [note, setNote] = useState('');
+  const save = useCallAPI((_signal: AbortSignal, value: string) => adminService.cancelReward(reward, value));
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (await save.run(note.trim())) onDone();
+  };
+  return (
+    <form onSubmit={(e) => void onSubmit(e)}>
+      <Stack gap="sm">
+        <Text fz="sm">
+          {creditText(reward.gold)} Của {reward.inviter ?? '—'}, Do {reward.friend ?? '—'} Đăng Thiệp
+        </Text>
+        <TextInput label="Lý Do (Ví Dụ: Đã Hoàn Tiền, Tự Giới Thiệu)" maxLength={200} value={note} onChange={(e) => setNote(e.currentTarget.value)} autoFocus />
+        {getErrorMessage(save.error) && <Alert color="red">{getErrorMessage(save.error)}</Alert>}
+        <Button type="submit" color="red" loading={save.loading} disabled={!note.trim()}>
+          Hủy Khoản Thưởng
+        </Button>
+      </Stack>
+    </form>
+  );
+}
+function RewardsTab() {
+  const [filters, setFilters] = useState<RewardFilters>({ show: 'pending' });
+  const [target, setTarget] = useState<AdminRewardDTO | null>(null);
+  const paged = usePaged(adminService.rewards, filters);
+  const { data, error, reload } = paged;
+  return (
+    <Stack gap="md">
+      <Group justify="space-between" align="flex-end">
+        <SegmentedControl value={filters.show} onChange={(v) => setFilters({ show: v as RewardStatus })} data={(Object.keys(rewardLabels) as RewardStatus[]).map((value) => ({ value, label: rewardLabels[value][0] }))} />
+        <Text fz="sm" c="dimmed">
+          Khoản Đang Chờ Tự Vào Ví Sau 7 Ngày. Chỉ Hủy Được Khi Còn Đang Chờ
+        </Text>
+      </Group>
+      <Loading error={error}>
+        {!data ? (
+          <Skeleton h={200} radius="md" />
+        ) : data.items.length === 0 ? (
+          <Empty>Không Có Khoản Thưởng Nào</Empty>
+        ) : (
+          <Table.ScrollContainer minWidth={860} pos="relative">
+            <LoadingOverlay visible={paged.loading} />
+            <Table striped highlightOnHover verticalSpacing="sm">
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>Thời Gian</Table.Th>
+                  <Table.Th>Người Giới Thiệu</Table.Th>
+                  <Table.Th>Bạn Bè</Table.Th>
+                  <Table.Th>Thiệp</Table.Th>
+                  <Table.Th>Thực Trả</Table.Th>
+                  <Table.Th>Thưởng</Table.Th>
+                  <Table.Th>Trạng Thái</Table.Th>
+                  <Table.Th />
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {data.items.map((reward) => (
+                  <Table.Tr key={`${reward.friendID}${reward.kind}`}>
+                    <Table.Td>{formatTime(reward.createdAt)}</Table.Td>
+                    <Table.Td>{reward.inviter ?? '—'}</Table.Td>
+                    <Table.Td>{reward.friend ?? '—'}</Table.Td>
+                    <Table.Td>{reward.kind === 'first' ? 'Đầu Tiên' : 'Thứ Hai'}</Table.Td>
+                    <Table.Td>{formatVND(reward.paid * 100)}đ</Table.Td>
+                    <Table.Td>{creditText(reward.gold)}</Table.Td>
+                    <Table.Td>
+                      <StatusBadge label={rewardLabels[reward.status]} />
+                      <Text fz="xs" c="dimmed">
+                        {reward.status === 'pending' ? `Vào Ví Từ ${formatTime(reward.releaseAt)}` : [reward.note, reward.resolvedBy].filter(Boolean).join(' · ')}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td>
+                      {reward.status === 'pending' && (
+                        <Button size="xs" variant="subtle" color="red" onClick={() => setTarget(reward)}>
+                          Hủy
+                        </Button>
+                      )}
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+        )}
+      </Loading>
+      <Pager page={paged.page} hasNext={paged.hasNext} loading={paged.loading} onPrev={paged.prev} onNext={paged.next} />
+      <Modal opened={!!target} onClose={() => setTarget(null)} title="Hủy Khoản Thưởng" centered>
+        {target && (
+          <CancelRewardForm
+            reward={target}
+            onDone={() => {
+              setTarget(null);
+              void reload();
+            }}
+          />
+        )}
+      </Modal>
+    </Stack>
+  );
+}
+type WithdrawalAction = { kind: 'paid' | 'reject'; item: AdminWithdrawalDTO };
+function CopyValue({ label, value, shown }: { label: string; value: string; shown?: string }) {
+  return (
+    <Group justify="space-between" wrap="nowrap" gap="sm">
+      <div>
+        <Text fz="xs" c="dimmed">
+          {label}
+        </Text>
+        <Text fw={600} style={{ wordBreak: 'break-all' }}>
+          {shown ?? value}
+        </Text>
+      </div>
+      <CopyButton value={value}>
+        {({ copied, copy }) => (
+          <Button size="xs" variant="light" color="pink" onClick={copy} aria-label={`Sao Chép ${label}`}>
+            {copied ? 'Đã Chép' : 'Chép'}
+          </Button>
+        )}
+      </CopyButton>
+    </Group>
+  );
+}
+function ResolveWithdrawalForm({ action: { kind, item }, onDone }: { action: WithdrawalAction; onDone: () => void }) {
+  const [note, setNote] = useState('');
+  const save = useCallAPI((_signal: AbortSignal, value: string) => adminService.resolveWithdrawal(item, kind, value));
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (await save.run(note.trim())) onDone();
+  };
+  return (
+    <form onSubmit={(e) => void onSubmit(e)}>
+      <Stack gap="sm">
+        {kind === 'paid' ? (
+          <>
+            <Text fz="sm">Chuyển Khoản Trong Ứng Dụng Ngân Hàng Trước, Rồi Bấm Xác Nhận</Text>
+            <CopyValue label="Số Tiền" value={String(item.amount)} shown={`${formatVND(item.amount)}đ`} />
+            <CopyValue label="Ngân Hàng" value={item.bank} />
+            <CopyValue label="Số Tài Khoản" value={item.accountNumber} />
+            <CopyValue label="Chủ Tài Khoản" value={item.accountName} />
+          </>
+        ) : (
+          <Text fz="sm">
+            {creditText(item.gold)} Sẽ Được Trả Lại Ví Của {item.username ?? '—'}. Khách Nhìn Thấy Lý Do Này
+          </Text>
+        )}
+        <TextInput label={kind === 'paid' ? 'Mã Giao Dịch Ngân Hàng (Không Bắt Buộc)' : 'Lý Do Từ Chối'} maxLength={200} value={note} onChange={(e) => setNote(e.currentTarget.value)} />
+        {getErrorMessage(save.error) && <Alert color="red">{getErrorMessage(save.error)}</Alert>}
+        <Button type="submit" color={kind === 'paid' ? 'pink' : 'red'} loading={save.loading} disabled={kind === 'reject' && !note.trim()}>
+          {kind === 'paid' ? `Tôi Đã Chuyển ${formatVND(item.amount)}đ` : 'Từ Chối & Trả Lại Tiền'}
+        </Button>
+      </Stack>
+    </form>
+  );
+}
+function WithdrawalsTab({ onChanged }: { onChanged: () => void }) {
+  const [filters, setFilters] = useState<WithdrawalFilters>({ show: 'pending' });
+  const [action, setAction] = useState<WithdrawalAction | null>(null);
+  const paged = usePaged(adminService.withdrawals, filters);
+  const { data, error, reload } = paged;
+  return (
+    <Stack gap="md">
+      <Group justify="space-between" align="flex-end">
+        <SegmentedControl value={filters.show} onChange={(v) => setFilters({ show: v as WithdrawalStatus })} data={(Object.keys(withdrawalLabels) as WithdrawalStatus[]).map((value) => ({ value, label: withdrawalLabels[value][0] }))} />
+        <Text fz="sm" c="dimmed">
+          Tiền Đã Trừ Khi Khách Gửi Yêu Cầu. Từ Chối Thì Tự Về Ví
+        </Text>
+      </Group>
+      <Loading error={error}>
+        {!data ? (
+          <Skeleton h={200} radius="md" />
+        ) : data.items.length === 0 ? (
+          <Empty>Không Có Yêu Cầu Nào</Empty>
+        ) : (
+          <Table.ScrollContainer minWidth={860} pos="relative">
+            <LoadingOverlay visible={paged.loading} />
+            <Table striped highlightOnHover verticalSpacing="sm">
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>Thời Gian</Table.Th>
+                  <Table.Th>Người Rút</Table.Th>
+                  <Table.Th>Số Tiền</Table.Th>
+                  <Table.Th>Tài Khoản Nhận</Table.Th>
+                  <Table.Th>Trạng Thái</Table.Th>
+                  <Table.Th />
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {data.items.map((item) => (
+                  <Table.Tr key={item.ID}>
+                    <Table.Td>{formatTime(item.createdAt)}</Table.Td>
+                    <Table.Td>{item.username ?? '—'}</Table.Td>
+                    <Table.Td>
+                      <Text fw={600}>{formatVND(item.amount)}đ</Text>
+                      <Text fz="xs" c="dimmed">
+                        {creditText(item.gold)}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td>
+                      <Text fz="sm">
+                        {item.bank} · {item.accountNumber}
+                      </Text>
+                      <Text fz="xs" c="dimmed">
+                        {item.accountName}
+                      </Text>
+                    </Table.Td>
+                    <Table.Td>
+                      <StatusBadge label={withdrawalLabels[item.status]} />
+                      {item.status !== 'pending' && (
+                        <Text fz="xs" c="dimmed">
+                          {[item.note, item.resolvedBy, item.resolvedAt && formatTime(item.resolvedAt)].filter(Boolean).join(' · ')}
+                        </Text>
+                      )}
+                    </Table.Td>
+                    <Table.Td>
+                      {item.status === 'pending' && (
+                        <Group gap={6} wrap="nowrap">
+                          <Button size="xs" color="pink" onClick={() => setAction({ kind: 'paid', item })}>
+                            Chuyển Tiền
+                          </Button>
+                          <Button size="xs" variant="subtle" color="gray" onClick={() => setAction({ kind: 'reject', item })}>
+                            Từ Chối
+                          </Button>
+                        </Group>
+                      )}
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+        )}
+      </Loading>
+      <Pager page={paged.page} hasNext={paged.hasNext} loading={paged.loading} onPrev={paged.prev} onNext={paged.next} />
+      <Modal opened={!!action} onClose={() => setAction(null)} title={action?.kind === 'paid' ? 'Chuyển Tiền Cho Khách' : 'Từ Chối Yêu Cầu Rút'} centered>
+        {action && (
+          <ResolveWithdrawalForm
+            action={action}
+            onDone={() => {
+              setAction(null);
+              void reload();
+              onChanged();
+            }}
+          />
+        )}
+      </Modal>
     </Stack>
   );
 }
@@ -832,9 +1139,10 @@ function PricesTab() {
   if (loaded.error) return <Alert color="red">{getErrorMessage(loaded.error)}</Alert>;
   if (!draft || !loaded.data) return <Skeleton h={320} radius="md" />;
   const base = loaded.data;
-  const creditsOK = (value: number) => Number.isInteger(value) && value >= 1 && value <= 10000;
+  const creditsOK = (value: number) => Number.isInteger(value) && value >= 1 && value <= maxCredits;
   const amountOK = (value: number) => Number.isInteger(value) && value >= 1000 && value <= 100000000;
-  const valid = products.every((p) => creditsOK(draft.products[p.key])) && creditPacks.every((p) => creditsOK(draft.packs[p.key].credits) && amountOK(draft.packs[p.key].amount));
+  const valid = creditsOK(draft.secondWedding ?? defaultPrices.secondWedding) && products.every((p) => creditsOK(draft.products[p.key])) && creditPacks.every((p) => creditsOK(draft.packs[p.key].credits) && amountOK(draft.packs[p.key].amount));
+  const second = draft.secondWedding ?? defaultPrices.secondWedding;
   const dirty = JSON.stringify(draft) !== JSON.stringify(base);
   const change = (next: PricesDTO) => {
     setSaved(false);
@@ -843,10 +1151,11 @@ function PricesTab() {
   const setPack = (key: PackKey, part: Partial<{ credits: number; amount: number }>) => change({ ...draft, packs: { ...draft.packs, [key]: { ...draft.packs[key], ...part } } });
   const onSave = async () => {
     const lines = [
-      ...products.filter((p) => draft.products[p.key] !== base.products[p.key]).map((p) => `${p.name}: ${base.products[p.key]} V → ${draft.products[p.key]} V`),
-      ...creditPacks.filter((p) => JSON.stringify(draft.packs[p.key]) !== JSON.stringify(base.packs[p.key])).map((p) => `Gói ${base.packs[p.key].credits} V · ${formatVND(base.packs[p.key].amount)}đ → ${draft.packs[p.key].credits} V · ${formatVND(draft.packs[p.key].amount)}đ`),
+      ...(draft.secondWedding !== base.secondWedding ? [`Thiệp Cưới Thứ Hai: ${creditText(base.secondWedding ?? 0)} → ${creditText(second)}`] : []),
+      ...products.filter((p) => draft.products[p.key] !== base.products[p.key]).map((p) => `${p.name}: ${creditText(base.products[p.key])} → ${creditText(draft.products[p.key])}`),
+      ...creditPacks.filter((p) => JSON.stringify(draft.packs[p.key]) !== JSON.stringify(base.packs[p.key])).map((p) => `Gói ${creditText(base.packs[p.key].credits)} · ${formatVND(base.packs[p.key].amount)}đ → ${creditText(draft.packs[p.key].credits)} · ${formatVND(draft.packs[p.key].amount)}đ`),
     ];
-    if (!(await confirm({ title: 'Đổi Giá?', message: `${lines.join('\n')}\n\nGiá Mới Áp Dụng Ngay Cho Lần Đăng & Đơn Mua V Tiếp Theo. Thiệp Đã Đăng & Đơn Đã Tạo Giữ Nguyên Giá Cũ`, confirmLabel: 'Đổi Giá' }))) return;
+    if (!(await confirm({ title: 'Đổi Giá?', message: `${lines.join('\n')}\n\nGiá Mới Áp Dụng Ngay Cho Lần Đăng & Đơn Nạp Tiền Tiếp Theo. Thiệp Đã Đăng & Đơn Đã Tạo Giữ Nguyên Giá Cũ`, confirmLabel: 'Đổi Giá' }))) return;
     const next = await save.run(draft);
     if (!next) return;
     setSaved(true);
@@ -870,13 +1179,14 @@ function PricesTab() {
         </Text>
         <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="md">
           {products.map((product) => (
-            <NumberInput key={product.key} label={product.name} suffix=" V" min={1} max={10000} allowDecimal={false} allowNegative={false} value={draft.products[product.key]} error={creditsOK(draft.products[product.key]) ? undefined : 'Từ 1 Đến 10.000 V'} onChange={(v) => change({ ...draft, products: { ...draft.products, [product.key]: Number(v) } })} />
+            <CreditInput key={product.key} label={product.name} min={1} max={maxCredits} value={draft.products[product.key]} error={creditsOK(draft.products[product.key]) ? undefined : 'Từ 100đ Đến 100.000.000đ, Chẵn 100đ'} onChange={(v) => change({ ...draft, products: { ...draft.products, [product.key]: Number(v) } })} />
           ))}
+          <CreditInput label="Thiệp Cưới Thứ Hai" min={1} max={maxCredits} value={second} error={creditsOK(second) ? undefined : 'Từ 100đ Đến 100.000.000đ, Chẵn 100đ'} onChange={(v) => change({ ...draft, secondWedding: Number(v) })} />
         </SimpleGrid>
       </div>
       <div>
         <Text fw={600} mb="sm">
-          Gói Mua V
+          Gói Nạp Tiền
         </Text>
         <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="md">
           {creditPacks.map((pack, i) => {
@@ -887,10 +1197,10 @@ function PricesTab() {
                   <Text fz="sm" fw={600}>
                     Gói {i + 1}
                   </Text>
-                  <NumberInput label="Số V" suffix=" V" min={1} max={10000} allowDecimal={false} allowNegative={false} value={value.credits} error={creditsOK(value.credits) ? undefined : 'Từ 1 Đến 10.000 V'} onChange={(v) => setPack(pack.key, { credits: Number(v) })} />
+                  <CreditInput label="Số Dư Nhận Được" min={1} max={maxCredits} value={value.credits} error={creditsOK(value.credits) ? undefined : 'Từ 100đ Đến 100.000.000đ, Chẵn 100đ'} onChange={(v) => setPack(pack.key, { credits: Number(v) })} />
                   <NumberInput label="Giá Bán" suffix="đ" thousandSeparator="." decimalSeparator="," min={1000} max={100000000} step={1000} allowDecimal={false} allowNegative={false} value={value.amount} error={amountOK(value.amount) ? undefined : 'Từ 1.000đ Đến 100.000.000đ'} onChange={(v) => setPack(pack.key, { amount: Number(v) })} />
                   <Text fz="xs" c="dimmed">
-                    {creditsOK(value.credits) && amountOK(value.amount) ? `${formatVND(Math.round(value.amount / value.credits))}đ Mỗi V` : '—'}
+                    {creditsOK(value.credits) && amountOK(value.amount) ? `Tặng ${creditText(bonusOf(value))}` : '—'}
                   </Text>
                 </Stack>
               </Card>
@@ -932,15 +1242,18 @@ function TrafficSection() {
     </Loading>
   );
 }
-type Section = 'overview' | 'traffic' | 'payments' | 'orders' | 'users' | 'prices' | 'templates';
+type Section = 'overview' | 'traffic' | 'payments' | 'orders' | 'users' | 'rewards' | 'withdrawals' | 'prices' | 'templates' | 'music';
 const sections: { key: Section; label: string; description: string; icon: ReactNode }[] = [
   { key: 'overview', label: 'Tổng Quan', description: 'Doanh Thu, Người Dùng & Thiệp Theo Thời Gian', icon: <IconLayoutDashboard size={20} /> },
   { key: 'traffic', label: 'Lượt Truy Cập', description: 'Lượt Xem Trang, Khách Ghé Thăm & Lượt Mở Thiệp Theo Ngày', icon: <IconChartBar size={20} /> },
   { key: 'payments', label: 'Giao Dịch', description: 'Chuyển Khoản Nhận Qua SePay, Xử Lý Giao Dịch Thiếu Tiền Hoặc Sai Nội Dung', icon: <IconCash size={20} /> },
-  { key: 'orders', label: 'Đơn Hàng', description: 'Đơn Mua V Theo Trạng Thái & Ngày Tạo', icon: <IconShoppingBag size={20} /> },
-  { key: 'users', label: 'Người Dùng', description: 'Tìm Tài Khoản, Xem Lịch Sử & Điều Chỉnh V', icon: <IconUsers size={20} /> },
-  { key: 'prices', label: 'Giá', description: 'Giá Đăng Từng Loại Thiệp & Các Gói Mua V', icon: <IconCoin size={20} /> },
+  { key: 'orders', label: 'Đơn Hàng', description: 'Đơn Nạp Tiền Theo Trạng Thái & Ngày Tạo', icon: <IconShoppingBag size={20} /> },
+  { key: 'users', label: 'Người Dùng', description: 'Tìm Tài Khoản, Xem Lịch Sử & Điều Chỉnh Số Dư', icon: <IconUsers size={20} /> },
+  { key: 'rewards', label: 'Giới Thiệu', description: 'Tiền Thưởng Cho Người Giới Thiệu Bạn Bè', icon: <IconGift size={20} /> },
+  { key: 'withdrawals', label: 'Rút Tiền', description: 'Yêu Cầu Rút Tiền Thưởng Cần Bạn Chuyển Khoản', icon: <IconBuildingBank size={20} /> },
+  { key: 'prices', label: 'Giá', description: 'Giá Đăng Từng Loại Thiệp & Các Gói Nạp Tiền', icon: <IconCoin size={20} /> },
   { key: 'templates', label: 'Mẫu Thiệp', description: 'Ghim Mẫu Lên Đầu, Xem Lượt Dùng & Ẩn Mẫu Khỏi Kho Mẫu. Thiệp Khách Đã Tạo Không Bị Ảnh Hưởng Khi Ẩn Mẫu', icon: <IconStar size={20} /> },
+  { key: 'music', label: 'Nhạc', description: 'Dán Link YouTube Vào, Bài Tự Có Trong Danh Sách Khách Chọn', icon: <IconMusic size={20} /> },
 ];
 const isSection = (value: string): value is Section => sections.some((item) => item.key === value);
 function AdminShell() {
@@ -948,7 +1261,7 @@ function AdminShell() {
   const [opened, { toggle, close }] = useDisclosure();
   const [section, setSection] = useState<Section>('overview');
   const overview = useLoad(adminService.overview);
-  const pendingCount = overview.data?.pendingPayments ?? 0;
+  const waiting: Partial<Record<Section, number>> = { payments: overview.data?.pendingPayments ?? 0, withdrawals: overview.data?.pendingWithdrawals ?? 0 };
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     if (isSection(hash)) setSection(hash);
@@ -1000,7 +1313,7 @@ function AdminShell() {
               active={section === item.key}
               label={item.label}
               leftSection={item.icon}
-              rightSection={item.key === 'payments' && pendingCount > 0 ? <Badge size="sm" color="orange" variant="filled" circle>{pendingCount}</Badge> : undefined}
+              rightSection={(waiting[item.key] ?? 0) > 0 ? <Badge size="sm" color="orange" variant="filled" circle>{waiting[item.key]}</Badge> : undefined}
               onClick={() => go(item.key)}
             />
           ))}
@@ -1021,8 +1334,11 @@ function AdminShell() {
               {section === 'payments' && <PaymentsTab />}
               {section === 'orders' && <OrdersTab />}
               {section === 'users' && <UsersTab />}
+              {section === 'rewards' && <RewardsTab />}
+              {section === 'withdrawals' && <WithdrawalsTab onChanged={() => void overview.reload()} />}
               {section === 'prices' && <PricesTab />}
               {section === 'templates' && <TemplatesTab />}
+              {section === 'music' && <MusicTab />}
             </Card>
           )}
         </Stack>
